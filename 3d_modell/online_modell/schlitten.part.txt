@@ -1,0 +1,36 @@
+partdown 3
+part "Wechselschlitten" {
+  // Fährt vor die gewählte Spur, senkt das Antriebsrad ein und schiebt das Filament zum Drucker
+  // rough: Außenmaße vom Original, Form vereinfacht
+  material "PETG"
+  color "#e8622a"
+  made by print(walls: 4, infill: 40)
+  // Grundkörper über dem Schienenwagen
+  sketch base_plan on xy(-5 mm) { base = rect(46 mm, 24 mm, center: [3 mm, -25 mm], corner: 3 mm) }
+  base = extrude(base_plan, 35.6 mm)
+  // Getriebegehäuse über den Spuren
+  sketch gear_plan on yz(-6 mm) { gearcase = path([-37 mm, 9 mm], line([14 mm, 9 mm]), arc([14 mm, 31 mm], through: [25 mm, 20 mm]), line([-37 mm, 31 mm])) }
+  gearcase = extrude(gear_plan, 21 mm)
+  // Rechte Wange mit Servohalter
+  sketch wing_plan on yz(16 mm) { wing = polygon([[-37 mm, -5 mm], [-14 mm, -5 mm], [-14 mm, 9 mm], [18 mm, 9 mm], [18 mm, 58 mm], [-24 mm, 58 mm], [-37 mm, 44 mm]], corner: 3 mm) }
+  wing = extrude(wing_plan, 10 mm)
+  sketch wing_window_plan on wing.right { wing_window = rect(22 mm, 13 mm, center: [0, 24 mm], corner: 3 mm) }
+  wing_window = cut(wing_window_plan, depth: 6 mm)
+  // Motorplatte
+  sketch plate_plan on yz(-13 mm) { plate = rect(45 mm, 38 mm, center: [11 mm, 29 mm], corner: 4 mm) }
+  plate = extrude(plate_plan, 8 mm)
+  shaft_hole = hole(plate.left, at: [-11.4 mm, 25.4 mm], d: 23 mm, depth: 4 mm)
+  shaft_bore = hole(plate.left, at: [-11.4 mm, 25.4 mm], d: 7 mm, depth: 24 mm)
+  // Nut für den Zahnriemen, eine Lage ist hier geklemmt
+  sketch belt_plan on yz { low = rect(12 mm, 3.4 mm, center: [-30 mm, 14.3 mm]) + rect(12 mm, 3.4 mm, center: [-30 mm, 27 mm]) }
+  belt_slots = cut(belt_plan)
+  // Ausgang zum Drucker
+  path = hole(base.front, at: [0, 0], d: 4.2 mm, depth: 24 mm)
+  sketch outlet_plan on base.front { outlet = circle(d: 11 mm) - circle(d: 4.2 mm) }
+  outlet = extrude(outlet_plan, 11 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame travel = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame block = place(origin: [0, -21.5 mm, -15 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame motor_face = place(origin: [-13 mm, 11.4 mm, 25.4 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame servo_seat = place(origin: [26 mm, -3 mm, 51 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

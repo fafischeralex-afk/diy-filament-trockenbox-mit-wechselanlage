@@ -1,0 +1,13 @@
+partdown 3
+part "Klemmrahmen" {
+  // Hält die Scheibe von innen auf ganzer Länge gegen das Kantenprofil
+  // rough: als ein Ring gezeichnet, gebaut werden vier Leisten
+  use door = part("tuer.part")
+  material "6061-T6"
+  color "#2b2e31"
+  made by saw then drill
+  let wide = 20 mm
+  sketch ring_plan on xz(10 mm) { ring = rect(door.win_w + 2 * wide, door.win_h + 2 * wide, center: [door.w / 2, door.sill + door.win_h / 2]) - rect(door.win_w, door.win_h, center: [door.w / 2, door.sill + door.win_h / 2]) }
+  ring = extrude(ring_plan, 3 mm)
+  frame inside = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

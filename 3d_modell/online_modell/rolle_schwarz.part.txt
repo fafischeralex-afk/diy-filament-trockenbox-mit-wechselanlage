@@ -1,0 +1,22 @@
+partdown 3
+part "Rolle Schwarz" {
+  // Handelsübliche 1-kg-Rolle, nur zur Darstellung
+  material "ABS"
+  mass 1.25 kg
+  color "#2a2c2f"
+  bought
+  designation ""
+  param d = 200 mm in 150..205 mm "Durchmesser"
+  param w = 66 mm in 40..73 mm "Breite"
+  // Halber Schnitt: zwei Flansche, dazwischen das Filament
+  sketch half on xz { half = polygon([[27 mm, -w / 2], [d / 2, -w / 2], [d / 2, -w / 2 + 3 mm], [d / 2 - 6 mm, -w / 2 + 3 mm], [d / 2 - 6 mm, w / 2 - 3 mm], [d / 2, w / 2 - 3 mm], [d / 2, w / 2], [27 mm, w / 2]]) }
+  spool = revolve(half, axis: y)
+  color spool.side(half.edge[0]) "#1d1f21"
+  color spool.side(half.edge[1]) "#1d1f21"
+  color spool.side(half.edge[2]) "#1d1f21"
+  color spool.side(half.edge[4]) "#1d1f21"
+  color spool.side(half.edge[5]) "#1d1f21"
+  color spool.side(half.edge[6]) "#1d1f21"
+  color spool.side(half.edge[7]) "#1d1f21"
+  frame axle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

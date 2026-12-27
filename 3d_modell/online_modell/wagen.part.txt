@@ -1,0 +1,10 @@
+partdown 3
+part "Schienenwagen" {
+  material "304 stainless"
+  color "#c9ced2"
+  bought
+  designation ""
+  sketch profile on yz { block = rect(20 mm, 8 mm, center: [0, 6 mm]) - rect(10.4 mm, 6 mm, center: [0, 4 mm]) }
+  block = extrude(profile, 29 mm, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

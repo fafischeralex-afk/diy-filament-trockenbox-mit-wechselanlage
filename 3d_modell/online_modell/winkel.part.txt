@@ -1,0 +1,19 @@
+partdown 3
+part "Kippsicherung" {
+  // Stahlwinkel an die Wand: ohne ihn darf der Schrank nicht beladen werden
+  // Vier M6-Schrauben je Winkel gehen durch die Deckplatte und das Schrankdach
+  // why: Die Wandschrauben sitzen dicht über der Biegung, damit der Winkel sich beim Kippen nicht aufbiegt
+  // why: Der Schrank steht wegen der Fußleiste nicht an der Wand an, der Winkel überbrückt den Abstand; Löcher erst am Aufstellort anzeichnen
+  material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 235 MPa)
+  color "#2b2e31"
+  made by saw then drill then bend
+  param t = 4 mm in 3..6 mm "Dicke"
+  param lever = 32 mm in 25..60 mm "Höhe der Wandschrauben"
+  param gap = 20 mm in 0..40 mm "Abstand zur Wand wegen Fußleiste"
+  sketch side_plan on yz { angle = polygon([[0, 0], [0, 60 mm], [-t, 60 mm], [-t, t], [-80 mm - gap, t], [-80 mm - gap, 0]]) }
+  angle = extrude(side_plan, 60 mm, both: true)
+  inner_bend = fillet(edges(angle.side(side_plan.angle.edge[3]), angle.side(side_plan.angle.edge[2])), 3 mm)
+  wall_holes = hole(angle.front, at: [[-18 mm, lever], [18 mm, lever]], d: 8.5 mm)
+  board_holes = hole(angle.top, at: [[-18 mm, -32 mm - gap], [18 mm, -32 mm - gap], [-18 mm, -64 mm - gap], [18 mm, -64 mm - gap]], d: 6.5 mm, depth: 100 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

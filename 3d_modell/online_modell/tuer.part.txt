@@ -1,0 +1,30 @@
+partdown 3
+part "Tür" {
+  // Schranktür mit ausgeschnittenem Fenster; unten bleibt sie zu und verdeckt die Technik
+  material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 235 MPa)
+  color "#202225"
+  made by cut then drill
+  param w = 463 mm in 380..500 mm "Breite"
+  param h = 920 mm in 850..1020 mm "Höhe"
+  param border = 42 mm in 35..70 mm "Rahmen um das Fenster"
+  param sill = 286 mm in 40..500 mm "Unterkante Fenster"
+  let t = 20 mm
+  let top_border = 48 mm
+  let win_w = w - 2 * border
+  let win_h = h - sill - top_border
+
+  // Blechwanne, zum Schrank hin offen
+  sketch leaf_plan on xz { leaf = rect(w, h, center: [w / 2, h / 2]) }
+  leaf = extrude(leaf_plan, t)
+  hollow = shell(open: leaf.back, wall: 1 mm)
+  // Fenster, mit Stichsäge oder Trennscheibe ausgeschnitten
+  sketch window_plan on leaf.front { window = rect(win_w, win_h, center: [w / 2, sill + win_h / 2], corner: 4 mm) }
+  window = cut(window_plan, depth: 5 mm)
+
+  // Drehpunkt knapp vor der Schrankecke, damit die Tür beim Öffnen nicht anstößt
+  frame hinge = place(origin: [-2 mm, -1 mm, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame inside = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame magnet_low = place(origin: [w - 14 mm, -t + 1 mm, 10.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame magnet_high = place(origin: [w - 14 mm, -t + 1 mm, h - 10.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame grip = place(origin: [w - border / 2, -t, 400 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

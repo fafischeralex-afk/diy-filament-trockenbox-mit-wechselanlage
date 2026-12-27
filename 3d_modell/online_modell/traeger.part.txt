@@ -1,0 +1,18 @@
+partdown 3
+part "Querträger" {
+  // Aluprofil 20 × 20 quer durch den Schrank: trägt Wechsler, Steuerung und Anzeige
+  material "6061-T6"
+  color "#2f3337"
+  bought
+  designation "Aluprofil 2020 Nut 6, schwarz, {length:mm} mm"
+  param length = 890 mm in 500..950 mm "Länge"
+  sketch profile on yz {
+    body = rect(20 mm, 20 mm, corner: 1 mm)
+    slot_top = rect(6 mm, 6 mm, center: [0, 8 mm]) + rect(6 mm, 6 mm, center: [0, -8 mm])
+    slot_side = rect(6 mm, 6 mm, center: [8 mm, 0]) + rect(6 mm, 6 mm, center: [-8 mm, 0])
+    core = circle(d: 4.2 mm)
+    outline = body - slot_top - slot_side - core
+  }
+  beam = extrude(profile, length)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,6 @@
+{
+ "tag":    {"model":"zu.scene.json","width":1500,"height":1000,"fov":25.5,"eye":[-900,-3300,1500],"look":[235,120,655],"env":0.5,"sky":1.55,"key":1.8,"keyFrom":[-2600,-3600,3300],"exposure":0.80,"printer":true,"plant":true,"led":42000,"ledGlow":2.0,"glass":0.045},
+ "abend":  {"model":"zu.scene.json","width":1500,"height":1000,"fov":25.5,"eye":[-900,-3300,1500],"look":[235,120,655],"env":0.13,"sky":0.26,"skyColor":"#a9bbdc","key":0.17,"keyColor":"#ffcf9a","keyFrom":[-3600,-2600,2300],"exposure":1.12,"printer":true,"plant":true,"led":200000,"ledGlow":5,"bloom":0,"lamp":2600000,"glass":0.04},
+ "offen":  {"model":"offen.scene.json","width":1500,"height":1100,"fov":21.5,"eye":[-700,-3500,1650],"look":[10,0,535],"env":0.5,"sky":1.65,"key":1.7,"keyFrom":[-1800,-4200,3300],"exposure":0.80,"led":60000,"ledGlow":2.0,"glass":0.08,
+   "points":{"1":[-40,44,770],"2":[-330,60,655],"3":[52,130,950],"4":[469,100,946],"5":[-225,22,225],"6":[33,52,215],"7":[325,60,235],"8":[-490,95,745],"9":[-238,131,917],"10":[-300,415,1058]}}
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Steuerung" {
+  // Gehäuse für Raspberry Pi, Motorboard (BTT SKR Pico) und Lichtsteuerung
+  material "PETG"
+  color "#2a2d30"
+  made by print(walls: 3, infill: 20)
+  sketch body_plan on xy { body = rect(130 mm, 60 mm, center: [65 mm, 0], corner: 5 mm) }
+  body = extrude(body_plan, 84 mm)
+  soft = fillet(edges(body.top, body.sides), 3 mm)
+  sketch vents_plan on body.front { vents = repeat(slot(from: [20 mm, 0], to: [110 mm, 0], width: 4 mm), at: plot(k, from: 0, to: 6, count: 7, at: [0, 22 mm + 8 mm * k])) }
+  vents = cut(vents_plan, depth: 2.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Aufwickler Laufwelle" {
+  // Vordere Welle mit zwei Laufrollen; der dünne Bund führt den Rand der Filamentrolle
+  // rough: Welle, zwei Kugellager und zwei Rollen als ein Teil gezeichnet
+  material "ASA"
+  color "#e8622a"
+  made by print(walls: 4, infill: 40)
+  param w = 68 mm in 40..73 mm "Rollenbreite"
+  let near = w / 2 + 0.6 mm
+  let far = w / 2 + 1.8 mm
+  sketch half on xz { half = polygon([[0, -far], [22.5 mm, -far], [22.5 mm, -near], [19.5 mm, -near], [19.5 mm, -13.5 mm], [6 mm, -13.5 mm], [6 mm, -12.4 mm], [11 mm, -12.4 mm], [11 mm, -6.1 mm], [4 mm, -6.1 mm], [4 mm, 6.1 mm], [11 mm, 6.1 mm], [11 mm, 12.4 mm], [6 mm, 12.4 mm], [6 mm, 13.5 mm], [19.5 mm, 13.5 mm], [19.5 mm, near], [22.5 mm, near], [22.5 mm, far], [0, far]]) }
+  shaft = revolve(half, axis: y)
+  frame axle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

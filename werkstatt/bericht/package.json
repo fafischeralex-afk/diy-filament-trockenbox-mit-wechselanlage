@@ -1,0 +1,9 @@
+{
+  "name": "filamentschrank-bilder",
+  "private": true,
+  "description": "Bilder und PDF des Berichts",
+  "dependencies": {
+    "playwright": "1.63.0",
+    "three": "0.170.0"
+  }
+}

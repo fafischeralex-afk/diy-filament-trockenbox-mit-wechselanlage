@@ -1,0 +1,14 @@
+partdown 3
+part "Scheibe" {
+  // Klare Scheibe, liegt innen auf dem Kantenprofil des Fensters und kann nicht nach außen fallen
+  use door = part("tuer.part")
+  // why: Polycarbonat splittert nicht, falls jemand gegen die Tür fällt
+  material "Polycarbonate" (density: 1200 kg/m3, modulus: 2.3 GPa, yield: 60 MPa)
+  color "#dbe6ea"
+  made by saw
+  param t = 4 mm in 3..6 mm "Dicke"
+  let over = 12 mm
+  sketch pane_plan on xz(13 mm) { pane = rect(door.win_w + 2 * over, door.win_h + 2 * over, center: [door.w / 2, door.sill + door.win_h / 2]) }
+  pane = extrude(pane_plan, t)
+  frame inside = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Umlenkhalter" {
+  // Rechtes Ende: führt den Riemen zurück
+  // rough: Außenmaße vom Original
+  material "PETG"
+  color "#3b4046"
+  made by print(walls: 4, infill: 40)
+  sketch block_plan on xy(-15 mm) { block = rect(20 mm, 34 mm, center: [0, -28.5 mm], corner: 2 mm) }
+  block = extrude(block_plan, 43 mm)
+  // Schlitz für Umlenkrad und Riemen
+  sketch slot_plan on xz(38.5 mm) { slot = rect(30 mm, 24 mm, center: [0, 19 mm]) }
+  slot = cut(slot_plan, depth: 17 mm)
+  axle_hole = hole(block.front, at: [0, 20.65 mm], d: 5.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

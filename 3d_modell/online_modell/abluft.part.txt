@@ -1,0 +1,12 @@
+partdown 3
+part "Lüftungsrohr" {
+  // Verbindet den Trockner durch die Schrankwand mit dem Raum
+  material "PETG"
+  color "#2b2e31"
+  made by print(walls: 3, infill: 20)
+  sketch ring_plan on xy { ring = circle(d: 32 mm) - circle(d: 28 mm) }
+  tube = extrude(ring_plan, 47 mm, down: true)
+  sketch flange_plan on xy { flange = circle(d: 46 mm) - circle(d: 28 mm) }
+  flange = extrude(flange_plan, 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

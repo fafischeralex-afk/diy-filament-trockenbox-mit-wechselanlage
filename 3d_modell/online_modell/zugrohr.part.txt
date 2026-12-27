@@ -1,0 +1,21 @@
+partdown 3
+part "Zugrohr" {
+  // Tragrohr mit angeschweißten Endplatten: hält die beiden Seitenwangen fest zusammen und trägt wie die anderen Rohre
+  material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 235 MPa)
+  color "#c3c8cc"
+  made by saw then drill then weld
+  param length = 889.8 mm in 500..950 mm "Länge über die Platten"
+  let plate = 4 mm
+  sketch ring_plan on yz(plate) { ring = circle(d: 21.3 mm) - circle(d: 16.1 mm) }
+  tube = extrude(ring_plan, length - 2 * plate)
+  sketch left_plan on yz { left_plate = rect(60 mm, 60 mm, corner: 4 mm) }
+  left_plate = extrude(left_plan, plate)
+  sketch right_plan on yz(length - plate) { right_plate = rect(60 mm, 60 mm, corner: 4 mm) }
+  right_plate = extrude(right_plan, plate)
+  // why: Loch in jeder Platte, damit beim Schweißen heiße Luft entweichen kann
+  vent_left = hole(left_plate.start, at: [0, 0], d: 8 mm, depth: 4.2 mm)
+  vent_right = hole(right_plate.end, at: [0, 0], d: 8 mm, depth: 4.2 mm)
+  screws_left = hole(left_plate.start, at: [[-20 mm, -20 mm], [20 mm, -20 mm], [-20 mm, 20 mm], [20 mm, 20 mm]], d: 5 mm, depth: 4.2 mm)
+  screws_right = hole(right_plate.end, at: [[-20 mm, -20 mm], [20 mm, -20 mm], [-20 mm, 20 mm], [20 mm, 20 mm]], d: 5 mm, depth: 4.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

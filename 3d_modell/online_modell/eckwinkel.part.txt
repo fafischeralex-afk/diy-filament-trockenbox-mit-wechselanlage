@@ -1,0 +1,13 @@
+partdown 3
+part "Eckwinkel" {
+  // Hält den Querträger an der Seitenwange
+  material "6061-T6"
+  color "#2f3337"
+  bought
+  designation "Winkel für Profil 2020, 28 × 28 × 18 mm"
+  sketch plan on xy(-9 mm) { angle = polygon([[0, 0], [28 mm, 0], [28 mm, 3 mm], [3 mm, 28 mm], [0, 28 mm]]) - polygon([[3 mm, 3 mm], [20 mm, 3 mm], [3 mm, 20 mm]]) }
+  angle = extrude(plan, 18 mm)
+  beam_screw = hole(angle.front, at: [22 mm, 0], d: 5.4 mm, depth: 3.2 mm)
+  board_screw = hole(angle.left, at: [-18 mm, 0], d: 5.4 mm, depth: 3.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

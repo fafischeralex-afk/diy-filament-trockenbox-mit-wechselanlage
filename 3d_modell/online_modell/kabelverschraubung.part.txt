@@ -1,0 +1,11 @@
+partdown 3
+part "Kabelverschraubung M20" {
+  // Klemmt das 24-V-Kabel in der Schrankseite fest, damit niemand es herausreißt
+  material "Polyamide" (density: 1140 kg/m3)
+  color "#1d1f21"
+  bought
+  designation "Kabelverschraubung M20 × 1,5 mit Mutter"
+  sketch half on xz { half = polygon([[3.7 mm, -12 mm], [10 mm, -12 mm], [10 mm, -7 mm], [13 mm, -7 mm], [13 mm, -1.1 mm], [10 mm, -1.1 mm], [10 mm, 0.06 mm], [13 mm, 0.06 mm], [13 mm, 10 mm], [9 mm, 15 mm], [3.7 mm, 15 mm]]) }
+  gland = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

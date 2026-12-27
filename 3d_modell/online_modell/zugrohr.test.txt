@@ -1,0 +1,45 @@
+{
+ "title": "Seitenwange wird nach außen gedrückt",
+ "format": "5.160",
+ "target": 2,
+ "body": "tie_tubes[0]",
+ "inputs": [
+  "tie_tubes[0].length"
+ ],
+ "partMaterial": "Mild steel",
+ "madeFor": {
+  "loads": "source=d16tb7yn2166136261;axis=z;parts=0cgsn,1,0 0ja40,1,0 0vdna,2,0 0z1xz,1,0 1uupg,1,0 2g24g,1,1 33wzp,24,0 38f09,1,1 3g2tp,1,1 3wnxy,1,0 4h9r5,1,0 4kovb,1,1 6lulp,1,0 6sp6y,1,0 6y981,1,0 78b6x,1,0 8wgl8,1,0 90c0c,1,0 9h0by,4,0 9olgy,3,0 9qogn,2,0 9segz,1,0 b8rp4,24,12 bkhdk,2,0 c2f7g,1,0 ciyjb,1,0 couje,2,0 cq270,24,0 cx1oa,1,0 ddwz0,2,0 djnjs,1,0 ea07f,4,0 edfj1,1,0 ezb2o,1,0 f3cst,2,0 f4kyg,1,1 fngrv,3,1 fzmsl,1,1 gav3s,2,2 i3u9v,1,0 iveza,2,0 iysfu,1,0 j7njm,3,1 k2w25,1,0 kb2kh,1,0 kqi89,1,0 lr4ft,1,0 lscd7,24,12 mvmav,1,1 nuo88,1,0 oz0iy,1,0 p3zyg,1,0 pb1el,2,0 pnipu,1,1 prw5l,8,0 qo5bz,1,1 r7k1c,1,0 rf9r9,2,0 sf9z6,1,1 swxw8,1,1 tkgqp,1,0 u2kvv,1,0 ue4m6,2,0 uxjgj,2,0 uz6vh,1,0 v93nk,1,0 vf4g4,1,0 w3ezi,8,0 wsxjv,2,0 y91dr,2,0 yloa9,1,1 ymvde,1,1 yzf43,24,0 z538j,1,0 zeajk,1,0;2g24g:contact=0,889.8,817.2,879.2 -30,30,-30,30 -30,30,26.9,30;38f09:contact=0,889.8,666.6,736.6 -30,30,-30,30 -30,30,26.9,30;3g2tp:contact=0,889.8,7.6,75.6 -30,30,-30,30 -30,30,26.9,30;4kovb:contact=0,889.8,438.9,516.9 -30,30,-30,6 -30,30,-30,-30;b8rp4:contact=0,889.8,29.1,432.4,457.4,860.7 -30,30,-30,-30,30,30 -30,30,-4,-4,30,30;f4kyg:contact=0,889.8,376.2,440.2 -30,30,-30,30 -30,30,26.9,30;fngrv:contact=0,889.8,741.9,807.9 -30,30,-30,30 -30,30,26.9,30;fzmsl:contact=0,889.8,447.6,515.6 -30,30,-30,30 -30,30,26.9,30;gav3s:contact=0,889.8,0,889.8,0,889.8 -30,30,-30,-30,30,30 -30,30,-30,-30,30,30;j7njm:contact=0,889.8,594.2,662.2 -30,30,-30,30 -30,30,26.9,30;lscd7:contact=0,889.8,5.8,409.9,479.9,881 -30,30,5.4,5.4,30,30 -30,30,-10.6,-10.6,30,30;mvmav:contact=0,889.8,81.9,147.9 -30,30,-30,30 -30,30,26.9,30;pnipu:contact=0,889.8,4.9,434.9 -30,30,-30,30 -30,30,-30,-12;qo5bz:contact=0,889.8,154.2,222.2 -30,30,-30,30 -30,30,26.9,30;sf9z6:contact=0,889.8,230.6,292.6 -30,30,-30,30 -30,30,26.9,30;swxw8:contact=0,889.8,521.9,587.9 -30,30,-30,30 -30,30,26.9,30;yloa9:contact=0,889.8,299.9,369.9 -30,30,-30,30 -30,30,26.9,30;ymvde:contact=0,889.8,0,889.8 -30,30,-30,30 -30,30,-30,30;ymvde:material=Mild steel;gav3s:material=Birch plywood;tie_tubes[0].length @ tie_tubes[0].length:mm1:889.8 @ tie_tubes[0].length=889.8;ymvde:layout=930000,0,444.9,22,128,889.8,60,60;gav3s:layout=395000,454,444.9,-33.5,158.5,889.8,60,60;pnipu:layout=144000,0,219.9,23,-153,889.8,60,60;#=1tkvrva",
+  "touches": "0=1;0:ymvde=1;0:gav3s=1;1=1;1:ymvde=1;1:gav3s=1;1:pnipu=0.45",
+  "strength": "formed=weld;settings=1o5yncp;layers=;figures=362924817;yield=235",
+  "answer": "source=d16tb7yn2166136261;axis=z;solid=3970742906;strength=2880434266;up=[0,0,1];asked=233390328;seconds=20"
+ },
+ "partBox": [
+  [0,-30,-30],
+  [889.8,30,30]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Schrauben rechts",
+   "faces": [
+    "screws_right hole [1,0,0] from [885.8,-22.5,-22.5] to [889.8,-17.5,-17.5] 0t7z-lbb2-251-fxdy-hlbs-@nbwh",
+    "screws_right hole [1,0,0] from [885.8,-22.5,17.5] to [889.8,-17.5,22.5] 0t7z-c520-251-e6db-t1t3-@9gkz",
+    "screws_right hole [1,0,0] from [885.8,17.5,-22.5] to [889.8,22.5,-17.5] 0t7z-bkrc-251-e6db-t1t3-@uqwa",
+    "screws_right hole [1,0,0] from [885.8,17.5,17.5] to [889.8,22.5,22.5] 0t7z-kr0e-251-fxdy-hlbs-@323w"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Zug links",
+   "faces": [
+    "screws_left hole [1,0,0] from [0,-22.5,-22.5] to [4,-17.5,-17.5] 0t7z-lbb2-251-fxdy-hlbs-@4s03",
+    "screws_left hole [1,0,0] from [0,-22.5,17.5] to [4,-17.5,22.5] 0t7z-c520-251-e6db-t1t3-@v4up",
+    "screws_left hole [1,0,0] from [0,17.5,-22.5] to [4,22.5,-17.5] 0t7z-bkrc-251-e6db-t1t3-@u5fg",
+    "screws_left hole [1,0,0] from [0,17.5,17.5] to [4,22.5,22.5] 0t7z-kr0e-251-fxdy-hlbs-@mzy2"
+   ],
+   "force": ["-400 N",0,0]
+  }
+ ]
+}

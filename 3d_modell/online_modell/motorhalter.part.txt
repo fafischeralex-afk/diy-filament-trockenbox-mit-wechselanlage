@@ -1,0 +1,18 @@
+partdown 3
+part "Motorhalter" {
+  // Linkes Ende: hält den Fahrmotor und spannt den Riemen
+  // rough: Außenmaße vom Original
+  material "PETG"
+  color "#3b4046"
+  made by print(walls: 4, infill: 40)
+  sketch plate_plan on xz(38 mm) { plate = rect(48 mm, 47 mm, center: [-33 mm, 18 mm], corner: 5 mm) }
+  plate = extrude(plate_plan, 7 mm)
+  sketch arm_plan on yz(-57 mm) { arm = polygon([[-45 mm, -5 mm], [-34 mm, -15 mm], [-11.5 mm, -15 mm], [-11.5 mm, -8 mm], [-38 mm, 20 mm], [-45 mm, 20 mm]]) }
+  arm = extrude(arm_plan, 33 mm)
+  collar_hole = hole(plate.back, at: [30.5 mm, 20.65 mm], d: 23 mm)
+  // Platz für das Riemenrad
+  sketch pulley_plan on xz(38 mm) { pulley_room = circle(d: 24 mm, center: [-30.5 mm, 20.65 mm]) }
+  pulley_room = cut(pulley_plan, depth: 30 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame motor_face = place(origin: [-30.5 mm, -45 mm, 20.65 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

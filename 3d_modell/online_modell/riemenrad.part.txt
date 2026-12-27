@@ -1,0 +1,10 @@
+partdown 3
+part "Riemenrad" {
+  material "6061-T6"
+  color "#c9ced2"
+  bought
+  designation "GT2-Riemenrad 20 Zähne, 9 mm, Bohrung 5 mm"
+  sketch half on xz { half = polygon([[2.55 mm, 0], [8 mm, 0], [8 mm, 1.5 mm], [5.6 mm, 1.5 mm], [5.6 mm, 12.5 mm], [8 mm, 12.5 mm], [8 mm, 14 mm], [2.55 mm, 14 mm]]) }
+  wheel = revolve(half, axis: y)
+  frame axle = place(origin: [0, 0, 7 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

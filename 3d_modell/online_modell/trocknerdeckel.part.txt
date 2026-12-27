@@ -1,0 +1,14 @@
+partdown 3
+part "Trocknerdeckel" {
+  // Hält mit Magneten und Dichtung; oben nach vorn kippen und herausnehmen
+  material "PIR board" (density: 32 kg/m3, modulus: 6 MPa, yield: 0.12 MPa)
+  color "#2b2e31"
+  made by cut then glue
+  param wide = 424 mm in 300..434 mm "Breite"
+  param high = 256 mm in 240..280 mm "Höhe"
+  sketch lid_plan on xz { lid = rect(wide, high, center: [wide / 2, high / 2]) }
+  lid = extrude(lid_plan, 22 mm)
+  sketch grip_plan on lid.front { grip = slot(from: [wide / 2 - 55 mm, high - 34 mm], to: [wide / 2 + 55 mm, high - 34 mm], width: 20 mm) }
+  grip = cut(grip_plan, depth: 12 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

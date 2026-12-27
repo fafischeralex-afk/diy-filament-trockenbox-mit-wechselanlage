@@ -1,0 +1,14 @@
+partdown 3
+part "Sicherungskasten" {
+  // Vier Flachsicherungen: Heizer, Wechsler, Licht und Lüfter, Reserve; jeder Zweig ist einzeln abgesichert
+  material "ABS"
+  color "#1d1f21"
+  bought
+  designation "Sicherungshalter 4-fach für Flachsicherungen"
+  sketch body_plan on xy { body = rect(38 mm, 56 mm, center: [19.06 mm, 28 mm], corner: 3 mm) }
+  body = extrude(body_plan, 82 mm)
+  sketch fuse_plan on yz(38 mm) { fuses = repeat(rect(19 mm, 6 mm, center: [28 mm, 0]), at: plot(k, from: 0, to: 3, count: 4, at: [0, 17 mm + 16 mm * k])) }
+  fuses = extrude(fuse_plan, 5 mm)
+  color fuses "#d98a3a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

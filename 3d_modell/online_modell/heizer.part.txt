@@ -1,0 +1,36 @@
+partdown 3
+part "Heizer" {
+  // Blechkasten mit zwei Lüftern unten, 24-V-Keramikheizer in der Mitte und Gitter oben: Luft strömt von unten nach oben
+  // Zwei voneinander unabhängige Abschalter sitzen in der Heizleitung: ein Bimetallschalter in der Luft und eine Schmelzsicherung am Gehäuse
+  // rough: Platzhalter, genaue Bauteile folgen
+  material "1018 steel"
+  color "#8f979d"
+  made by cut then bend then drill
+  mass 0.6 kg
+  param wide = 126 mm in 120..140 mm "Breite"
+  param deep = 64 mm in 62..70 mm "Tiefe"
+  param high = 100 mm in 90..120 mm "Höhe"
+  let leg = 20 mm
+  sketch legs_plan on xy { legs = circle(d: 8 mm, center: [7 mm, 7 mm]) + circle(d: 8 mm, center: [wide - 7 mm, 7 mm]) + circle(d: 8 mm, center: [7 mm, deep - 7 mm]) + circle(d: 8 mm, center: [wide - 7 mm, deep - 7 mm]) }
+  legs = extrude(legs_plan, leg + 2 mm)
+  sketch case_plan on xy(leg) { case = rect(wide, deep, center: [wide / 2, deep / 2], corner: 2 mm) - rect(wide - 2 mm, deep - 2 mm, center: [wide / 2, deep / 2], corner: 1 mm) }
+  case = extrude(case_plan, high)
+  // Zwei Lüfter 60 mm, damit nie nur einer allein kühlt
+  sketch fan_plan on xy(leg + 1 mm) { fans = rect(wide - 1 mm, deep - 1 mm, center: [wide / 2, deep / 2]) - circle(d: 56 mm, center: [wide / 2 - 30.5 mm, deep / 2]) - circle(d: 56 mm, center: [wide / 2 + 30.5 mm, deep / 2]) }
+  fans = extrude(fan_plan, 24 mm)
+  sketch hub_plan on xy(leg + 6 mm) { hubs = circle(d: 24 mm, center: [wide / 2 - 30.5 mm, deep / 2]) + circle(d: 24 mm, center: [wide / 2 + 30.5 mm, deep / 2]) + rect(wide - 2 mm, 4 mm, center: [wide / 2, deep / 2]) }
+  hubs = extrude(hub_plan, 14 mm)
+  // Heizrippen
+  sketch fin_plan on xy(leg + 45 mm) { fins = repeat(rect(1.2 mm, deep - 1 mm, center: [0, deep / 2]), at: plot(k, from: 0, to: 18, count: 19, at: [9 mm + 6 mm * k, 0])) }
+  fins = extrude(fin_plan, 24 mm)
+  sketch core_plan on xy(leg + 48 mm) { cores = rect(wide - 1 mm, 5 mm, center: [wide / 2, deep / 3]) + rect(wide - 1 mm, 5 mm, center: [wide / 2, deep * 2 / 3]) }
+  cores = extrude(core_plan, 18 mm)
+  // Gitter mit 5 mm Öffnung, damit kein Finger und kein Filament hineinkommt
+  sketch grid_plan on xy(leg + high - 4 mm) { bars = repeat(rect(1.5 mm, deep - 1 mm, center: [0, deep / 2]), at: plot(k, from: 0, to: 18, count: 19, at: [4.5 mm + 6.5 mm * k, 0])) }
+  bars = extrude(grid_plan, 2 mm)
+  // Die zwei Abschalter
+  sketch switch_plan on xz { switches = circle(d: 14 mm, center: [wide / 2 - 25 mm, leg + high - 14 mm]) + rect(18 mm, 9 mm, center: [wide / 2 + 25 mm, leg + 57 mm], corner: 2 mm) }
+  switches = extrude(switch_plan, 6 mm)
+  color switches "#c9463a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

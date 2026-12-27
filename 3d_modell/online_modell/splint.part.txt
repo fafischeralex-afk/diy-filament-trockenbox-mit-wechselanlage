@@ -1,0 +1,12 @@
+partdown 3
+part "Splint" {
+  // Hält das Rohr zwischen den Wangen; von Hand gesteckt und gezogen
+  // rough: als glatter Stift gezeichnet
+  material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 235 MPa)
+  color "#aab0b5"
+  bought
+  designation "Splint DIN 94, 3,2 × 32 mm, verzinkt"
+  sketch round_plan on xy(-16 mm) { round = circle(d: 3.2 mm) }
+  pin = extrude(round_plan, 32 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

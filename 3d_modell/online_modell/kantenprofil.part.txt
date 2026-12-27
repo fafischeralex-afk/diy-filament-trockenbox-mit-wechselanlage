@@ -1,0 +1,17 @@
+partdown 3
+part "Kantenprofil" {
+  // Gummiprofil auf der gesägten Blechkante: deckt den Grat ab und dichtet die Scheibe
+  use door = part("tuer.part")
+  material "Rubber" (density: 1200 kg/m3)
+  color "#141517"
+  bought
+  designation "Kantenschutzprofil für 1 bis 2 mm Blech, schwarz, mit Klemmeinlage"
+  let mid = door.sill + door.win_h / 2
+  sketch web_plan on xz(17.06 mm) { web = rect(door.win_w - 0.12 mm, door.win_h - 0.12 mm, center: [door.w / 2, mid], corner: 4 mm) - rect(door.win_w - 3.2 mm, door.win_h - 3.2 mm, center: [door.w / 2, mid], corner: 3 mm) }
+  web = extrude(web_plan, 4.94 mm)
+  sketch front_plan on xz(20.06 mm) { lip = rect(door.win_w + 11 mm, door.win_h + 11 mm, center: [door.w / 2, mid], corner: 9 mm) - rect(door.win_w - 3.2 mm, door.win_h - 3.2 mm, center: [door.w / 2, mid], corner: 3 mm) }
+  front_lip = extrude(front_plan, 1.94 mm)
+  sketch back_plan on xz(17.06 mm) { lip = rect(door.win_w + 11 mm, door.win_h + 11 mm, center: [door.w / 2, mid], corner: 9 mm) - rect(door.win_w - 3.2 mm, door.win_h - 3.2 mm, center: [door.w / 2, mid], corner: 3 mm) }
+  back_lip = extrude(back_plan, 1.88 mm)
+  frame inside = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

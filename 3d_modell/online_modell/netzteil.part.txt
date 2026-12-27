@@ -1,0 +1,13 @@
+partdown 3
+part "Netzteil" {
+  // Geschlossenes, geprüftes Netzteil: im Selbstbau gibt es nur 24 Volt
+  material "ABS"
+  color "#1d1f21"
+  mass 0.9 kg
+  bought
+  designation "Tischnetzteil 24 V, 9,2 A, 221 W, geschlossen, geprüft, z. B. Mean Well GST220A24"
+  sketch body_plan on xy { body = rect(210 mm, 85 mm, center: [105 mm, 42.5 mm], corner: 8 mm) }
+  body = extrude(body_plan, 46 mm)
+  soft = fillet(edges(body.top, body.sides), 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

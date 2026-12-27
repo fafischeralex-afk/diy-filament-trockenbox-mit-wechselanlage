@@ -1,0 +1,11 @@
+partdown 3
+part "Zahnriemen" {
+  material "Rubber" (density: 1200 kg/m3)
+  color "#17181a"
+  bought
+  designation "GT2-Riemen 9 mm breit, offen, etwa 1,1 m"
+  param reach = 458.5 mm in 200..900 mm "Achsabstand"
+  sketch loop_plan on xz(-4.5 mm) { loop = slot(from: [0, 0], to: [reach, 0], width: 14.1 mm) - slot(from: [0, 0], to: [reach, 0], width: 11.3 mm) }
+  loop = extrude(loop_plan, 9 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

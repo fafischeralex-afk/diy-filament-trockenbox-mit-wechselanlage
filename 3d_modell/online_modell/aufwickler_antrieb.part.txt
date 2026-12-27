@@ -1,0 +1,15 @@
+partdown 3
+part "Aufwickler Antrieb" {
+  // Hintere Welle: Schiebt der Wechsler Filament zurück, dreht es das Rad in der Mitte und damit die Trommeln und die Rolle
+  // Beim Abziehen läuft das Rad auf seinem Freilauf, und die Rolle dreht sich frei
+  // rough: Welle, Rad, Freilauf, zwei Kugellager und zwei Trommeln mit Gummiband als ein Teil gezeichnet
+  material "ASA"
+  color "#24272a"
+  made by print(walls: 4, infill: 40)
+  param w = 68 mm in 40..73 mm "Rollenbreite"
+  let near = w / 2 + 0.6 mm
+  let far = w / 2 + 1.8 mm
+  sketch half on xz { half = polygon([[0, -far], [36.6 mm, -far], [36.6 mm, -near], [32.5 mm, -near], [32.5 mm, -13.5 mm], [6 mm, -13.5 mm], [6 mm, -12.4 mm], [11 mm, -12.4 mm], [11 mm, -6.1 mm], [6 mm, -6.1 mm], [6 mm, -5.7 mm], [15 mm, -5.7 mm], [15 mm, -3 mm], [14.2 mm, 0], [15 mm, 3 mm], [15 mm, 5.7 mm], [6 mm, 5.7 mm], [6 mm, 6.1 mm], [11 mm, 6.1 mm], [11 mm, 12.4 mm], [6 mm, 12.4 mm], [6 mm, 13.5 mm], [32.5 mm, 13.5 mm], [32.5 mm, near], [36.6 mm, near], [36.6 mm, far], [0, far]]) }
+  shaft = revolve(half, axis: y)
+  frame axle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

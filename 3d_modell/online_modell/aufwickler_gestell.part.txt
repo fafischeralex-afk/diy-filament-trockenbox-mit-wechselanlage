@@ -1,0 +1,32 @@
+partdown 3
+part "Aufwickler Gestell" {
+  // Klemmt auf den zwei Tragrohren und lässt sich seitlich auf jede Rollenbreite schieben
+  // Prinzip Filamentalist (Enraged Rabbit, GPL v3), hier als eigene Form für unsere Rohre
+  // rough: als ein Teil gezeichnet, gedruckt werden zwei Hälften und der Andruckarm
+  material "ASA"
+  color "#2f3337"
+  made by print(walls: 4, infill: 40)
+  // Zwei Wangen mit den Lagersitzen, unten offen für die Rohre
+  sketch cheek_left on yz(-12.5 mm) { cheek = polygon([[-84 mm, 9 mm], [-58 mm, 9 mm], [-55 mm, -4 mm], [-29 mm, -4 mm], [-26 mm, 9 mm], [26 mm, 9 mm], [29 mm, -4 mm], [55 mm, -4 mm], [58 mm, 9 mm], [100 mm, 9 mm], [128 mm, 30 mm], [128 mm, 52 mm], [114 mm, 64 mm], [96 mm, 64 mm], [92 mm, 50 mm], [70 mm, 46 mm], [48 mm, 27 mm], [-44 mm, 27 mm], [-56 mm, 40 mm], [-76 mm, 40 mm], [-84 mm, 34 mm]]) - circle(d: 21.6 mm, center: [-42 mm, 0]) - circle(d: 21.6 mm, center: [42 mm, 0]) - circle(d: 22.3 mm, center: [-66 mm, 26 mm]) - circle(d: 22.3 mm, center: [84 mm, 26 mm]) }
+  left = extrude(cheek_left, 6.5 mm)
+  sketch cheek_right on yz(6 mm) { cheek = polygon([[-84 mm, 9 mm], [-58 mm, 9 mm], [-55 mm, -4 mm], [-29 mm, -4 mm], [-26 mm, 9 mm], [26 mm, 9 mm], [29 mm, -4 mm], [55 mm, -4 mm], [58 mm, 9 mm], [100 mm, 9 mm], [128 mm, 30 mm], [128 mm, 52 mm], [114 mm, 64 mm], [96 mm, 64 mm], [92 mm, 50 mm], [70 mm, 46 mm], [48 mm, 27 mm], [-44 mm, 27 mm], [-56 mm, 40 mm], [-76 mm, 40 mm], [-84 mm, 34 mm]]) - circle(d: 21.6 mm, center: [-42 mm, 0]) - circle(d: 21.6 mm, center: [42 mm, 0]) - circle(d: 22.3 mm, center: [-66 mm, 26 mm]) - circle(d: 22.3 mm, center: [84 mm, 26 mm]) }
+  right = extrude(cheek_right, 6.5 mm)
+  // Rinne: Filamentspitze von vorn hineinschieben, sie läuft nach hinten zum Umlenkrad
+  sketch channel_plan on yz(-6.2 mm) { channel = polygon([[-84 mm, 11.5 mm], [47 mm, 11.5 mm], [61 mm, 17 mm], [67.5 mm, 28 mm], [67.5 mm, 35 mm], [65.5 mm, 35 mm], [58.5 mm, 21 mm], [44 mm, 14.5 mm], [-84 mm, 14.5 mm]]) }
+  channel = extrude(channel_plan, 12.4 mm)
+  // Hinten der Auslass mit Steckanschluss für den Schlauch zum Wechsler
+  sketch block_plan on yz(-6.2 mm) { outlet_block = rect(24 mm, 20 mm, center: [116 mm, 40 mm]) }
+  block = extrude(block_plan, 12.4 mm)
+  sketch fitting_plan on xz(-128 mm) { fitting = circle(d: 10 mm, center: [0, 41.1 mm]) }
+  fitting = extrude(fitting_plan, 8 mm, down: true)
+  color fitting "#e8622a"
+  path = hole(fitting.end, at: [0, 41.1 mm], d: 2.6 mm, depth: 34 mm)
+  // Andruckarm mit kleinem Kugellager, eine Feder drückt ihn auf das Filament
+  sketch arm_plan on yz(-5 mm) { arm = polygon([[115 mm, 55 mm], [114 mm, 62 mm], [84 mm, 56 mm], [77 mm, 52 mm], [80 mm, 47 mm]]) + circle(d: 10 mm, center: [84 mm, 47.2 mm]) }
+  arm = extrude(arm_plan, 10 mm)
+  sketch pivot_plan on yz(-12.5 mm) { pivot = circle(d: 5 mm, center: [110 mm, 58 mm]) }
+  pivot = extrude(pivot_plan, 25 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame drive = place(origin: [0, 84 mm, 26 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame idler = place(origin: [0, -66 mm, 26 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

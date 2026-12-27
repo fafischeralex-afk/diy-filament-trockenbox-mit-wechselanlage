@@ -1,0 +1,10 @@
+# Bericht
+Markdown==3.11.5
+Pillow==13.0.0
+# Rechnungen und Testmodelle
+numpy==2.5.5
+scipy==1.18.1
+trimesh==5.2.6
+# Simulation mit Happy Hare
+Jinja2==3.1.6
+greenlet==3.5.6

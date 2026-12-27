@@ -1,0 +1,12 @@
+partdown 3
+assembly "Aufwickler" {
+  // Einer je geladener Rolle, ohne Motor und ohne Kabel: Das zurückgeschobene Filament wickelt sich selbst auf
+  param w = 68 mm in 40..73 mm "Rollenbreite"
+  use body = part("aufwickler_gestell.part")
+  use drive = part("aufwickler_antrieb.part", w: w)
+  use idler = part("aufwickler_laufwelle.part", w: w)
+  frame place_body = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint body_joint = fixed(place_body, body.seat, same_way: true)
+  joint drive_joint = fixed(body.drive, drive.axle, same_way: true)
+  joint idler_joint = fixed(body.idler, idler.axle, same_way: true)
+}

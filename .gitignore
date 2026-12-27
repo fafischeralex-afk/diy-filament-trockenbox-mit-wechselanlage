@@ -1,0 +1,32 @@
+# Geheimes gehört nie hierher
+.env
+.env.*
+*.pem
+*.key
+
+# installierte Pakete
+node_modules/
+venv/
+.venv/
+__pycache__/
+
+# Ausgaben, die sich neu erzeugen lassen
+*.mesh.txt
+*.stress.txt
+*.gcode
+*.gcode.ini
+farbtest.3mf
+bemalt.3mf
+
+# fremder Code für die Simulation
+Happy-Hare/
+
+# Zwischendateien für Modell, Bericht und Bilder
+werkstatt/modell/.online.json
+werkstatt/modell/look.png
+werkstatt/bericht/bericht.html
+werkstatt/bericht/*.png
+werkstatt/bericht/*.pts.json
+werkstatt/bericht/*.scene.json
+werkstatt/bericht/offen.json
+werkstatt/bericht/zu.json

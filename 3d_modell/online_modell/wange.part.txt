@@ -1,0 +1,28 @@
+partdown 3
+part "Seitenwange" {
+  // Multiplexplatte links und rechts, nimmt alle Rohre auf; beide Platten gemeinsam bohren
+  material "Birch plywood" (density: 680 kg/m3, modulus: 8 GPa, yield: 30 MPa)
+  color "#c9a877"
+  made by saw then drill
+  param t = 18 mm in 15..24 mm "Dicke"
+  param tube_hole = 21.8 mm in 21.5..22.5 mm "Bohrung für die Rohre"
+  sketch side_plan on yz { side = rect(217 mm, 909 mm, center: [154.5 mm, 530.5 mm]) }
+  board = extrude(side_plan, t)
+  // Je Reihe zwei Rohre im Abstand 84 mm: jede Rolle von etwa 150 bis 205 mm liegt sicher darin
+  tube_holes = hole(board.right, at: [
+    [104 mm, 118 mm],
+    [188 mm, 118 mm],
+    [104 mm, 372 mm],
+    [104 mm, 634 mm]], d: tube_hole)
+  // Je vier Löcher für die angeschweißten Platten der zwei Zugrohre
+  // why: ohne feste Verbindung könnten die Wangen auseinandergehen und eine ganze Reihe fallen lassen
+  tie_screws = hole(board.right, at: [[168 mm, 352 mm], [168 mm, 392 mm], [208 mm, 352 mm], [208 mm, 392 mm], [168 mm, 614 mm], [168 mm, 654 mm], [208 mm, 614 mm], [208 mm, 654 mm]], d: 5 mm)
+  // Löcher für die Schrauben durch die Schrankwand
+  wall_screws = hole(board.right, at: [[70 mm, 963 mm], [230 mm, 963 mm], [70 mm, 100 mm], [230 mm, 100 mm]], d: 5.5 mm)
+  // Bohrung für den Winkel, der den Querträger des Wechslers hält
+  beam_hole = hole(board.right, at: [184.5 mm, 893 mm], d: 5.5 mm)
+  // Ausgang für den Schlauch zum Drucker, links und rechts gleich gebohrt
+  outlet_hole = hole(board.right, at: [100 mm, 946 mm], d: 28.5 mm)
+  frame tube_seats = axis(tube_holes, at: board.right)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

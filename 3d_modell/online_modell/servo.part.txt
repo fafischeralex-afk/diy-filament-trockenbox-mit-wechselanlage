@@ -1,0 +1,13 @@
+partdown 3
+part "Servo" {
+  // Hebt und senkt das Antriebsrad
+  material "Servo" (density: 1500 kg/m3)
+  color "#24272a"
+  bought
+  designation "Standard-Servo klein, Metallgetriebe"
+  sketch body_plan on yz { body = rect(23 mm, 12 mm, center: [0, 0], corner: 1 mm) }
+  body = extrude(body_plan, 20 mm)
+  sketch ear_plan on yz(13 mm) { ears = rect(33 mm, 12 mm) }
+  ears = extrude(ear_plan, 2.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

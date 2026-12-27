@@ -1,0 +1,15 @@
+partdown 3
+part "Deckplatte" {
+  // Eichenplatte: macht aus dem Büroschrank ein Möbel, trägt die Kippsicherung
+  material "Oak" (density: 710 kg/m3, modulus: 11 GPa, yield: 40 MPa)
+  color "#b98a54"
+  made by saw then router
+  // why: 18 mm dick und 400 mm tief, so gibt es Eiche-Leimholz fertig im Baumarkt
+  param t = 18 mm in 16..30 mm "Dicke"
+  sketch plan on xy { outline = rect(946 mm, 400 mm, center: [0, 200 mm], corner: [10 mm, 10 mm, 2 mm, 2 mm]) }
+  board = extrude(plan, t)
+  // Für die Wandwinkel: M6 durch Platte und Schrankdach, innen mit großen Scheiben
+  bracket_bolts = hole(board.top, at: [[-318 mm, 368 mm], [-282 mm, 368 mm], [-318 mm, 336 mm], [-282 mm, 336 mm], [282 mm, 368 mm], [318 mm, 368 mm], [282 mm, 336 mm], [318 mm, 336 mm]], d: 6.5 mm)
+  soft_edge = fillet(edges(board.top + board.bottom, board.front), 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

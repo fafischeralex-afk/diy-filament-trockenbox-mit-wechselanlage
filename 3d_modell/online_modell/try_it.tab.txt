@@ -1,0 +1,1428 @@
+{
+ "title": "Try it",
+ "about": "Türen öffnen, Rollen nehmen und mehrfarbig drucken",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "illustrated",
+ "floor": {
+  "material": "smooth_concrete"
+ },
+ "place": {
+  "sky": "evening",
+  "walls": {
+   "x": [
+    "-1.5 m",
+    "2.7 m"
+   ],
+   "y": [
+    "-3.2 m",
+    "0.42 m"
+   ],
+   "high": "2.55 m",
+   "material": "painted_brick",
+   "color": "#d9d5cb"
+  }
+ },
+ "design": {
+  "fixed": true,
+  "finish": {
+   "pane_left": "glass",
+   "pane_right": "glass",
+   "side_lights": "glow",
+   "top_light": "glow"
+  },
+  "hollow": [
+   "cabinet",
+   "tie_tubes"
+  ],
+  "loose": [
+   "row_0.p03"
+  ]
+ },
+ "joints": {
+  "door_l": {
+   "start": "0 deg",
+   "friction": "0.4 N·m"
+  },
+  "door_r": {
+   "start": "0 deg",
+   "friction": "0.4 N·m"
+  },
+  "changer.selector": {
+   "sound": "motor"
+  }
+ },
+ "grips": {
+  "handle_left": {
+   "kind": "wrap",
+   "at": [
+    0,
+    "-14 mm",
+    "180 mm"
+   ],
+   "from": [
+    0,
+    -1,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  },
+  "handle_right": {
+   "kind": "wrap",
+   "at": [
+    0,
+    "-14 mm",
+    "180 mm"
+   ],
+   "from": [
+    0,
+    -1,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  },
+  "row_0.p03": {
+   "kind": "wrap",
+   "at": [
+    0,
+    "90 mm",
+    0
+   ],
+   "from": [
+    0,
+    1,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "props": {
+  "bench": {
+   "model": "workbench",
+   "at": [
+    "1500 mm",
+    "400 mm",
+    0
+   ]
+  },
+  "tools": {
+   "model": "tool_wall",
+   "at": [
+    "1750 mm",
+    "400 mm",
+    "1330 mm"
+   ]
+  },
+  "plant": {
+   "model": "snake_plant",
+   "at": [
+    "-860 mm",
+    "170 mm",
+    0
+   ],
+   "size": 1.35
+  },
+  "stool": {
+   "model": "stool",
+   "at": [
+    "820 mm",
+    "-800 mm",
+    0
+   ]
+  },
+  "boxes": {
+   "model": "carton",
+   "at": [
+    "1900 mm",
+    "120 mm",
+    "900 mm"
+   ]
+  },
+  "cup": {
+   "model": "mug",
+   "at": [
+    "1390 mm",
+    "-40 mm",
+    "900 mm"
+   ],
+   "color": "#d98a3a"
+  },
+  "printer": {
+   "at": [
+    "980 mm",
+    "10 mm",
+    "900 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "420 mm",
+      "380 mm",
+      "62 mm"
+     ],
+     "round": "8 mm",
+     "at": [
+      0,
+      0,
+      "37 mm"
+     ],
+     "color": "#26292c",
+     "finish": "matte"
+    },
+    {
+     "box": [
+      "96 mm",
+      "6 mm",
+      "40 mm"
+     ],
+     "round": "3 mm",
+     "at": [
+      "120 mm",
+      "-192 mm",
+      "40 mm"
+     ],
+     "color": "#0f1214",
+     "finish": "gloss"
+    },
+    {
+     "box": [
+      "84 mm",
+      "2 mm",
+      "30 mm"
+     ],
+     "at": [
+      "120 mm",
+      "-196 mm",
+      "40 mm"
+     ],
+     "color": "#5cc3e8",
+     "finish": "glow"
+    },
+    {
+     "box": [
+      "220 mm",
+      "220 mm",
+      "14 mm"
+     ],
+     "at": [
+      0,
+      "-10 mm",
+      "86 mm"
+     ],
+     "color": "#8f979d",
+     "finish": "metal"
+    },
+    {
+     "box": [
+      "250 mm",
+      "250 mm",
+      "6 mm"
+     ],
+     "round": "2 mm",
+     "at": [
+      0,
+      "-10 mm",
+      "103 mm"
+     ],
+     "color": "#1b1d1f",
+     "finish": "matte"
+    },
+    {
+     "box": [
+      "40 mm",
+      "40 mm",
+      "450 mm"
+     ],
+     "round": "3 mm",
+     "at": [
+      "-190 mm",
+      "60 mm",
+      "293 mm"
+     ],
+     "color": "#1d2023",
+     "finish": "metal"
+    },
+    {
+     "box": [
+      "40 mm",
+      "40 mm",
+      "450 mm"
+     ],
+     "round": "3 mm",
+     "at": [
+      "190 mm",
+      "60 mm",
+      "293 mm"
+     ],
+     "color": "#1d2023",
+     "finish": "metal"
+    },
+    {
+     "box": [
+      "420 mm",
+      "40 mm",
+      "40 mm"
+     ],
+     "round": "3 mm",
+     "at": [
+      0,
+      "60 mm",
+      "538 mm"
+     ],
+     "color": "#1d2023",
+     "finish": "metal"
+    },
+    {
+     "box": [
+      "52 mm",
+      "46 mm",
+      "56 mm"
+     ],
+     "round": "5 mm",
+     "at": [
+      "-120 mm",
+      "40 mm",
+      "586 mm"
+     ],
+     "color": "#e8622a",
+     "finish": "matte"
+    }
+   ]
+  },
+  "head": {
+   "at": [
+    "980 mm",
+    "10 mm",
+    "1006 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "400 mm",
+      "22 mm",
+      "26 mm"
+     ],
+     "round": "3 mm",
+     "at": [
+      0,
+      "34 mm",
+      "74 mm"
+     ],
+     "color": "#2b2e31",
+     "finish": "metal",
+     "ghost": true
+    },
+    {
+     "box": [
+      "62 mm",
+      "46 mm",
+      "74 mm"
+     ],
+     "round": "8 mm",
+     "at": [
+      0,
+      0,
+      "66 mm"
+     ],
+     "color": "#2b2e31",
+     "finish": "matte",
+     "ghost": true
+    },
+    {
+     "box": [
+      "40 mm",
+      "4 mm",
+      "40 mm"
+     ],
+     "round": "4 mm",
+     "at": [
+      0,
+      "-24 mm",
+      "70 mm"
+     ],
+     "color": "#e8622a",
+     "finish": "matte",
+     "ghost": true
+    },
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       "1.5 mm",
+       0
+      ],
+      [
+       "7 mm",
+       "9 mm"
+      ],
+      [
+       "7 mm",
+       "30 mm"
+      ],
+      [
+       0,
+       "30 mm"
+      ]
+     ],
+     "at": [
+      0,
+      0,
+      "1 mm"
+     ],
+     "color": "#c9a24a",
+     "finish": "metal",
+     "ghost": true
+    }
+   ]
+  },
+  "hose": {
+   "shapes": [
+    {
+     "tube": [
+      [
+       "462 mm",
+       "100 mm",
+       "952 mm"
+      ],
+      [
+       "525 mm",
+       "100 mm",
+       "952 mm"
+      ],
+      [
+       "620 mm",
+       "94 mm",
+       "1010 mm"
+      ],
+      [
+       "690 mm",
+       "80 mm",
+       "1190 mm"
+      ],
+      [
+       "735 mm",
+       "66 mm",
+       "1420 mm"
+      ],
+      [
+       "785 mm",
+       "56 mm",
+       "1590 mm"
+      ],
+      [
+       "840 mm",
+       "50 mm",
+       "1610 mm"
+      ],
+      [
+       "860 mm",
+       "50 mm",
+       "1560 mm"
+      ],
+      [
+       "860 mm",
+       "50 mm",
+       "1512 mm"
+      ]
+     ],
+     "d": "7 mm",
+     "color": "#e9eef0",
+     "finish": "gloss",
+     "ghost": true
+    }
+   ]
+  },
+  "feed": {
+   "shapes": [
+    {
+     "tube": [
+      [
+       "860 mm",
+       "50 mm",
+       "1460 mm"
+      ],
+      [
+       "862 mm",
+       "20 mm",
+       "1440 mm"
+      ],
+      [
+       "910 mm",
+       "6 mm",
+       "1330 mm"
+      ],
+      [
+       "970 mm",
+       "6 mm",
+       "1230 mm"
+      ],
+      [
+       "980 mm",
+       "10 mm",
+       "1160 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#e9eef0",
+     "finish": "gloss",
+     "ghost": true
+    }
+   ]
+  },
+  "band1": {
+   "at": [
+    "980 mm",
+    0,
+    "1006 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       "44 mm",
+       0
+      ],
+      [
+       "48.8 mm",
+       "8.5 mm"
+      ],
+      [
+       "52 mm",
+       "17 mm"
+      ],
+      [
+       "49 mm",
+       "17 mm"
+      ],
+      [
+       "41 mm",
+       "3 mm"
+      ],
+      [
+       0,
+       "3 mm"
+      ]
+     ],
+     "color": "#3a4fc9",
+     "finish": "matte",
+     "ghost": true
+    }
+   ]
+  },
+  "band2": {
+   "at": [
+    "980 mm",
+    0,
+    "1023 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "lathe": [
+      [
+       "49 mm",
+       0
+      ],
+      [
+       "52 mm",
+       0
+      ],
+      [
+       "55.3 mm",
+       "8.5 mm"
+      ],
+      [
+       "57 mm",
+       "17 mm"
+      ],
+      [
+       "54 mm",
+       "17 mm"
+      ]
+     ],
+     "color": "#2b6ad6",
+     "finish": "matte",
+     "ghost": true
+    }
+   ]
+  },
+  "band3": {
+   "at": [
+    "980 mm",
+    0,
+    "1040 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "lathe": [
+      [
+       "54 mm",
+       0
+      ],
+      [
+       "57 mm",
+       0
+      ],
+      [
+       "58.3 mm",
+       "8.5 mm"
+      ],
+      [
+       "58 mm",
+       "17 mm"
+      ],
+      [
+       "55 mm",
+       "17 mm"
+      ]
+     ],
+     "color": "#d12f2f",
+     "finish": "matte",
+     "ghost": true
+    }
+   ]
+  },
+  "band4": {
+   "at": [
+    "980 mm",
+    0,
+    "1057 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "lathe": [
+      [
+       "55 mm",
+       0
+      ],
+      [
+       "58 mm",
+       0
+      ],
+      [
+       "56.8 mm",
+       "8.5 mm"
+      ],
+      [
+       "54 mm",
+       "17 mm"
+      ],
+      [
+       "51 mm",
+       "17 mm"
+      ]
+     ],
+     "color": "#f07a22",
+     "finish": "matte",
+     "ghost": true
+    }
+   ]
+  },
+  "band5": {
+   "at": [
+    "980 mm",
+    0,
+    "1074 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "lathe": [
+      [
+       "51 mm",
+       0
+      ],
+      [
+       "54 mm",
+       0
+      ],
+      [
+       "51.3 mm",
+       "8.5 mm"
+      ],
+      [
+       "47 mm",
+       "17 mm"
+      ],
+      [
+       "44 mm",
+       "17 mm"
+      ]
+     ],
+     "color": "#f7cf2e",
+     "finish": "matte",
+     "ghost": true
+    }
+   ]
+  },
+  "band6": {
+   "at": [
+    "980 mm",
+    0,
+    "1091 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "lathe": [
+      [
+       "44 mm",
+       0
+      ],
+      [
+       "47 mm",
+       0
+      ],
+      [
+       "44.8 mm",
+       "8.5 mm"
+      ],
+      [
+       "41 mm",
+       "17 mm"
+      ],
+      [
+       "38 mm",
+       "17 mm"
+      ]
+     ],
+     "color": "#6cbf43",
+     "finish": "matte",
+     "ghost": true
+    }
+   ]
+  },
+  "band7": {
+   "at": [
+    "980 mm",
+    0,
+    "1108 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "lathe": [
+      [
+       "38 mm",
+       0
+      ],
+      [
+       "41 mm",
+       0
+      ],
+      [
+       "41.3 mm",
+       "8.5 mm"
+      ],
+      [
+       "40 mm",
+       "17 mm"
+      ],
+      [
+       "37 mm",
+       "17 mm"
+      ]
+     ],
+     "color": "#1fb0c9",
+     "finish": "matte",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "16 deg",
+   "9 deg"
+  ],
+  "at": [
+   "330 mm",
+   "60 mm",
+   "760 mm"
+  ],
+  "span": "2700 mm"
+ },
+ "scenes": [
+  {
+   "title": "Bunt drucken",
+   "duration": "14.1 s",
+   "expect": [
+    "joint of changer.selector over 350 mm"
+   ],
+   "inputs": [
+    "cabinet.width = 930 mm",
+    "cabinet.depth = 400 mm",
+    "cabinet.height = 1000 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.2 s",
+     "for": "1.6 s",
+     "camera": {
+      "from": [
+       "16 deg",
+       "7 deg"
+      ],
+      "at": [
+       "480 mm",
+       "60 mm",
+       "1050 mm"
+      ],
+      "span": "1900 mm"
+     },
+     "button": "Druck starten"
+    },
+    {
+     "t": "1.60 s",
+     "for": "0.6 s",
+     "drive": "changer.selector",
+     "to": "34 mm",
+     "hand": false
+    },
+    {
+     "t": "2.10 s",
+     "for": "0.25 s",
+     "change": "hose",
+     "color": "#3a4fc9"
+    },
+    {
+     "t": "2.20 s",
+     "for": "0.25 s",
+     "change": "feed",
+     "color": "#3a4fc9"
+    },
+    {
+     "t": "2.40 s",
+     "for": "0.5 s",
+     "change": "band1",
+     "opacity": 1
+    },
+    {
+     "t": "2.40 s",
+     "for": "0.5 s",
+     "change": "head",
+     "shift": [
+      0,
+      0,
+      "18 mm"
+     ]
+    },
+    {
+     "t": "3.05 s",
+     "for": "0.6 s",
+     "drive": "changer.selector",
+     "to": "0 mm",
+     "hand": false
+    },
+    {
+     "t": "3.55 s",
+     "for": "0.25 s",
+     "change": "hose",
+     "color": "#2b6ad6"
+    },
+    {
+     "t": "3.65 s",
+     "for": "0.25 s",
+     "change": "feed",
+     "color": "#2b6ad6"
+    },
+    {
+     "t": "3.85 s",
+     "for": "0.5 s",
+     "change": "band2",
+     "opacity": 1
+    },
+    {
+     "t": "3.85 s",
+     "for": "0.5 s",
+     "change": "head",
+     "shift": [
+      0,
+      0,
+      "35 mm"
+     ]
+    },
+    {
+     "t": "4.50 s",
+     "for": "0.6 s",
+     "drive": "changer.selector",
+     "to": "17 mm",
+     "hand": false
+    },
+    {
+     "t": "5.00 s",
+     "for": "0.25 s",
+     "change": "hose",
+     "color": "#d12f2f"
+    },
+    {
+     "t": "5.10 s",
+     "for": "0.25 s",
+     "change": "feed",
+     "color": "#d12f2f"
+    },
+    {
+     "t": "5.30 s",
+     "for": "0.5 s",
+     "change": "band3",
+     "opacity": 1
+    },
+    {
+     "t": "5.30 s",
+     "for": "0.5 s",
+     "change": "head",
+     "shift": [
+      0,
+      0,
+      "52 mm"
+     ]
+    },
+    {
+     "t": "5.95 s",
+     "for": "0.6 s",
+     "drive": "changer.selector",
+     "to": "85 mm",
+     "hand": false
+    },
+    {
+     "t": "6.45 s",
+     "for": "0.25 s",
+     "change": "hose",
+     "color": "#f07a22"
+    },
+    {
+     "t": "6.55 s",
+     "for": "0.25 s",
+     "change": "feed",
+     "color": "#f07a22"
+    },
+    {
+     "t": "6.75 s",
+     "for": "0.5 s",
+     "change": "band4",
+     "opacity": 1
+    },
+    {
+     "t": "6.75 s",
+     "for": "0.5 s",
+     "change": "head",
+     "shift": [
+      0,
+      0,
+      "69 mm"
+     ]
+    },
+    {
+     "t": "7.40 s",
+     "for": "0.6 s",
+     "drive": "changer.selector",
+     "to": "153 mm",
+     "hand": false
+    },
+    {
+     "t": "7.90 s",
+     "for": "0.25 s",
+     "change": "hose",
+     "color": "#f7cf2e"
+    },
+    {
+     "t": "8.00 s",
+     "for": "0.25 s",
+     "change": "feed",
+     "color": "#f7cf2e"
+    },
+    {
+     "t": "8.20 s",
+     "for": "0.5 s",
+     "change": "band5",
+     "opacity": 1
+    },
+    {
+     "t": "8.20 s",
+     "for": "0.5 s",
+     "change": "head",
+     "shift": [
+      0,
+      0,
+      "86 mm"
+     ]
+    },
+    {
+     "t": "8.85 s",
+     "for": "0.6 s",
+     "drive": "changer.selector",
+     "to": "221 mm",
+     "hand": false
+    },
+    {
+     "t": "9.35 s",
+     "for": "0.25 s",
+     "change": "hose",
+     "color": "#6cbf43"
+    },
+    {
+     "t": "9.45 s",
+     "for": "0.25 s",
+     "change": "feed",
+     "color": "#6cbf43"
+    },
+    {
+     "t": "9.65 s",
+     "for": "0.5 s",
+     "change": "band6",
+     "opacity": 1
+    },
+    {
+     "t": "9.65 s",
+     "for": "0.5 s",
+     "change": "head",
+     "shift": [
+      0,
+      0,
+      "103 mm"
+     ]
+    },
+    {
+     "t": "10.30 s",
+     "for": "0.6 s",
+     "drive": "changer.selector",
+     "to": "357 mm",
+     "hand": false
+    },
+    {
+     "t": "10.80 s",
+     "for": "0.25 s",
+     "change": "hose",
+     "color": "#1fb0c9"
+    },
+    {
+     "t": "10.90 s",
+     "for": "0.25 s",
+     "change": "feed",
+     "color": "#1fb0c9"
+    },
+    {
+     "t": "11.10 s",
+     "for": "0.5 s",
+     "change": "band7",
+     "opacity": 1
+    },
+    {
+     "t": "11.10 s",
+     "for": "0.5 s",
+     "change": "head",
+     "shift": [
+      0,
+      0,
+      "120 mm"
+     ]
+    },
+    {
+     "t": "11.75 s",
+     "for": "0.8 s",
+     "change": "head",
+     "shift": [
+      0,
+      0,
+      "209 mm"
+     ]
+    },
+    {
+     "t": "12.05 s",
+     "for": "1.4 s",
+     "camera": {
+      "from": [
+       "20 deg",
+       "10 deg"
+      ],
+      "at": [
+       "980 mm",
+       "10 mm",
+       "1076 mm"
+      ],
+      "span": "620 mm"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Rolle holen",
+   "duration": "8 s",
+   "expect": [
+    "row_0.p03 on stool"
+   ],
+   "inputs": [
+    "cabinet.width = 930 mm",
+    "cabinet.depth = 400 mm",
+    "cabinet.height = 1000 mm"
+   ],
+   "camera": {
+    "from": [
+     "14 deg",
+     "14 deg"
+    ],
+    "at": [
+     "230 mm",
+     "-200 mm",
+     "520 mm"
+    ],
+    "span": "2500 mm"
+   },
+   "steps": [
+    {
+     "t": "0.3 s",
+     "for": "1.5 s",
+     "drive": "door_r",
+     "to": "-105 deg",
+     "grip": "handle_right",
+     "button": "Tür öffnen"
+    },
+    {
+     "t": "0.7 s",
+     "for": "2 s",
+     "drive": "door_l",
+     "to": "105 deg",
+     "hand": false
+    },
+    {
+     "t": "2.8 s",
+     "for": "1.6 s",
+     "carry": "row_0.p03",
+     "to": [
+      "256.667 mm",
+      "-800 mm",
+      "280.43 mm"
+     ],
+     "lift": "11 mm",
+     "hold": "0.5 s",
+     "button": "Rolle holen"
+    },
+    {
+     "t": "4.6 s",
+     "for": "1.6 s",
+     "carry": "row_0.p03",
+     "to": [
+      "820 mm",
+      "-800 mm",
+      "486 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      0
+     ],
+     "lift": "60 mm"
+    }
+   ]
+  },
+  {
+   "title": "Trocknen",
+   "duration": "8 s",
+   "expect": [],
+   "inputs": [
+    "cabinet.width = 930 mm",
+    "cabinet.depth = 400 mm",
+    "cabinet.height = 1000 mm"
+   ],
+   "joints": {
+    "door_l": {
+     "start": "105 deg",
+     "friction": "0.4 N·m"
+    },
+    "door_r": {
+     "start": "-105 deg",
+     "friction": "0.4 N·m"
+    }
+   },
+   "props": {
+    "warm": {
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-262 mm",
+         "296 mm",
+         "242 mm"
+        ],
+        [
+         "-268 mm",
+         "280 mm",
+         "308 mm"
+        ],
+        [
+         "-300 mm",
+         "210 mm",
+         "328 mm"
+        ],
+        [
+         "-330 mm",
+         "120 mm",
+         "326 mm"
+        ],
+        [
+         "-350 mm",
+         "60 mm",
+         "280 mm"
+        ],
+        [
+         "-352 mm",
+         "54 mm",
+         "180 mm"
+        ],
+        [
+         "-330 mm",
+         "90 mm",
+         "122 mm"
+        ],
+        [
+         "-285 mm",
+         "220 mm",
+         "124 mm"
+        ]
+       ],
+       "d": "26 mm",
+       "flow": "260 mm/s",
+       "color": "#ffa65c",
+       "opacity": 0.35,
+       "ghost": true
+      },
+      {
+       "tube": [
+        [
+         "-190 mm",
+         "296 mm",
+         "242 mm"
+        ],
+        [
+         "-184 mm",
+         "280 mm",
+         "308 mm"
+        ],
+        [
+         "-150 mm",
+         "210 mm",
+         "328 mm"
+        ],
+        [
+         "-115 mm",
+         "120 mm",
+         "326 mm"
+        ],
+        [
+         "-92 mm",
+         "60 mm",
+         "280 mm"
+        ],
+        [
+         "-90 mm",
+         "54 mm",
+         "180 mm"
+        ],
+        [
+         "-110 mm",
+         "90 mm",
+         "122 mm"
+        ],
+        [
+         "-165 mm",
+         "220 mm",
+         "124 mm"
+        ]
+       ],
+       "d": "26 mm",
+       "flow": "260 mm/s",
+       "color": "#ffa65c",
+       "opacity": 0.35,
+       "ghost": true
+      }
+     ]
+    },
+    "moist": {
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-400 mm",
+         "320 mm",
+         "290 mm"
+        ],
+        [
+         "-470 mm",
+         "320 mm",
+         "290 mm"
+        ],
+        [
+         "-540 mm",
+         "320 mm",
+         "295 mm"
+        ],
+        [
+         "-640 mm",
+         "310 mm",
+         "330 mm"
+        ],
+        [
+         "-720 mm",
+         "300 mm",
+         "390 mm"
+        ]
+       ],
+       "d": "30 mm",
+       "flow": "260 mm/s",
+       "color": "#dfe9ee",
+       "opacity": 0.4,
+       "ghost": true
+      }
+     ]
+    }
+   },
+   "camera": {
+    "from": [
+     "-24 deg",
+     "10 deg"
+    ],
+    "at": [
+     "-230 mm",
+     "60 mm",
+     "330 mm"
+    ],
+    "span": "1200 mm"
+   },
+   "steps": [
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "dryer_lid",
+     "opacity": 0.12,
+     "button": "Trocknen"
+    },
+    {
+     "t": "0.6 s",
+     "for": "1 s",
+     "change": "heater",
+     "color": "#ff7a2e",
+     "glow": 1
+    },
+    {
+     "t": "1 s",
+     "for": "0.8 s",
+     "change": "warm",
+     "opacity": 1
+    },
+    {
+     "t": "1.6 s",
+     "for": "0.8 s",
+     "change": "moist",
+     "opacity": 1
+    },
+    {
+     "t": "6.5 s",
+     "for": "0.8 s",
+     "change": "warm",
+     "opacity": 0,
+     "button": "Fertig"
+    },
+    {
+     "t": "6.5 s",
+     "for": "0.8 s",
+     "change": "moist",
+     "opacity": 0
+    },
+    {
+     "t": "6.5 s",
+     "for": "0.8 s",
+     "change": "heater",
+     "color": "#8f979d",
+     "glow": 0
+    },
+    {
+     "t": "7 s",
+     "for": "0.8 s",
+     "change": "dryer_lid",
+     "opacity": 1
+    }
+   ]
+  },
+  {
+   "title": "Abends",
+   "duration": "6 s",
+   "expect": [],
+   "inputs": [
+    "cabinet.width = 930 mm",
+    "cabinet.depth = 400 mm",
+    "cabinet.height = 1000 mm"
+   ],
+   "lights": {
+    "led": {
+     "on": [
+      "side_lights",
+      "top_light"
+     ],
+     "lm": 2600,
+     "kelvin": 4000
+    },
+    "lamp": {
+     "on": "lamp",
+     "lm": 260,
+     "kelvin": 2700
+    }
+   },
+   "props": {
+    "lamp": {
+     "model": "floor_lamp",
+     "at": [
+      "-1130 mm",
+      "-250 mm",
+      0
+     ]
+    }
+   },
+   "electronics": {
+    "loop": {
+     "rayTraced": "on > 0"
+    }
+   },
+   "steps": [
+    {
+     "t": "1 s",
+     "for": "0.1 s",
+     "set": "on",
+     "to": 1,
+     "button": "Schranklicht an"
+    },
+    {
+     "t": "5.5 s",
+     "for": "0.1 s",
+     "set": "on",
+     "to": 0,
+     "button": "Tageslicht"
+    }
+   ]
+  }
+ ]
+}

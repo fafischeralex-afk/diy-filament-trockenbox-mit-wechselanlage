@@ -1,0 +1,23 @@
+partdown 3
+part "Spurmodul" {
+  // Eine Spur je geladener Farbe; alle gleich, einzeln tauschbar
+  // rough: Außenmaße vom Original, Innenleben (Kugelsensor, Lager) nicht gezeichnet
+  material "PETG"
+  color "#e6e3dc"
+  made by print(walls: 4, infill: 40)
+  param pitch = 17 mm "Spurabstand"
+  let wide = pitch - 0.2 mm
+  // Seitenansicht: vorn am Träger verschraubt, hinten kommt das Filament herein
+  sketch side_plan on yz { side = polygon([[-11.5 mm, -35 mm], [2 mm, -35 mm], [40 mm, -9 mm], [40 mm, 7 mm], [35 mm, 7 mm], [35 mm, 2 mm], [-11.5 mm, 2 mm]]) }
+  body = extrude(side_plan, wide, both: true)
+  // Mulde, in die das Antriebsrad des Schlittens greift
+  sketch dip_plan on yz { dip = circle(d: 19 mm, center: [0, 10 mm]) }
+  dip = cut(dip_plan, depth: 9 mm, both: true)
+  path = hole(body.front, at: [0, 0], d: 2.4 mm)
+  bolt = hole(body.front, at: [0, -25 mm], d: 5.4 mm)
+  // Steckanschluss für den Filamentschlauch
+  sketch fitting_plan on body.back { fitting = circle(d: 11 mm) - circle(d: 4.2 mm) }
+  fitting = extrude(fitting_plan, 4 mm)
+  color fitting.end "#e8622a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

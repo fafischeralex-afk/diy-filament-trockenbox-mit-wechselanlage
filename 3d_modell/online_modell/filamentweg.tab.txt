@@ -1,0 +1,163 @@
+{
+ "title": "Filamentweg",
+ "about": "So kommt das Filament von der Rolle zum Drucker",
+ "show": "model",
+ "format": "4.160",
+ "headline": "So läuft das Filament",
+ "note": "Schematisch gezeichnet, keine Simulation.",
+ "look": [
+  1,
+  0.75,
+  0.3
+ ],
+ "hide": [
+  "cabinet",
+  "door_left",
+  "door_right",
+  "pane_left",
+  "pane_right",
+  "clamp_left",
+  "clamp_right",
+  "edge_left",
+  "edge_right",
+  "magnets_left",
+  "magnets_right",
+  "handle_left",
+  "handle_right",
+  "top_board",
+  "wall_brackets",
+  "supply",
+  "supply_straps",
+  "gland",
+  "cable",
+  "fuses",
+  "side_lights",
+  "top_light",
+  "boards",
+  "board_bolts_left",
+  "board_bolts_right",
+  "tie_tubes",
+  "tubes",
+  "dryer",
+  "dryer_lid",
+  "shield",
+  "heater",
+  "vents",
+  "desiccant",
+  "fan",
+  "row_0",
+  "controller",
+  "display",
+  "drying_1",
+  "drying_2",
+  "drying_3",
+  "drying_4",
+  "drying_5",
+  "hose_1",
+  "hose_2",
+  "hose_3",
+  "hose_4",
+  "hose_5",
+  "hose_6",
+  "hose_7",
+  "hose_8",
+  "hose_9",
+  "hose_10",
+  "hose_11",
+  "hose_12",
+  "hose_13",
+  "hose_14",
+  "hose_15",
+  "hose_16",
+  "hose_17",
+  "hose_18",
+  "hose_19",
+  "hose_20",
+  "hose_21",
+  "hose_22",
+  "hose_23",
+  "hose_24"
+ ],
+ "let": {
+  "changer.selector": "(lane - 1) * 17 mm"
+ },
+ "rows": [
+  {
+   "name": "Spur",
+   "slider": "lane",
+   "range": [
+    1,
+    24
+   ],
+   "start": 14,
+   "step": 1,
+   "value": "{lane}"
+  },
+  {
+   "name": "1. Rolle auf dem Aufwickler",
+   "parts": [
+    "row_1",
+    "row_2"
+   ],
+   "color": "#66707a",
+   "value": "24 geladen",
+   "note": "Beim Drucken dreht sich die Rolle frei. Schiebt der Wechsler Filament zurück, treibt es über ein kleines Rad mit Freilauf die hinteren Trommeln an, und die Rolle wickelt es wieder auf. Ohne Motor, ohne Kabel."
+  },
+  {
+   "name": "2. Schlauch zum Wechsler",
+   "color": "#a9b2b8",
+   "value": "einer je Rolle",
+   "note": "Hinter den Rollen hoch in die eigene Spur. Keine Leitung kreuzt eine andere."
+  },
+  {
+   "name": "3. Wechsler",
+   "parts": [
+    "changer"
+   ],
+   "color": "blue",
+   "value": "ein Antrieb für alle",
+   "note": "Der Schlitten fährt zur Spur, senkt das Antriebsrad ab und schiebt nur dieses Filament."
+  },
+  {
+   "name": "4. Zum Drucker",
+   "parts": [
+    "outlet"
+   ],
+   "color": "green",
+   "value": "ein Schlauch",
+   "note": "Anderer Drucker heißt: Schlauch und Kabel umstecken, anderes Druckerprofil wählen. Ein längerer Schlauch geht auch, jeder Farbwechsel dauert dann nur etwas länger."
+  }
+ ],
+ "flows": [
+  {
+   "path": [
+    "(-440 mm + 73.333 mm * (floor((round(23 * u)) / 2) + 0.5)) + ((-104 mm + 17 mm * (round(23 * u))) - (-440 mm + 73.333 mm * (floor((round(23 * u)) / 2) + 0.5))) * (1 - cos(180 deg * min(max((6 * t) - 3, 0), 1))) / 2",
+    "166 mm + 116 mm * min(max((6 * t) - 0, 0), 1) + (63 mm - 19 mm * mod(round(23 * u), 2)) * sin(90 deg * min(max((6 * t) - 1, 0), 1)) - 40 mm * (1 - cos(90 deg * min(max((6 * t) - 4, 0), 1))) - (282 mm + (63 mm - 19 mm * mod(round(23 * u), 2)) - 170 mm) * min(max((6 * t) - 5, 0), 1)",
+    "(413.1 mm + 262 mm * mod(round(23 * u), 2)) - 7 mm * (1 - min(max((6 * t) - 0, 0), 1)) + (63 mm - 19 mm * mod(round(23 * u), 2)) * (1 - cos(90 deg * min(max((6 * t) - 1, 0), 1))) + ((518 mm + 228 mm * mod(round(23 * u), 2)) - (413.1 mm + 262 mm * mod(round(23 * u), 2)) - (63 mm - 19 mm * mod(round(23 * u), 2))) * min(max((6 * t) - 2, 0), 1) + (878 mm - (518 mm + 228 mm * mod(round(23 * u), 2))) * min(max((6 * t) - 3, 0), 1) + 40 mm * sin(90 deg * min(max((6 * t) - 4, 0), 1))"
+   ],
+   "speed": "60 mm/s",
+   "lines": 24,
+   "color": "#a9b2b8"
+  },
+  {
+   "path": [
+    "(-440 mm + 73.333 mm * (floor((lane - 1) / 2) + 0.5)) + ((-104 mm + 17 mm * (lane - 1)) - (-440 mm + 73.333 mm * (floor((lane - 1) / 2) + 0.5))) * (1 - cos(180 deg * min(max((6 * t) - 3, 0), 1))) / 2",
+    "166 mm + 116 mm * min(max((6 * t) - 0, 0), 1) + (63 mm - 19 mm * mod(lane - 1, 2)) * sin(90 deg * min(max((6 * t) - 1, 0), 1)) - 40 mm * (1 - cos(90 deg * min(max((6 * t) - 4, 0), 1))) - (282 mm + (63 mm - 19 mm * mod(lane - 1, 2)) - 170 mm) * min(max((6 * t) - 5, 0), 1)",
+    "(413.1 mm + 262 mm * mod(lane - 1, 2)) - 7 mm * (1 - min(max((6 * t) - 0, 0), 1)) + (63 mm - 19 mm * mod(lane - 1, 2)) * (1 - cos(90 deg * min(max((6 * t) - 1, 0), 1))) + ((518 mm + 228 mm * mod(lane - 1, 2)) - (413.1 mm + 262 mm * mod(lane - 1, 2)) - (63 mm - 19 mm * mod(lane - 1, 2))) * min(max((6 * t) - 2, 0), 1) + (878 mm - (518 mm + 228 mm * mod(lane - 1, 2))) * min(max((6 * t) - 3, 0), 1) + 40 mm * sin(90 deg * min(max((6 * t) - 4, 0), 1))"
+   ],
+   "speed": "160 mm/s",
+   "lines": 1,
+   "color": "#ff6a1a"
+  },
+  {
+   "path": [
+    "if(t < 0.2, (-104 mm + 17 mm * (lane - 1)), (-104 mm + 17 mm * (lane - 1)) + (640 mm - (-104 mm + 17 mm * (lane - 1))) * ((t - 0.2) / 0.8))",
+    "if(t < 0.2, 122 mm - 150 mm * t, 92 mm + 8 mm * (t - 0.2))",
+    "if(t < 0.2, 918 mm + 100 mm * t * t, 922 mm + 24 mm * sin(90 deg * min((t - 0.2) / 0.5, 1)))"
+   ],
+   "speed": "160 mm/s",
+   "lines": 1,
+   "color": "#ff6a1a"
+  }
+ ]
+}

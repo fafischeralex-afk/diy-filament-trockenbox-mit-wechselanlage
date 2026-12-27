@@ -1,0 +1,19 @@
+partdown 3
+part "Trockenmittel-Kassette" {
+  // Rund 2 kg Silikagel halten den ganzen Schrank trocken; zum Regenerieren herausnehmen
+  material "Perforated steel sheet" (density: 5500 kg/m3, modulus: 200 GPa, yield: 235 MPa)
+  color "#d5d9dc"
+  mass 2.6 kg
+  made by bend
+  param wide = 78 mm in 50..80 mm "Breite"
+  param deep = 205 mm in 150..210 mm "Tiefe"
+  param high = 185 mm in 100..190 mm "Höhe"
+  sketch box_plan on xy { box = rect(wide, deep, center: [wide / 2, deep / 2], corner: 4 mm) }
+  box = extrude(box_plan, high)
+  hollow = shell(open: box.top, wall: 1 mm)
+  mesh_front = hole(box.front, at: grid(center: [wide / 2, high / 2], count: [5, 12], step: [13 mm, 13 mm]), d: 7 mm)
+  sketch fill_plan on xy(1 mm) { fill = rect(wide - 3 mm, deep - 3 mm, center: [wide / 2, deep / 2]) }
+  fill = extrude(fill_plan, high - 20 mm)
+  color fill.top "#e8a13a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
