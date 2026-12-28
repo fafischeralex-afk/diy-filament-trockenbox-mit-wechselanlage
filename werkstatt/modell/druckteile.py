@@ -38,20 +38,6 @@ def grommet():
     b -= cyl(0, 0, -1, 40, 8); b &= box(-30, 30, .1, 30, -1, 40)
     return Pos(0, 0, -.1) * (Rot(90, 0, 0) * b)
 
-# ---------- box for the drying agent and its lid ----------
-KW, KD, KH, WALL = 80, 205, 182, 1.6
-outer = Pos(KW / 2, KD / 2, 0) * extrude(RectangleRounded(KW, KD, 4), KH)
-kassette = outer - Pos(KW / 2, KD / 2, WALL) * extrude(RectangleRounded(KW - 2 * WALL, KD - 2 * WALL, 2.4), KH)
-slots = [box(-1, KW + 1, y - .8, y + .8, z - 22, z + 22) for z in (30, 80, 130) for y in [12.5 + 8 * i for i in range(23)]] + [box(x - .8, x + .8, -1, KD + 1, z - 22, z + 22) for z in (30, 80, 130) for x in [12.5 + 8 * i for i in range(8)]]
-kassette -= Part() + slots
-FX, FY = KW / 2, 102                                # middle of the fan
-deckel = Pos(KW / 2, KD / 2, 0) * extrude(RectangleRounded(KW, KD, 4), 2.9) - cyl(FX, FY, -1, 5, 72)
-for i in range(7): deckel += box(16 + 8 * i - .8, 16 + 8 * i + .8, FY - 37, FY + 37, 0, 2)
-i0 = WALL + .35; room = lambda a, h: Pos(KW / 2, KD / 2, 0) * extrude(RectangleRounded(KW - 2 * a, KD - 2 * a, 2), h)
-deckel += room(i0, 9) - room(i0 + 1.6, 10) + (Part() + [box(FX + a * 35.75 - 4, FX + a * 35.75 + 4, FY + b * 35.75 - 4, FY + b * 35.75 + 4, 0, 9) for a in (-1, 1) for b in (-1, 1)] & room(i0, 9)) - cyl(FX, FY, 2.9, 10, 72)
-for a in (-1, 1):
-    for b in (-1, 1): deckel -= cyl(FX + a * 35.75, FY + b * 35.75, -1, 10, 2.4)
-
 # ---------- drilling aid for the hinge plates: hook it over the front edge of the side board ----------
 lehre = box(-30, 30, 0, PLATE_Y + 12, 0, 4) + box(-30, 30, -4, 0, 0, 14)
 for x in (-16, 16): lehre -= cyl(x, PLATE_Y, -1, 9, 3)
@@ -59,16 +45,15 @@ lehre -= Pos(0, PLATE_Y + 12, 2) * Rot(0, 0, 45) * Box(5, 5, 6)                 
 
 PARTS = {  # file: shape, pieces
  'probe_klemmleiste': (strip(40, (20,)), 1), 'bohrlehre_scharnierplatte': (lehre, 1), 'rohrkappe': (kappe, 12), 'klemmleiste_quer_a': (quer, 4), 'klemmleiste_quer_b': (mirror(quer, Plane.YZ), 4),
- 'klemmleiste_hoch': (strip(UP, (25, UP - 25)), 12), 'kabeltuelle_haelfte': (grommet(), 2), 'kassette': (kassette, 1), 'kassettendeckel': (deckel, 1)}
+ 'klemmleiste_hoch': (strip(UP, (25, UP - 25)), 12), 'kabeltuelle_haelfte': (grommet(), 2)}
 
 BASE = {'nozzle-diameter': .4, 'filament-diameter': 1.75, 'filament-density': 1.27, 'bed-shape': '0x0,220x0,220x220,0x220', 'gcode-flavor': 'klipper', 'layer-height': .2, 'first-layer-height': .25, 'extrusion-width': .45,
         'external-perimeter-speed': 40, 'small-perimeter-speed': 40, 'top-solid-infill-speed': 40, 'gap-fill-speed': 40, 'perimeter-speed': 60, 'solid-infill-speed': 60, 'infill-speed': 60, 'travel-speed': 150, 'bridge-speed': 40,
         'retract-length': 4, 'max-volumetric-speed': 11, 'perimeters': 3, 'fill-density': '20%', 'fill-pattern': 'grid', 'machine-limits-usage': 'time_estimate_only', 'machine-max-acceleration-extruding': 1500,
         'machine-max-acceleration-travel': 2000, 'machine-max-acceleration-x': 3000, 'machine-max-acceleration-y': 3000, 'machine-max-jerk-x': 8, 'machine-max-jerk-y': 8}
 hours = lambda t: sum(int(n) * {'d': 24, 'h': 1, 'm': 1 / 60, 's': 1 / 3600}[u] for n, u in re.findall(r'(\d+)([dhms])', t))
-COARSE = {'kassette': {'layer-height': .28, 'first-layer-height': .28}}
 def slice_(job):
-    name, n = job; s = {**BASE, **COARSE.get(name, {})}
+    name, n = job; s = dict(BASE)
     with tempfile.TemporaryDirectory() as d:
         o = Path(d) / 'x.gcode'; r = subprocess.run(['prusa-slicer', *(x for k, v in s.items() for x in ('--' + k, str(v))), '-g', str(OUT / (name + '.stl')), '-o', str(o)], capture_output=True, text=True)
         if not o.exists(): sys.exit(name + ': ' + r.stdout + r.stderr)

@@ -7,7 +7,7 @@ part "Seite links" {
   param t = 19 mm in 16..22 mm "Dicke"
   sketch side_plan on yz { side = rect(530 mm, 1012 mm, center: [289 mm, 506 mm]) }
   board = extrude(side_plan, t)
-  // Drei Rohrpaare übereinander, Abstand im Paar 84 mm: unten Lager und Trockner, in der Mitte Lager oder später die Spuren 13 bis 24, oben die Spuren 1 bis 12
+  // Drei Rohrpaare übereinander, Abstand im Paar 84 mm: unten Lager und Trockner, in der Mitte die Spuren 13 bis 24, oben die Spuren 1 bis 12
   tube_holes = hole(board.left, at: [[-104 mm, 120 mm], [-188 mm, 120 mm], [-104 mm, 374 mm], [-188 mm, 374 mm], [-104 mm, 646 mm], [-188 mm, 646 mm]], d: 22 mm)
   // Konfirmatschrauben in Boden und Querleiste
   screw_holes = hole(board.left, at: [[-74 mm, 69.5 mm], [-204 mm, 69.5 mm], [-334 mm, 69.5 mm], [-454 mm, 69.5 mm], [-33.5 mm, 987 mm]], d: 7 mm)

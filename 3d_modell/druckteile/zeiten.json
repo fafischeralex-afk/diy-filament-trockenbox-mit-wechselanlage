@@ -33,15 +33,5 @@
   "stueck": 2,
   "stunden": 0.64,
   "gramm": 9
- },
- "kassette": {
-  "stueck": 1,
-  "stunden": 14.38,
-  "gramm": 205
- },
- "kassettendeckel": {
-  "stueck": 1,
-  "stunden": 2.3,
-  "gramm": 37
  }
 }

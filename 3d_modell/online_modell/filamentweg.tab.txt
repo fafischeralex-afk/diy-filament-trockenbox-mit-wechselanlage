@@ -52,7 +52,6 @@
   "top_light",
   "tubes",
   "row_lager",
-  "row_mitte",
   "supply",
   "supply_straps",
   "gland",
@@ -63,9 +62,6 @@
   "shield",
   "heater",
   "vents",
-  "desiccant",
-  "desiccant_lid",
-  "fan",
   "controller",
   "display",
   "drying_1",
@@ -84,7 +80,19 @@
   "hose_9",
   "hose_10",
   "hose_11",
-  "hose_12"
+  "hose_12",
+  "hose_13",
+  "hose_14",
+  "hose_15",
+  "hose_16",
+  "hose_17",
+  "hose_18",
+  "hose_19",
+  "hose_20",
+  "hose_21",
+  "hose_22",
+  "hose_23",
+  "hose_24"
  ],
  "let": {
   "changer.selector": "(lane - 1) * 17 mm"
@@ -95,7 +103,7 @@
    "slider": "lane",
    "range": [
     1,
-    12
+    24
    ],
    "start": 9,
    "step": 1,
@@ -104,17 +112,18 @@
   {
    "name": "1. Rolle auf dem Aufwickler",
    "parts": [
-    "row_geladen"
+    "row_geladen",
+    "row_mitte"
    ],
    "color": "#66707a",
-   "value": "12 geladen",
+   "value": "24 geladen",
    "note": "Beim Drucken dreht sich die Rolle frei. Schiebt der Wechsler Filament zurück, treibt es über ein kleines Rad mit Freilauf die hinteren Trommeln an, und die Rolle wickelt es wieder auf. Ohne Motor, ohne Kabel."
   },
   {
    "name": "2. Schlauch zum Wechsler",
    "color": "#a9b2b8",
    "value": "einer je Rolle",
-   "note": "Hinter den Rollen hoch in die eigene Spur. Keine Leitung kreuzt eine andere."
+   "note": "Hinter den Rollen hoch in die eigene Spur, oben 1 bis 12, darunter 13 bis 24. Keine Leitung kreuzt eine andere."
   },
   {
    "name": "3. Wechsler",
@@ -138,19 +147,19 @@
  "flows": [
   {
    "path": [
-    "(-462 mm + 77 mm * ((round(11 * u)) + 0.5)) + ((-104 mm + 17 mm * (round(11 * u))) - (-462 mm + 77 mm * ((round(11 * u)) + 0.5))) * (1 - cos(180 deg * min(max((6 * t) - 3, 0), 1))) / 2",
-    "166 mm + 134 mm * min(max((6 * t) - 0, 0), 1) + (45 mm + 20 mm * mod(round(11 * u), 2)) * sin(90 deg * min(max((6 * t) - 1, 0), 1)) - 40 mm * (1 - cos(90 deg * min(max((6 * t) - 4, 0), 1))) - (300 mm + (45 mm + 20 mm * mod(round(11 * u), 2)) - 170 mm) * min(max((6 * t) - 5, 0), 1)",
-    "687.1 mm - 7 mm * (1 - min(max((6 * t) - 0, 0), 1)) + (45 mm + 20 mm * mod(round(11 * u), 2)) * (1 - cos(90 deg * min(max((6 * t) - 1, 0), 1))) + (769 mm - 687.1 mm - (45 mm + 20 mm * mod(round(11 * u), 2))) * min(max((6 * t) - 2, 0), 1) + (890 mm - 769 mm) * min(max((6 * t) - 3, 0), 1) + 40 mm * sin(90 deg * min(max((6 * t) - 4, 0), 1))"
+    "(-462 mm + 77 mm * (mod(round(23 * u), 12) + 0.5)) + ((-104 mm + 17 mm * (round(23 * u))) - (-462 mm + 77 mm * (mod(round(23 * u), 12) + 0.5))) * (1 - cos(180 deg * min(max((6 * t) - 3, 0), 1))) / 2",
+    "166 mm + 134 mm * min(max((6 * t) - 0, 0), 1) + (45 mm + 20 mm * mod(round(23 * u), 2) + min(floor((round(23 * u)) / 12), 1) * 40 mm) * sin(90 deg * min(max((6 * t) - 1, 0), 1)) - 40 mm * (1 - cos(90 deg * min(max((6 * t) - 4, 0), 1))) - (300 mm + (45 mm + 20 mm * mod(round(23 * u), 2) + min(floor((round(23 * u)) / 12), 1) * 40 mm) - 170 mm) * min(max((6 * t) - 5, 0), 1)",
+    "(687.1 mm - min(floor((round(23 * u)) / 12), 1) * 272 mm) - 7 mm * (1 - min(max((6 * t) - 0, 0), 1)) + (45 mm + 20 mm * mod(round(23 * u), 2) + min(floor((round(23 * u)) / 12), 1) * 40 mm) * (1 - cos(90 deg * min(max((6 * t) - 1, 0), 1))) + ((769 mm - min(floor((round(23 * u)) / 12), 1) * 272 mm) - (687.1 mm - min(floor((round(23 * u)) / 12), 1) * 272 mm) - (45 mm + 20 mm * mod(round(23 * u), 2) + min(floor((round(23 * u)) / 12), 1) * 40 mm)) * min(max((6 * t) - 2, 0), 1) + (890 mm - (769 mm - min(floor((round(23 * u)) / 12), 1) * 272 mm)) * min(max((6 * t) - 3, 0), 1) + 40 mm * sin(90 deg * min(max((6 * t) - 4, 0), 1))"
    ],
    "speed": "60 mm/s",
-   "lines": 12,
+   "lines": 24,
    "color": "#a9b2b8"
   },
   {
    "path": [
-    "(-462 mm + 77 mm * ((lane - 1) + 0.5)) + ((-104 mm + 17 mm * (lane - 1)) - (-462 mm + 77 mm * ((lane - 1) + 0.5))) * (1 - cos(180 deg * min(max((6 * t) - 3, 0), 1))) / 2",
-    "166 mm + 134 mm * min(max((6 * t) - 0, 0), 1) + (45 mm + 20 mm * mod(lane - 1, 2)) * sin(90 deg * min(max((6 * t) - 1, 0), 1)) - 40 mm * (1 - cos(90 deg * min(max((6 * t) - 4, 0), 1))) - (300 mm + (45 mm + 20 mm * mod(lane - 1, 2)) - 170 mm) * min(max((6 * t) - 5, 0), 1)",
-    "687.1 mm - 7 mm * (1 - min(max((6 * t) - 0, 0), 1)) + (45 mm + 20 mm * mod(lane - 1, 2)) * (1 - cos(90 deg * min(max((6 * t) - 1, 0), 1))) + (769 mm - 687.1 mm - (45 mm + 20 mm * mod(lane - 1, 2))) * min(max((6 * t) - 2, 0), 1) + (890 mm - 769 mm) * min(max((6 * t) - 3, 0), 1) + 40 mm * sin(90 deg * min(max((6 * t) - 4, 0), 1))"
+    "(-462 mm + 77 mm * (mod(lane - 1, 12) + 0.5)) + ((-104 mm + 17 mm * (lane - 1)) - (-462 mm + 77 mm * (mod(lane - 1, 12) + 0.5))) * (1 - cos(180 deg * min(max((6 * t) - 3, 0), 1))) / 2",
+    "166 mm + 134 mm * min(max((6 * t) - 0, 0), 1) + (45 mm + 20 mm * mod(lane - 1, 2) + min(floor((lane - 1) / 12), 1) * 40 mm) * sin(90 deg * min(max((6 * t) - 1, 0), 1)) - 40 mm * (1 - cos(90 deg * min(max((6 * t) - 4, 0), 1))) - (300 mm + (45 mm + 20 mm * mod(lane - 1, 2) + min(floor((lane - 1) / 12), 1) * 40 mm) - 170 mm) * min(max((6 * t) - 5, 0), 1)",
+    "(687.1 mm - min(floor((lane - 1) / 12), 1) * 272 mm) - 7 mm * (1 - min(max((6 * t) - 0, 0), 1)) + (45 mm + 20 mm * mod(lane - 1, 2) + min(floor((lane - 1) / 12), 1) * 40 mm) * (1 - cos(90 deg * min(max((6 * t) - 1, 0), 1))) + ((769 mm - min(floor((lane - 1) / 12), 1) * 272 mm) - (687.1 mm - min(floor((lane - 1) / 12), 1) * 272 mm) - (45 mm + 20 mm * mod(lane - 1, 2) + min(floor((lane - 1) / 12), 1) * 40 mm)) * min(max((6 * t) - 2, 0), 1) + (890 mm - (769 mm - min(floor((lane - 1) / 12), 1) * 272 mm)) * min(max((6 * t) - 3, 0), 1) + 40 mm * sin(90 deg * min(max((6 * t) - 4, 0), 1))"
    ],
    "speed": "160 mm/s",
    "lines": 1,

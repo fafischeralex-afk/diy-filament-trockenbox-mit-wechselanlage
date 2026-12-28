@@ -17,9 +17,9 @@ const WEG = [
   ['body_screws_left*', -620, 0, 0], ['body_screws_right*', 620, 0, 0], ['tube_caps_left*', -760, 0, 0], ['tube_caps_right*', 760, 0, 0], ['vents*', -700, 0, 0], ['side_left', -430, 0, 0], ['side_right', 430, 0, 0],
   ['back_screws*', 0, 700, 0], ['back', 0, 520, 0], ['handle*', 0, -1120, 0], ['door*', 0, -980, 0], ['hinge_cups*', 0, -860, 0], ['strip', 0, -840, 0], ['pane*', 0, -800, 0], ['clamp*', 0, -700, 0], ['seal', 0, -560, 0], ['hinge_arms_left*', -330, -120, 0], ['hinge_arms_right*', 330, -120, 0],
   ['side_lights*[0]', -300, -60, 0], ['side_lights*[1]', 300, -60, 0], ['top_light', 0, -120, 60],
-  ['row_geladen.p*', 0, -330, 60], ['row_geladen.r*', 0, -180, 20], ['row_mitte*', 0, -330, 0], ['row_lager*', 0, -330, -40],
+  ['row_geladen.p*', 0, -330, 60], ['row_geladen.r*', 0, -180, 20], ['row_mitte.p*', 0, -330, 0], ['row_mitte.r*', 0, -180, -30], ['row_lager*', 0, -330, -40],
   ['changer*', 0, -60, 180], ['hose*', 0, -60, 90], ['controller', 0, -60, 260], ['display', 0, -260, 200], ['fuses', -60, 0, 160],
-  ['dryer_lid', 0, -560, 0], ['drying*', 0, -420, 0], ['heater', 0, -160, 0], ['desiccant_lid', 0, -200, 130], ['fan', 0, -200, 190], ['desiccant', 0, -200, 0],
+  ['dryer_lid', 0, -560, 0], ['drying*', 0, -420, 0], ['heater', 0, -160, 0], 
   ['plinth', 0, -330, -60], ['floor', 0, 0, -140], ['gland', 0, 0, -200], ['supply_straps*', 0, 0, -420], ['supply', 0, 0, -330]
 ];
 const trifft = (id, muster) => muster.includes('*[') ? id.startsWith(muster.split('*')[0]) && id.endsWith(muster.split('*')[1]) : passt(id, [muster]);
@@ -111,7 +111,7 @@ export class Ansicht {
       const M = new THREE.Matrix4();
       if (z.zug > 0 && (!schritt || weise === 'neu')) M.makeTranslation(...wegVon(id, wege).map(a => a * z.zug));
       if (tuer && TUER.test(id)) { const li = /left/.test(id), a = V3(li ? -483 : 483, 5, 0); M.multiply(new THREE.Matrix4().makeTranslation(a.x, a.y, 0)).multiply(new THREE.Matrix4().makeRotationZ(li ? -tuer : tuer)).multiply(new THREE.Matrix4().makeTranslation(-a.x, -a.y, 0)); }
-      if (z.aufRohren && id.startsWith('row_geladen.p')) {   // ohne Aufwickler liegt die Rolle direkt auf den Rohren
+      if (z.aufRohren && /^row_(geladen|mitte)\.p/.test(id)) {   // ohne Aufwickler liegt die Rolle direkt auf den Rohren
         const b = m.geometry.boundingBox, r = Math.max(b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z) / 2, g = r + 19.5, h = r + 32.5, q = (g * g - h * h + 22500) / 300;
         M.premultiply(new THREE.Matrix4().makeTranslation(0, 66 - q, Math.sqrt((r + 10.65) ** 2 - 1764) - 26 - Math.sqrt(g * g - q * q)));
       }

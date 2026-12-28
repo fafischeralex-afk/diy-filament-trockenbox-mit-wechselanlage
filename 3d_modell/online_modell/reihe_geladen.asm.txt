@@ -1,5 +1,5 @@
 partdown 3
-assembly "Geladene Rollen" {
+assembly "Obere Reihe, Spuren 1 bis 12" {
   // Zwölf Rollen, jede auf ihrem Aufwickler und fest mit einer Spur des Wechslers verbunden
   use p01 = part("rolle_rot.part")
   use p02 = part("rolle_orange.part")

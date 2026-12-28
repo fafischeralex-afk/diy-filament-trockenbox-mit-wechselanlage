@@ -7,8 +7,8 @@ T = 19                                     # coated chipboard
 TOP_T, TOP_W, TOP_D = 38, 1000, 600        # worktop, standard depth 600
 BAY = 934                                  # clear width: 12 slots of 77 mm and 5 mm on each side
 W = BAY + 2 * T                            # 972 outer width
-FULL = os.environ.get("AUSBAU") == "24"    # the later stage with 24 lanes, only built to prove that everything fits
-Z_LOW, Z_MID, Z_TOP = 120, 374, 646        # height of the pipe axes: store and dryer, middle row, row that is loaded first
+FULL = os.environ.get("AUSBAU") != "12"    # AUSBAU=12 draws an earlier stage with only the top row on the changer
+Z_LOW, Z_MID, Z_TOP = 120, 374, 646        # height of the pipe axes: store and dryer, lanes 13 to 24, lanes 1 to 12
 ZL = Z_TOP + 284                           # height of the lanes in the changer
 SIDE_D, SIDE_H = 530, ZL + 82              # side boards
 Y_SIDE = 24                                # front edge of the side boards
@@ -51,7 +51,7 @@ N = 12; PITCH = 77; ROOM = N * PITCH
 STORE = 75                                 # pitch of stored spools
 
 # ---------- changer ----------
-PLACES, LP = 24, 17                        # the changer has room for 24 lanes from the start
+PLACES, LP = 24, 17                        # every spool of the two upper rows has its own lane
 LANES = PLACES if FULL else 12             # lanes 1 to 12 belong to the top row, 13 to 24 to the middle one
 XL0, YC = -104, 178                        # lane 1 axis
 OUTLET = (370, 110)                        # hole in the worktop: x, y

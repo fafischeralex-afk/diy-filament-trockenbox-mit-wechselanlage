@@ -8,7 +8,7 @@ E1 = [
   ('Küchenarbeitsplatte Eiche, 38 mm, 60 cm tief, 1 m', 'https://www.obi.de/p/2474989/kaindl-arbeitsplatte-chalet-eiche-60-cm-x-3-8-cm-meterware', 44.99, G, 'OBI, Meterware. Jedes andere Dekor geht genauso.'),
   ('Kante passend zur Arbeitsplatte, 2 × 60 cm', None, 10.00, S, 'liegt im Regal neben der Platte'),
   ('2 Bügelgriffe schwarz, 160 mm Lochabstand', 'https://www.hornbach.de/p/moebelgriff-schrankgriff-buegelgriff-923-schwarz-160-mm/12805378/', 6.98, G, 'Hornbach, 3,49 € je Stück'),
-  ('Spanplattenschrauben, Sortiment', 'https://www.hornbach.de/p/spanplattenschrauben-sortiment-jd79-galv-gelb-verzinkt-1145-tlg/3843321/', 13.95, G, 'Du brauchst 17 × 4×50, 2 × 4×70, 28 × 4×16, 77 × 3×16, 4 × 3×35 und 8 × 5×30. Schau, ob alle Größen drin sind.'),
+  ('Spanplattenschrauben, Sortiment', 'https://www.hornbach.de/p/spanplattenschrauben-sortiment-jd79-galv-gelb-verzinkt-1145-tlg/3843321/', 13.95, G, 'Du brauchst 17 × 4×50, 2 × 4×70, 28 × 4×16, 77 × 3×16 und 8 × 5×30. Schau, ob alle Größen drin sind.'),
   ('Möbelwinkel 30 × 30 mm, 20 Stück', 'https://www.hornbach.de/p/stuhlwinkel-verzinkt-30x30x15-mm/6827593/', 4.40, G, 'Hornbach, 6 nötig'),
   ('2 Winkelverbinder 60 × 60 × 60 mm', 'https://www.obi.de/p/6426316/winkelverbinder-verzinkt-60-mm-x-60-mm-x-60-mm', 2.98, G, 'OBI, für die Wand. Gerechnet ist mit 3 mm Dicke, miss nach.'),
   ('Dübel und Schrauben für deine Wand', None, 5.00, S, 'je Winkel zwei, passend zu Beton, Ziegel oder Gipskarton'),
@@ -31,15 +31,13 @@ E1 = [
   ('Sicherungskasten, 6-fach, mit Minusschiene', 'https://www.amazon.de/dp/B08PXS9D25', 12.89, G, 'für 32 V'),
   ('Flachsicherungen 3, 5 und 7,5 A', None, 5.00, S, 'Schau zuerst, ob sie beim Kasten dabei sind.'),
   ('Kabel 2 × 2,5 mm², Kupfer, 10 m', 'https://www.amazon.de/dp/B01LFA7MHM', 19.99, G, 'vom Netzteil zu den Sicherungen, 2 m nötig. Achte auf reines Kupfer und höchstens 8 mm außen. Für ein dickeres bohrst du die Tülle auf, bis 11 mm.'),
-  ('Kabel 2 × 0,75 mm², Kupfer, 10 m', None, 8.00, S, 'zu Licht und Lüfter'),
+  ('Kabel 2 × 0,75 mm², Kupfer, 10 m', None, 8.00, S, 'zum Licht'),
   ('Klemmen WAGO 221-413, 12 Stück', 'https://preisvergleich.heise.de/wago-compact-verbindungsklemme-3-leiter-221-413-a2517028.html?hloc=at', 12.26, G, '6 nötig, einzeln beim Elektriker billiger'),
-  ('Silikagel orange, 2 kg', 'https://www.amazon.de/dp/B0DJQWWPMM', 23.99, G, '1,8 kg füllen den Kasten. Ohne Kobaltchlorid.'),
   ('Hygrometer, 4 Stück', 'https://www.amazon.de/dp/B0D56LD4L6', 7.99, G, 'eins oben, eins unten'),
   ('PETG schwarz, 1 kg', None, 18.00, S, '0,6 kg nötig. Hast du sicher noch da.'),
   ('Kaltgerätekabel', None, 5.00, S, 'fehlt beim Netzteil. Liegt oft noch vom alten PC herum.')]),
  ('Reichelt', 5.95, 'Versand etwa 5,95 €.', [
-  ('Netzteil Mean Well GST220A24-R7B, 24 V, 221 W', 'https://www.reichelt.com/de/en/shop/product/desktop_power_supply_220_w_24_v_9_2_a-171079', 73.80, G, 'auch bei <a href="https://www.conrad.de/de/p/mean-well-gst220a24-r7b-tischnetzteil-festspannung-24-v-dc-9-2-a-220-w-1439256.html" target="_blank" rel="noopener">Conrad</a> für 73,90 €'),
-  ('Lüfter Sunon 80 × 80 × 25 mm, 24 V', 'https://www.reichelt.de/de/de/shop/produkt/luefter_24_vdc_80x80x25mm_serie_me_ee-397610', 4.99, G, 'sitzt auf dem Trockenmittelkasten')]),
+  ('Netzteil Mean Well GST220A24-R7B, 24 V, 221 W', 'https://www.reichelt.com/de/en/shop/product/desktop_power_supply_220_w_24_v_9_2_a-171079', 73.80, G, 'auch bei <a href="https://www.conrad.de/de/p/mean-well-gst220a24-r7b-tischnetzteil-festspannung-24-v-dc-9-2-a-220-w-1439256.html" target="_blank" rel="noopener">Conrad</a> für 73,90 €')]),
  ('stahl-shop24', 15, 'Versand steht erst im Warenkorb, 15 € sind geschätzt. Dein Stahlhändler am Ort ist oft billiger.', [
   ('6 Stahlrohre 21,3 × 2,65 mm, je 1 m', 'https://www.stahl-shop24.de/Stahl-Rundrohr-21-3x2-65mm-1000mm', 17.28, G, '2,88 € je Stück, das ist halbzölliges Rohr')]),
  ('ws-onlineshop', 8, 'Versand geschätzt.', [
@@ -47,21 +45,21 @@ E1 = [
 E2 = [
  ('Amazon', 0, 'Mit Prime ohne Versandkosten.', [
   ('Steuerplatine BTT SKR Pico', 'https://www.amazon.de/dp/B09LC34SCK', 36.99, G, 'steuert beide Motoren, das Servo und später die Heizung'),
-  ('Kugellager 608ZZ, 50 Stück', 'https://www.amazon.de/dp/B0D9JWYDJW', 8.99, G, 'für die Aufwickler'),
-  ('Freilauflager HF081412, 2 × 10 Stück', 'https://www.amazon.de/dp/B0C3CN4QGX', 18.66, G, 'je Aufwickler eins, dazu Reserve'),
-  ('PTFE-Schlauch 2,5 × 4 mm, 10 m, mit Schneider', 'https://www.amazon.de/dp/B0FNVYXMJ9', 10.48, G, '6,3 m liegen im Schrank, der Rest geht zum Drucker'),
-  ('Steckanschlüsse PC4-M6, 2 × 20 Stück', 'https://www.amazon.de/dp/B0DYJVDNGG', 19.98, G, 'etwa 28 nötig')]),
+  ('Kugellager 608ZZ, 2 × 50 Stück', 'https://www.amazon.de/dp/B0D9JWYDJW', 17.98, G, 'für die Aufwickler'),
+  ('Freilauflager HF081412, 3 × 10 Stück', 'https://www.amazon.de/dp/B0C3CN4QGX', 27.99, G, 'je Aufwickler eins, dazu Reserve'),
+  ('PTFE-Schlauch 2,5 × 4 mm, 2 × 10 m, mit Schneider', 'https://www.amazon.de/dp/B0FNVYXMJ9', 20.96, G, '16,5 m liegen im Schrank, der Rest geht zum Drucker'),
+  ('Steckanschlüsse PC4-M6, 3 × 20 Stück', 'https://www.amazon.de/dp/B0DYJVDNGG', 29.97, G, 'etwa 52 nötig')]),
  ('eBay und Fachhandel', 12, 'Preise schwanken, Versand geschätzt.', [
   ('3 Schrittmotoren NEMA17', 'https://www.ebay.de/itm/334697346050', 20.00, S, '2 nötig: einer schiebt Filament, einer fährt den Schlitten'),
   ('BMG-Zahnradsatz', 'https://www.roboter-bausatz.de/p/bmg-extruder-teile-kit-mit-zahnraeder-aus-gehaertetem-stahl', 20.00, G, 'Roboter-Bausatz'),
-  ('Linearschiene MGN9 mit Wagen H, 450 mm', 'https://www.ebay.de/itm/134341758290', 16.00, S, 'reicht schon für alle 24 Plätze. Angebote liegen bei 12 bis 16 €.'),
+  ('Linearschiene MGN9 mit Wagen H, 450 mm', 'https://www.ebay.de/itm/134341758290', 16.00, S, 'reicht für alle 24 Spuren. Angebote liegen bei 12 bis 16 €.'),
   ('Aluprofil 20 × 20, Nut 6, 1 m', 'https://alu-verkauf.de/en/products/aluminium-profile-profil-8s106b2020', 8.00, S, 'auf 934 mm sägen'),
   ('Zahnriemen GT2, 6 mm, 2 m, mit 2 Rädern', 'https://www.ebay.de/itm/291854013883', 8.00, S, 'für den Schlitten'),
   ('Kugellager 623ZZ, 100 Stück', 'https://www.ebay.de/p/24006832452', 9.00, G, 'je Spur eins'),
   ('Servo FT1117M oder PS-1171MG', None, 16.00, S, 'für beide gibt es fertige Einstellungen'),
-  ('Wellen 8 mm, O-Ringe, Federn für 12 Aufwickler', None, 30.00, S, 'erst nach der Testspur kaufen'),
-  ('Schrauben M3 und M5, Nutensteine, Gewindeeinsätze, Schalter', None, 25.00, S, 'genaue Mengen stehen in der Teileliste von TradRack'),
-  ('Filament für alle Druckteile, 3 kg ASA oder PETG', None, 55.00, S, 'Druckteile des Wechslers laut TradRack aus ASA')])]
+  ('Wellen 8 mm, O-Ringe, Federn für 24 Aufwickler', None, 60.00, S, 'erst nach der Testspur kaufen'),
+  ('Schrauben M3 und M5, Nutensteine, Gewindeeinsätze, Schalter', None, 35.00, S, 'genaue Mengen stehen in der Teileliste von TradRack'),
+  ('Filament für alle Druckteile, 5,5 kg ASA oder PETG', None, 100.00, S, 'Kauf zuerst 1 kg für die Testspur. Druckteile des Wechslers laut TradRack aus ASA')])]
 E3 = [
  ('Baumarkt und Reste', 0, '', [
   ('Dämmplatte PIR 20 mm, 1200 × 600 mm', 'https://www.obi.de/p/1861574/iko-fussbodendaemmplatte-enertherm-pir-alu-1-200-mm-x-600-mm-x-20-mm', 8.00, S, 'OBI verkauft sie im Paket. Frag nach einer einzelnen oder einem Rest.'),

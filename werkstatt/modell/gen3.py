@@ -143,71 +143,6 @@ part "Lüftungsrohr" {
   flange = extrude(flange_plan, 3 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }''')
-# ---------- dry air and electronics ----------
-w('kassette.part', '''
-partdown 3
-part "Trockenmittel-Kassette" {
-  // Rund 1,8 kg Silikagel halten den ganzen Schrank trocken; zum Regenerieren den Inhalt auf ein Backblech schütten
-  // why: Schlitze 1,6 mm breit, die Kugeln messen 2 bis 5 mm
-  material "PETG"
-  color "#c9ced2"
-  mass 2 kg
-  made by print(walls: 3, infill: 20)
-  let wide = 80 mm
-  let deep = 205 mm
-  let high = 182 mm
-  sketch box_plan on xy { box = rect(wide, deep, center: [wide / 2, deep / 2], corner: 4 mm) }
-  box = extrude(box_plan, high)
-  hollow = shell(open: box.top, wall: 1.6 mm)
-  sketch side_plan on yz {
-    low = repeat(rect(1.6 mm, 44 mm, center: [12.5 mm, 30 mm]), at: plot(k, from: 0, to: 22, count: 23, at: [8 mm * k, 0]))
-    mid = repeat(rect(1.6 mm, 44 mm, center: [12.5 mm, 80 mm]), at: plot(k, from: 0, to: 22, count: 23, at: [8 mm * k, 0]))
-    high_row = repeat(rect(1.6 mm, 44 mm, center: [12.5 mm, 130 mm]), at: plot(k, from: 0, to: 22, count: 23, at: [8 mm * k, 0]))
-  }
-  side_slots = cut(side_plan, depth: 100 mm, both: true)
-  sketch front_plan on xz(1 mm) {
-    low = repeat(rect(1.6 mm, 44 mm, center: [12.5 mm, 30 mm]), at: plot(k, from: 0, to: 7, count: 8, at: [8 mm * k, 0]))
-    mid = repeat(rect(1.6 mm, 44 mm, center: [12.5 mm, 80 mm]), at: plot(k, from: 0, to: 7, count: 8, at: [8 mm * k, 0]))
-    high_row = repeat(rect(1.6 mm, 44 mm, center: [12.5 mm, 130 mm]), at: plot(k, from: 0, to: 7, count: 8, at: [8 mm * k, 0]))
-  }
-  front_slots = cut(front_plan, depth: 220 mm, both: true)
-  sketch fill_plan on xy(1.6 mm) { fill = rect(wide - 3.3 mm, deep - 3.3 mm, center: [wide / 2, deep / 2]) }
-  fill = extrude(fill_plan, 160 mm)
-  color fill "#e8a13a"
-  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-}''')
-w('kassettendeckel.part', '''
-partdown 3
-part "Kassettendeckel" {
-  // Schließt die Kassette oben und trägt den Lüfter, damit er die Luft durch das Trockenmittel ziehen muss
-  material "PETG"
-  color "#1d1f21"
-  made by print(walls: 3, infill: 20)
-  sketch plate_plan on xy(0.06 mm) { plate = rect(80 mm, 205 mm, center: [40 mm, 102.5 mm], corner: 4 mm) - circle(d: 72 mm, center: [40 mm, 102 mm]) }
-  plate = extrude(plate_plan, 2.88 mm)
-  sketch bar_plan on xy(0.94 mm) { bars = repeat(rect(1.6 mm, 74 mm, center: [16 mm, 102 mm]), at: plot(k, from: 0, to: 6, count: 7, at: [8 mm * k, 0])) }
-  bars = extrude(bar_plan, 2 mm)
-  sketch rim_plan on xy(-6 mm) { rim = rect(76.1 mm, 201.1 mm, center: [40 mm, 102.5 mm], corner: 2 mm) - rect(72.9 mm, 197.9 mm, center: [40 mm, 102.5 mm], corner: 1 mm) }
-  rim = extrude(rim_plan, 6.2 mm)
-  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-}''')
-w('luefter.part', '''
-partdown 3
-part "Umluftlüfter" {
-  // Zieht die Schrankluft durch das Trockenmittel und bläst sie nach oben
-  material "ABS"
-  color "#1d1f21"
-  bought
-  designation "Lüfter 80 × 80 × 25 mm, 24 V, leise"
-  sketch frame_plan on xy { ring = rect(80 mm, 80 mm, center: [40 mm, 40 mm], corner: 5 mm) - circle(d: 76 mm, center: [40 mm, 40 mm]) }
-  ring = extrude(frame_plan, 25 mm)
-  sketch hub_plan on xy(4 mm) {
-    hub = circle(d: 32 mm, center: [40 mm, 40 mm])
-    arms = rect(78 mm, 4 mm, center: [40 mm, 40 mm]) + rect(4 mm, 78 mm, center: [40 mm, 40 mm])
-  }
-  hub = extrude(hub_plan, 16 mm)
-  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-}''')
 # ---------- power ----------
 PSU, FUSE_Y = (-400, GLAND[1] + 43), 204          # supply under the floor board: left end, back edge
 w('netzteil.part', '''
@@ -395,12 +330,11 @@ put('controller', 'steuerung.part', (-BAY / 2 + 4, 168, ZL - 14.94)); put('displ
 put('cable', 'kabel.part', 'world'); put('gland', 'kabeltuelle.part', 'floor.power')
 DOWN = ('[0, 0, -1]', '[1, 0, 0]')
 put('supply', 'netzteil.part', (*PSU, FLOOR_Z - .06, *DOWN)); put('supply_straps', 'netzteilbuegel.part', *[(PSU[0] + a, PSU[1], FLOOR_Z, *DOWN) for a in (60, 170)])
-group('Trockner unten links, daneben das Trockenmittel')
+group('Trockner unten links')
 dx, dy, dz = DRYER
 put('dryer', 'trockner.part', DRYER); put('dryer_lid', 'trocknerdeckel.part', (dx + 3, dy, dz + 20))
 put('shield', 'hitzeschild.part', (dx + 215, dy + 212, dz + 30)); put('heater', 'heizer.part', (dx + 152, dy + 220, dz + 31.06)); put('vents', 'abluft.part', 'side_left.vents[0]', 'side_left.vents[1]')
 zl = ROWS['lager'][1]
 for i, k in enumerate(["natur", "tuerkis", "schwarz", "bernstein", "weiss"]): put(f'drying_{i+1}', f'rolle_{k}.part', (dx + 20 + 78 * (i + .5), Y0, zl + rise(100, R_TUBE), '[1, 0, 0]', '[0, 0, 1]'), port='axle')
-put('desiccant', 'kassette.part', (CASSETTE_X, 52, zl + R_TUBE + .06)); put('desiccant_lid', 'kassettendeckel.part', (CASSETTE_X, 52, zl + R_TUBE + 182.06)); put('fan', 'luefter.part', (CASSETTE_X, 114, zl + R_TUBE + 185.06))
 M_ = ['partdown 3', 'assembly "Filamentschrank mit Farbwechsler" {'] + uses + [''] + joints + ['  pose geschlossen = [door_l: 0 deg, door_r: 0 deg]', '}']
 w('main.asm', '\n'.join(M_))

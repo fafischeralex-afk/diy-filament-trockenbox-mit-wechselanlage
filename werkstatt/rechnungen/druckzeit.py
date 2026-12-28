@@ -5,7 +5,7 @@ The model draws shafts and bearings as one solid part with the drums, so the rea
 import re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-COUNT = 12
+COUNT = 24
 BASE = {'nozzle-diameter': '0.4', 'filament-diameter': '1.75', 'filament-density': '1.07', 'bed-shape': '0x0,245x0,245x245,0x245', 'gcode-flavor': 'klipper', 'extrusion-width': '0.45', 'first-layer-height': '0.25',
         'fill-pattern': 'grid', 'travel-speed': '150', 'bridge-speed': '40', 'retract-length': '4', 'max-volumetric-speed': '11', 'machine-limits-usage': 'time_estimate_only', 'machine-max-acceleration-extruding': '1500',
         'machine-max-acceleration-travel': '2000', 'machine-max-acceleration-x': '3000', 'machine-max-acceleration-y': '3000', 'machine-max-jerk-x': '8', 'machine-max-jerk-y': '8'}

@@ -7,7 +7,7 @@
   ... simulieren.py DATEI.gcode --schlauch 2000 --laden 100 --entladen 80 --beschleunigung 100      Wechselzeit mit langem Schlauch
 """
 import argparse, os, sys, tempfile
-a = argparse.ArgumentParser(); a.add_argument('datei'); a.add_argument('--faecher', type=int, default=12); a.add_argument('--strategie', default='closest_color')
+a = argparse.ArgumentParser(); a.add_argument('datei'); a.add_argument('--faecher', type=int, default=24); a.add_argument('--strategie', default='closest_color')
 a.add_argument('--schlauch', type=float, help='Weg vom Wechsler bis zum Extruder in mm')
 a.add_argument('--laden', type=float, default=100); a.add_argument('--entladen', type=float, default=80); a.add_argument('--beschleunigung', type=float, default=100)
 a = a.parse_args()

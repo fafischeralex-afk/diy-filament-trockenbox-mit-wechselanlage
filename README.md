@@ -2,7 +2,7 @@
 
 ![Schwarzer Schrank mit beleuchteten Filamentrollen, darauf ein 3D-Drucker](bilder/schrank_abends.jpg)
 
-Ein Schrank zum Selberbauen, der Filament trocken lagert und dem 3D-Drucker die Farben automatisch wechselt. Der Korpus ist 100 × 60 × 105 cm groß und kommt aus Baumarkt-Zuschnitten, der Drucker steht darauf. Platz ist für 34 Rollen: 12 fertig eingefädelt, 17 im Lager, 5 im Trockner. Zwölf weitere Spuren lassen sich später nachrüsten. Zum Drucker gehen nur ein Schlauch und ein USB-Kabel.
+Ein Schrank zum Selberbauen, der Filament trocken lagert und dem 3D-Drucker die Farben automatisch wechselt. Der Korpus ist 100 × 60 × 105 cm groß und kommt aus Baumarkt-Zuschnitten, der Drucker steht darauf. Platz ist für 34 Rollen: 24 fertig eingefädelt, 5 im Lager, 5 im Trockner. Zum Drucker gehen nur ein Schlauch und ein USB-Kabel.
 
 > **Stand 28. Dezember 2026: Das ist ein Entwurf.** Gebaut ist noch nichts, alles ist gerechnet oder simuliert. Bevor jemand den Schrank benutzt, sollte eine Fachkraft den Entwurf ansehen, vor allem Strom, Heizung und Wandbefestigung.
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Filamentschrank zum Selberbauen</title>
-<meta name="claude:search" content="Bauanleitung für einen trockenen Filamentschrank mit automatischem Farbwechsler: 100 × 60 × 105 cm, Platz für 34 Rollen, zwölf Spuren, vorbereitet für 24. Mit drehbarem 3D-Modell, Einkaufsliste mit Shops und Preisen, Säge- und Bohrplänen, Druckteilen, Verdrahtung und 24 bebilderten Bauschritten.">
+<meta name="claude:search" content="Bauanleitung für einen trockenen Filamentschrank mit automatischem Farbwechsler: 100 × 60 × 105 cm, Platz für 34 Rollen, 24 davon fertig eingefädelt. Mit drehbarem 3D-Modell, Einkaufsliste mit Shops und Preisen, Säge- und Bohrplänen, Druckteilen, Verdrahtung und 24 bebilderten Bauschritten.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,17 +15,17 @@
 <header class="titel">
   <picture class="tag"><source media="(max-width: 760px)" srcset="bilder/titel_hoch.webp"><img src="bilder/titel.webp" width="1920" height="940" alt="Schwarzer Schrank mit Eichenplatte, darin zwei Reihen bunter Filamentrollen, obendrauf ein 3D-Drucker"></picture>
   <picture class="nacht"><source media="(max-width: 760px)" srcset="bilder/titel_abend_hoch.webp"><img src="bilder/titel_abend.webp" width="1920" height="940" loading="lazy" alt="Der Schrank am Abend, innen beleuchtet"></picture>
-  <div class="ueber"><h1>Filament&shy;schrank zum Selberbauen</h1><p>Er soll 34 Rollen trocken halten, und dein Drucker soll daraus selbst zwischen zwölf Farben wechseln.</p></div>
+  <div class="ueber"><h1>Filament&shy;schrank zum Selberbauen</h1><p>24 Rollen liegen fertig eingefädelt darin, und dein Drucker soll selbst zwischen ihnen wechseln.</p></div>
 </header>
-<nav class="leiste" aria-label="Abschnitte"><div><a href="#ansehen">Ansehen</a><a href="#innen">Innen</a><a href="#kosten">Kosten</a><a href="#einkaufen">Einkaufen</a><a href="#zuschneiden">Zuschneiden</a><a href="#drucken">Drucken</a><a href="#strom">Strom</a><a href="#zusammenbauen">Zusammenbauen</a><a href="#einrichten">Einrichten</a><a href="#spaeter">Mehr Spuren</a><a href="#offen">Geprüft und offen</a></div></nav>
+<nav class="leiste" aria-label="Abschnitte"><div><a href="#ansehen">Ansehen</a><a href="#innen">Innen</a><a href="#kosten">Kosten</a><a href="#einkaufen">Einkaufen</a><a href="#zuschneiden">Zuschneiden</a><a href="#drucken">Drucken</a><a href="#strom">Strom</a><a href="#zusammenbauen">Zusammenbauen</a><a href="#einrichten">Einrichten</a><a href="#offen">Geprüft und offen</a></div></nav>
 <main>
 <section class="auftakt">
   <p class="gross">Du baust ihn in drei Etappen, und nach jeder ist er benutzbar. Die erste ist ein Möbelstück aus dem Baumarkt für rund {{S1}}. Wechsler und Trockner kommen später dazu, ohne neue Bretter.</p>
   <dl class="daten">
     <div><dt>Größe</dt><dd>{{TOPW}} × {{TOPD}} × {{H}} cm</dd></div>
-    <div><dt>Platz</dt><dd>34 Rollen, 12 davon am Wechsler</dd></div>
+    <div><dt>Platz</dt><dd>34 Rollen, 24 davon am Wechsler</dd></div>
     <div><dt>Rollen</dt><dd>bis 205 mm Durchmesser und 73 mm Breite</dd></div>
-    <div><dt>Gewicht</dt><dd>voll etwa 123 kg, ohne Drucker</dd></div>
+    <div><dt>Gewicht</dt><dd>voll etwa 125 kg, ohne Drucker</dd></div>
     <div><dt>Drucker</dt><dd>jeder mit Klipper, der auf 60 cm Tiefe passt</dd></div>
     <div><dt>Material</dt><dd>zusammen rund {{SG}}</dd></div>
   </dl>
@@ -52,11 +52,11 @@
 <section id="kosten">
   <h2>Das kostet er</h2>
   <div class="rollt"><table class="kosten"><thead><tr><th>Etappe</th><th>Danach hast du</th><th>Material</th></tr></thead><tbody>
-    <tr><th scope="row">1. Schrank</th><td>Lager mit Trockenmittel und Licht, Drucker obendrauf</td><td>{{S1}}</td></tr>
-    <tr><th scope="row">2. Farbwechsler</th><td>zwölf Farben oder Materialien in einem Druck</td><td>{{S2}}</td></tr>
+    <tr><th scope="row">1. Schrank</th><td>dichtes Lager mit Licht, Drucker obendrauf</td><td>{{S1}}</td></tr>
+    <tr><th scope="row">2. Farbwechsler</th><td>bis zu 24 Farben oder Materialien, ohne eine Rolle anzufassen</td><td>{{S2}}</td></tr>
     <tr><th scope="row">3. Trockner</th><td>fünf Rollen auf einmal trocknen</td><td>{{S3}}</td></tr>
     <tr class="summe"><th scope="row">Zusammen</th><td></td><td>{{SG}}</td></tr>
-    <tr><th scope="row">Später</th><td>die Spuren 13 bis 24</td><td>{{SPAET}}</td></tr>
+    <tr><th scope="row">Noch offen</th><td>trockene Luft im ganzen Schrank, ohne Silikagel</td><td>kommt dazu</td></tr>
   </tbody></table></div>
   <p>Versand ist drin, Werkzeug nicht. Hast du Schrauben, Filament, Klemmen, Kabelschuhe, Rauchmelder und ein Kaltgerätekabel schon da, kostet Etappe 1 etwa {{E1SPAR}}. Preise vom {{PREISE}}, aus Suchergebnissen abgelesen. Wo „ca.“ steht, habe ich geschätzt.</p>
   <h3>So bestellst du</h3>
@@ -107,12 +107,12 @@
   <h3>Dann der Rest</h3>
   <div class="rollt"><table class="druck"><thead><tr><th>Teil</th><th>Stück</th><th>Zeit zusammen</th><th>Filament</th></tr></thead><tbody>{{DRUCK}}</tbody></table></div>
   <h3>Für den Wechsler</h3>
-  <p>Den Wechsler druckst du aus den <a href="https://github.com/Annex-Engineering/TradRack/tree/main/STLs" target="_blank" rel="noopener">Originaldateien von TradRack</a> in ASA mit vier Wänden und 40 % Füllung. Für zwölf Aufwickler kommen grob 60 bis 150 Stunden und 1,6 bis 2,3 kg dazu. Ihre Dateien bekommst du nach der Testspur.</p>
+  <p>Den Wechsler druckst du aus den <a href="https://github.com/Annex-Engineering/TradRack/tree/main/STLs" target="_blank" rel="noopener">Originaldateien von TradRack</a> in ASA mit vier Wänden und 40 % Füllung. Für 24 Aufwickler kommen grob 120 bis 300 Stunden und 3,2 bis 4,6 kg dazu. Ihre Dateien bekommst du nach der Testspur.</p>
 </section>
 
 <section id="strom">
   <h2>Strom und Kabel</h2>
-  <p>230 Volt bleiben im geschlossenen Netzteil unter dem Schrank. Drinnen gibt es nur 24 Volt, und jeder Zweig hat seine eigene Sicherung. Läuft alles gleichzeitig, sind es rechnerisch 156 von 221 Watt.</p>
+  <p>230 Volt bleiben im geschlossenen Netzteil unter dem Schrank. Drinnen gibt es nur 24 Volt, und jeder Zweig hat seine eigene Sicherung. Läuft alles gleichzeitig, sind es rechnerisch 154 von 221 Watt.</p>
   <figure class="rollt">{{STROM}}</figure>
   <ul class="zeichen"><li><i class="dick"></i>2,5 mm²</li><li><i class="mittel"></i>1,5 mm²</li><li><i class="duenn"></i>0,75 mm²</li><li><i class="daten"></i>Steuerleitung</li><li><i class="feld e2"></i>ab Etappe 2</li><li><i class="feld e3"></i>ab Etappe 3</li></ul>
   <div class="rollt"><table><thead><tr><th>Stecker vom Netzteil</th><th>Stift</th><th>gemessen</th></tr></thead><tbody><tr><th scope="row">Plus</th><td>1 und 4</td><td>24 V gegen Minus</td></tr><tr><th scope="row">Minus</th><td>2 und 3</td><td>0 V</td></tr></tbody></table></div>
@@ -137,7 +137,7 @@ Processor model: STM32F103
 Bootloader offset: 32KiB
 Communication interface: Serial (on USART1 PA10/PA9)</code></pre><p>Bei einem anderen Drucker nimmst du dessen Vorlage aus dem <a href="https://github.com/Klipper3d/klipper/tree/master/config" target="_blank" rel="noopener">gleichen Ordner</a>.</p></li>
     <li><h3>Klipper auf die Platine vom Wechsler</h3><p>Die SKR Pico baust du als RP2040 mit USB. Halt beim Einstecken die Boot-Taste und kopiere <code>klipper.uf2</code> auf das Laufwerk, das erscheint.</p></li>
-    <li><h3>Happy Hare installieren</h3><p>Das ist die Software für den Farbwechsel. Im Menü wählst du Tradrack, SKR Pico und zwölf Spuren.</p>
+    <li><h3>Happy Hare installieren</h3><p>Das ist die Software für den Farbwechsel. Im Menü wählst du Tradrack, SKR Pico und 24 Spuren.</p>
       <pre><code>cd ~
 git clone https://github.com/moggieuk/Happy-Hare.git
 cd Happy-Hare
@@ -160,18 +160,10 @@ MMU_SOAKTEST_LOAD_SEQUENCE LOOP=10</code></pre></li>
   <p>Steck den Schlauch um, bau einen Filamentsensor an den Druckkopf und leg ein neues Profil an. Je halber Meter Schlauch mehr dauert ein Farbwechsel rechnerisch etwa 11 Sekunden länger.</p>
 </section>
 
-<section id="spaeter">
-  <h2>Später auf 24 Spuren</h2>
-  <div class="neben"><img src="bilder/voll24.webp" width="960" height="720" loading="lazy" alt="Schrank mit zwei Reihen Aufwicklern und 24 Schläuchen zum Wechsler"><div>
-  <p>Schrank, Träger, Schiene und Riemen sind schon lang und hoch genug. Du brauchst kein neues Brett und bohrst kein neues Loch.</p>
-  <ul><li>Zwölf Spuren rechts an den Träger setzen.</li><li>Zwölf Aufwickler auf die mittleren Rohre klemmen.</li><li>Zwölf Schläuche verlegen und in Happy Hare 24 Spuren einstellen.</li></ul>
-  <p>Material {{SPAET}}. Ich habe den vollen Ausbau im Modell geprüft: Mit offenen und geschlossenen Türen stößt nichts zusammen.</p></div></div>
-</section>
-
 <section id="offen">
   <h2>Geprüft und offen</h2>
   <div class="zwei"><div><h3>Schon gerechnet</h3><ul>
-    <li>Im Modell überschneidet sich kein Teil, mit offenen und mit geschlossenen Türen, mit 12 und mit 24 Spuren.</li>
+    <li>Im Modell überschneidet sich kein Teil, mit offenen und mit geschlossenen Türen.</li>
     <li>Ein volles Rohr trägt auch dann, wenn du eine Rolle hart absetzt. Reserve 1,5- bis 1,8-fach, je nach Stahl.</li>
     <li>Die Arbeitsplatte trägt 80 kg, die sich auf die Kante setzen. Reserve 2,1-fach.</li>
     <li>Ohne Wandwinkel kippt der leere Schrank, wenn 32 kg außen an einer offenen Tür hängen. Deshalb kommt er an die Wand.</li>
@@ -182,7 +174,8 @@ MMU_SOAKTEST_LOAD_SEQUENCE LOOP=10</code></pre></li>
     <li>Ob Scharniere, Kappen und Klemmleisten passen. Dafür sind die Proben da.</li>
     <li>Ob Scharniere und Magnete die Dichtung rundum andrücken.</li>
     <li>Wie viel die sechs kleinen Winkel unter der Arbeitsplatte halten. Gerechnet habe ich sie nicht, und über sie hängt der Schrank an der Wand.</li>
-    <li>Wie trocken es im Schrank wird und wie laut er ist.</li>
+    <li>Womit die Luft im Schrank trocken bleibt. Silikagel ist gestrichen, der Ersatz steht noch nicht fest.</li>
+    <li>Wie dicht und wie laut der Schrank ist.</li>
     <li>Wie gut die Wandwinkel in deiner Wand und in der Spanplatte halten.</li>
     <li>Welche Temperatur die Heizung bei stehendem Lüfter erreicht.</li>
   </ul></div></div>

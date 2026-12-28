@@ -1,42 +1,45 @@
 # Filamentschrank mit Farbwechsler
 
-**Zwischenstand vom 28. Dezember 2026.** Schrank aus Baumarkt-Zuschnitten, Drucker obendrauf, 12 Spuren und Platz für 12 weitere. Gebaut ist noch nichts. Alle Sägemaße und Bohrungen stehen in der **Zuschnittliste** (`zuschnittliste.pdf`), die Schritt-für-Schritt-Anleitung im Ordner `bauanleitung`.
+**Zwischenstand vom 28. Dezember 2026.** Schrank aus Baumarkt-Zuschnitten, Drucker obendrauf, 24 Spuren. Gebaut ist noch nichts. Alle Sägemaße und Bohrungen stehen in der **Zuschnittliste** (`zuschnittliste.pdf`), die Schritt-für-Schritt-Anleitung im Ordner `bauanleitung`.
 
 ![Der Schrank abends mit Licht, der Drucker steht darauf](bilder/schrank_abends.jpg)
 
-Zwölf Rollen sind fertig eingefädelt, der Wechsler holt sich die Farbe selbst. Zum Drucker gehen nur ein kurzer Schlauch und ein USB-Kabel, beide durch ein Loch in der Arbeitsplatte.
+24 Rollen sind fertig eingefädelt, der Wechsler holt sich die Farbe selbst. Zum Drucker gehen nur ein kurzer Schlauch und ein USB-Kabel, beide durch ein Loch in der Arbeitsplatte.
 
 | | |
 |---|---|
 | Maße | 100 cm breit, 60 cm tief, 105 cm hoch, der Drucker kommt obendrauf |
-| Plätze | 34 Rollen: 12 geladen, 5 im Trockner, 17 im Lager |
+| Plätze | 34 Rollen: 24 geladen, 5 im Trockner, 5 im Lager |
 | Rollengröße | geladen 110 bis 205 mm Durchmesser und bis 73 mm breit |
-| Gewicht | voll etwa 123 kg, dazu der Drucker |
-| Kosten | etwa 1010 €, in drei Etappen |
+| Gewicht | voll etwa 125 kg, dazu der Drucker |
+| Kosten | etwa 1110 € in drei Etappen, dazu das Trocknen der Schrankluft (noch offen) |
 | 3D-Modell | `3d_modell/filamentschrank.step`, öffnet zum Beispiel in Fusion oder FreeCAD |
 
 ## So funktioniert es
 
 ![Der offene Schrank mit Nummern](bilder/schrank_nummern.jpg)
 
-1. **Geladene Rollen:** 12 nebeneinander, jede hat ihre eigene Spur. Unter jeder sitzt ein Aufwickler (orange) ohne Motor. Schiebt der Wechsler Filament zurück, dreht es über ein Freilauflager die Walzen, und die Rolle wickelt sich wieder auf.
+1. **Obere Reihe:** Spuren 1 bis 12, jede Rolle hat ihre eigene. Unter jeder sitzt ein Aufwickler (orange) ohne Motor. Schiebt der Wechsler Filament zurück, dreht es über ein Freilauflager die Walzen, und die Rolle wickelt sich wieder auf.
 2. **Farbwechsler:** Ein Schlitten fährt zur gewünschten Farbe und schiebt ihr Filament vor oder zurück. Ein Antrieb reicht für alle Farben.
 3. **Anzeige** mit den geladenen Farben.
 4. **Ausgang nach oben:** ein Schlauch zum Drucker, dazu das USB-Kabel der Steuerung.
 5. **Trockner:** gedämmter Kasten für 5 Rollen. Nur hier wird geheizt, nicht im ganzen Schrank.
-6. **Trockenmittel mit Lüfter:** hält die Luft im Schrank trocken.
-7. **Lager unten:** 5 Rollen, ohne Trockner 10.
-8. **Lager Mitte:** 12 Rollen. Hier kommen später die Spuren 13 bis 24 hin.
-9. **Licht** an beiden Seiten und oben.
-10. **Wandwinkel** gegen Kippen.
+6. **Lager unten:** 5 Rollen, ohne Trockner 10.
+7. **Mittlere Reihe:** Spuren 13 bis 24, genauso eingefädelt.
+8. **Licht** an beiden Seiten und oben.
+9. **Wandwinkel** gegen Kippen.
 
 Das Netzteil sitzt außen unter dem Boden, in den Schrank gehen nur 24 Volt.
 
 Die Technik ist nicht neu erfunden. Es gibt Baupläne, die du privat nachbauen darfst: Wechsler nach [TradRack](https://github.com/Annex-Engineering/TradRack), Aufwickler nach [Filamentalist](https://github.com/Enraged-Rabbit-Community/ERCF_v2/tree/master/Recommended_Options/Filamentalist_Rewinder), Steuerung mit [Happy Hare](https://github.com/moggieuk/Happy-Hare).
 
-## Später auf 24 Spuren
+## Trockene Luft
 
-Rohre, Löcher, Träger, Schiene und Riemen sind schon dafür ausgelegt. Du setzt zwölf Spuren an den Träger, zwölf Aufwickler auf die mittleren Rohre und verlegst zwölf Schläuche. Neue Bretter oder Löcher brauchst du nicht. Material dafür: 120–190 €. Im Modell passt der volle Ausbau, mit offenen und mit geschlossenen Türen.
+Silikagel ist gestrichen, es soll nichts in den Schrank, was Wasser sammelt oder auslaufen kann. Der Ersatz steht noch nicht fest. Diese Wege habe ich verglichen:
+
+- **Trockner kurz vor dem Drucker:** reicht nicht. Das Wasser steckt im Filament und braucht gerechnet etwa 1,5 bis 15 Stunden nach draußen. Bei normalem Tempo müssten grob 10 bis 100 m Filament im Trockner liegen, ein Meter holt nur 10 bis 30 % heraus.
+- **Membran, die Feuchte elektrisch nach außen bringt:** ohne Wasser und ohne Kugeln, aber schwach. Das passende Modell [Rosahl M-3J1R](https://www.chip45.com/prod/rosahl-m-3j1r-mikro-entfeuchtungsmembran?lang=de) kostet 164,95 € und schafft laut Anbieter 500 Liter bis 50 % Luftfeuchte oder 250 Liter bis 35 %. Der Schrank hat rund 480 Liter.
+- **Gerät, das sich selbst trocknet:** Der [SUNLU FilaDC i10](https://de.store.sunlu.com/en/products/filament-entfeuchtungsschrank-filadc-i10) bindet Feuchte in einem fest eingebauten Molekularsieb, heizt es regelmäßig aus und bläst den Dampf ins Zimmer. Er hat keinen Wassertank. Gebaut ist er für 10 Rollen und etwa 50 Liter. Ob er über zwei Schläuche auch den Schrank trocken hält, müsste ein Versuch zeigen.
 
 ## Drucker
 
@@ -50,7 +53,7 @@ Rohre, Löcher, Träger, Schiene und Riemen sind schon dafür ausgelegt. Du setz
 
 Du gibst mir hier eine 3MF-Datei mit Farben. Ich lese die Farben aus, slice die Datei und ordne jede Farbe einer geladenen Rolle zu. Du bestätigst die Zuordnung, dann wird gedruckt.
 
-- Diese Kette läuft am Computer schon, mit der echten Wechsler-Software und simulierter Mechanik mit 12 Spuren: 6 Farben, 81 Wechsel, und ein bemaltes Modell mit 356 Wechseln, beide ohne Fehler und mit den richtigen Rollen.
+- Diese Kette läuft am Computer schon, mit der echten Wechsler-Software und simulierter Mechanik mit 24 Spuren: 6 Farben, 81 Wechsel, und ein bemaltes Modell mit 356 Wechseln, beide ohne Fehler und mit den richtigen Rollen.
 - Fehlt eine Farbe, nimmt der Wechsler die ähnlichste Rolle aus dem gleichen Material und warnt nur. Deshalb bestätigst du die Zuordnung vor jedem Druck.
 - STL-Dateien enthalten keine Farben. Dateien, die in Bambu Studio oder OrcaSlicer bemalt wurden, habe ich noch nicht getestet.
 - Damit ich Drucke selbst starten kann, muss Claude später auf dem Rechner laufen, der den Drucker erreicht.
@@ -59,7 +62,7 @@ Du gibst mir hier eine 3MF-Datei mit Farben. Ich lese die Farben aus, slice die 
 
 Preise vom 28. Dezember 2026 aus Suchergebnissen. Wo „ca.“ steht, habe ich geschätzt. Du kannst nach jeder Etappe aufhören.
 
-| Etappe 1: Schrank, Lager, Licht, trockene Luft | € | Shop |
+| Etappe 1: Schrank, Lager, Licht | € | Shop |
 |---|---|---|
 | [2 Spanplatten schwarz, 19 mm, 2650 × 1032 mm](https://www.hornbach.de/conf/spanplatte-schwarz-190pe-2650x1032x19-mm-zuschnitt-online-reservierbar/5691782/) | 131,00 | Baumarkt |
 | [Küchenarbeitsplatte Eiche, 38 mm, 60 cm tief, 1 m](https://www.obi.de/p/2474989/kaindl-arbeitsplatte-chalet-eiche-60-cm-x-3-8-cm-meterware) | 44,99 | Baumarkt |
@@ -89,26 +92,24 @@ Preise vom 28. Dezember 2026 aus Suchergebnissen. Wo „ca.“ steht, habe ich g
 | [Kabel 2 × 2,5 mm², Kupfer, 10 m](https://www.amazon.de/dp/B01LFA7MHM) | 19,99 | Amazon |
 | Kabel 2 × 0,75 mm², Kupfer, 10 m | ca. 8,00 | Amazon |
 | [Klemmen WAGO 221-413, 12 Stück](https://preisvergleich.heise.de/wago-compact-verbindungsklemme-3-leiter-221-413-a2517028.html?hloc=at) | 12,26 | Amazon |
-| [Silikagel orange, 2 kg](https://www.amazon.de/dp/B0DJQWWPMM) | 23,99 | Amazon |
 | [Hygrometer, 4 Stück](https://www.amazon.de/dp/B0D56LD4L6) | 7,99 | Amazon |
 | PETG schwarz, 1 kg | ca. 18,00 | Amazon |
 | Kaltgerätekabel | ca. 5,00 | Amazon |
 | [Netzteil Mean Well GST220A24-R7B, 24 V, 221 W](https://www.reichelt.com/de/en/shop/product/desktop_power_supply_220_w_24_v_9_2_a-171079) | 73,80 | Reichelt |
-| [Lüfter Sunon 80 × 80 × 25 mm, 24 V](https://www.reichelt.de/de/de/shop/produkt/luefter_24_vdc_80x80x25mm_serie_me_ee-397610) | 4,99 | Reichelt |
 | Versand | ca. 5,95 | Reichelt |
 | [6 Stahlrohre 21,3 × 2,65 mm, je 1 m](https://www.stahl-shop24.de/Stahl-Rundrohr-21-3x2-65mm-1000mm) | 17,28 | stahl-shop24 |
 | Versand | ca. 15,00 | stahl-shop24 |
 | [2 Scheiben Polycarbonat klar, 4 mm, 373 × 563 mm](https://www.ws-onlineshop.de/polycarbonatplatte-4mm-farblos-klar.html) | 20,48 | ws-onlineshop |
 | Versand | ca. 8,00 | ws-onlineshop |
-| **Summe** | **ca. 630** | |
+| **Summe** | **ca. 600** | |
 
-| Etappe 2: Farbwechsler und 12 Aufwickler | € | Shop |
+| Etappe 2: Farbwechsler und 24 Aufwickler | € | Shop |
 |---|---|---|
 | [Steuerplatine BTT SKR Pico](https://www.amazon.de/dp/B09LC34SCK) | 36,99 | Amazon |
-| [Kugellager 608ZZ, 50 Stück](https://www.amazon.de/dp/B0D9JWYDJW) | 8,99 | Amazon |
-| [Freilauflager HF081412, 2 × 10 Stück](https://www.amazon.de/dp/B0C3CN4QGX) | 18,66 | Amazon |
-| [PTFE-Schlauch 2,5 × 4 mm, 10 m, mit Schneider](https://www.amazon.de/dp/B0FNVYXMJ9) | 10,48 | Amazon |
-| [Steckanschlüsse PC4-M6, 2 × 20 Stück](https://www.amazon.de/dp/B0DYJVDNGG) | 19,98 | Amazon |
+| [Kugellager 608ZZ, 2 × 50 Stück](https://www.amazon.de/dp/B0D9JWYDJW) | 17,98 | Amazon |
+| [Freilauflager HF081412, 3 × 10 Stück](https://www.amazon.de/dp/B0C3CN4QGX) | 27,99 | Amazon |
+| [PTFE-Schlauch 2,5 × 4 mm, 2 × 10 m, mit Schneider](https://www.amazon.de/dp/B0FNVYXMJ9) | 20,96 | Amazon |
+| [Steckanschlüsse PC4-M6, 3 × 20 Stück](https://www.amazon.de/dp/B0DYJVDNGG) | 29,97 | Amazon |
 | [3 Schrittmotoren NEMA17](https://www.ebay.de/itm/334697346050) | ca. 20,00 | eBay und Fachhandel |
 | [BMG-Zahnradsatz](https://www.roboter-bausatz.de/p/bmg-extruder-teile-kit-mit-zahnraeder-aus-gehaertetem-stahl) | 20,00 | eBay und Fachhandel |
 | [Linearschiene MGN9 mit Wagen H, 450 mm](https://www.ebay.de/itm/134341758290) | ca. 16,00 | eBay und Fachhandel |
@@ -116,11 +117,11 @@ Preise vom 28. Dezember 2026 aus Suchergebnissen. Wo „ca.“ steht, habe ich g
 | [Zahnriemen GT2, 6 mm, 2 m, mit 2 Rädern](https://www.ebay.de/itm/291854013883) | ca. 8,00 | eBay und Fachhandel |
 | [Kugellager 623ZZ, 100 Stück](https://www.ebay.de/p/24006832452) | 9,00 | eBay und Fachhandel |
 | Servo FT1117M oder PS-1171MG | ca. 16,00 | eBay und Fachhandel |
-| Wellen 8 mm, O-Ringe, Federn für 12 Aufwickler | ca. 30,00 | eBay und Fachhandel |
-| Schrauben M3 und M5, Nutensteine, Gewindeeinsätze, Schalter | ca. 25,00 | eBay und Fachhandel |
-| Filament für alle Druckteile, 3 kg ASA oder PETG | ca. 55,00 | eBay und Fachhandel |
+| Wellen 8 mm, O-Ringe, Federn für 24 Aufwickler | ca. 60,00 | eBay und Fachhandel |
+| Schrauben M3 und M5, Nutensteine, Gewindeeinsätze, Schalter | ca. 35,00 | eBay und Fachhandel |
+| Filament für alle Druckteile, 5,5 kg ASA oder PETG | ca. 100,00 | eBay und Fachhandel |
 | Versand | ca. 12,00 | eBay und Fachhandel |
-| **Summe** | **ca. 310** | |
+| **Summe** | **ca. 440** | |
 
 | Etappe 3: Trockner für 5 Rollen | € | Shop |
 |---|---|---|
@@ -134,26 +135,17 @@ Preise vom 28. Dezember 2026 aus Suchergebnissen. Wo „ca.“ steht, habe ich g
 | Versand | ca. 4,00 | Amazon und eBay |
 | **Summe** | **ca. 70** | |
 
-| Später: Spuren 13 bis 24 nachrüsten | € | |
-|---|---|---|
-| Kugellager 608, Freilauflager, Wellen, O-Ringe, Federn | 49–77 | geschätzt |
-| 24 Steckanschlüsse für 4-mm-Schlauch | 18–30 | geschätzt |
-| PTFE-Schlauch 2,5 × 4 mm, 10 m | 16 | geschätzt |
-| Schrauben, Gewindeeinsätze, Kleinteile | 6–12 | geschätzt |
-| Filament für 12 Aufwickler und 12 Spuren, ca. 2,5 kg | 35–50 | geschätzt |
-| **Summe** | **ca. 120–190** | |
-
-**Etappe 1 bis 3 zusammen: etwa 1010 €.** Nicht eingerechnet sind Werkzeug und der Rechner für Klipper (Raspberry Pi oder Mini-PC). Zum Vergleich: Ein fertiges Gerät für 4 Rollen kostet [259 €](https://eu.anycubic.com/products/ace-pro), drei davon für 12 Rollen also rund 780 €, ohne Schrank und Lager.
+**Etappe 1 bis 3 zusammen: etwa 1110 €.** Nicht eingerechnet sind das Trocknen der Schrankluft, Werkzeug und der Rechner für Klipper (Raspberry Pi oder Mini-PC). Zum Vergleich: Ein fertiges Gerät für 4 Rollen kostet [259 €](https://eu.anycubic.com/products/ace-pro), sechs davon für 24 Rollen also rund 1550 €, ohne Schrank und Lager.
 
 ## Was geprüft ist
 
 Alles gerechnet oder simuliert, nichts davon an echten Teilen:
 
-- **3D-Modell:** 226 Teile ohne Überschneidung, im vollen Ausbau 286. Türen und Schlitten stoßen in den geprüften Stellungen nirgends an.
+- **3D-Modell:** 283 Teile ohne Überschneidung. Türen und Schlitten stoßen in den geprüften Stellungen nirgends an.
 - **Rollen herausnehmen:** Bei 200 mm Durchmesser bleiben mindestens 11 mm Luft, bei 205 mm noch 6 mm.
 - **Tragrohr,** voll beladen und eine Rolle hart abgesetzt: 1,5- bis 1,8-fache Reserve, je nach Stahlsorte.
 - **Arbeitsplatte,** wenn sich jemand mit 80 kg fest auf die Vorderkante setzt: 2-fache Reserve.
-- **Kippen:** Mit offenen Türen steht der leere Schrank bis etwa 32 kg an der Türkante, der volle bis etwa 47 kg. Mit zwei Wandwinkeln bleibt auch bei 40 kg am leeren Schrank genug Reserve. Dübel, Wand und die kleinen Möbelwinkel unter der Platte sind dabei nicht mitgerechnet.
+- **Kippen:** Mit offenen Türen steht der leere Schrank bis etwa 32 kg an der Türkante, der volle bis etwa 48 kg. Mit zwei Wandwinkeln bleibt auch bei 40 kg am leeren Schrank genug Reserve. Dübel, Wand und die kleinen Möbelwinkel unter der Platte sind dabei nicht mitgerechnet.
 - **Fenster,** wenn sich jemand mit 50 kg dagegen lehnt: biegt sich etwa 2 cm und bleibt rechnerisch im Rahmen.
 - **Zeit je Farbwechsel:** etwa 80 Sekunden, mit 1,5 m Weg gerechnet (kurzer Schlauch und der eigene Schlauch des Vyper). 300 Wechsel dauern also zusätzlich knapp 7 Stunden.
 
@@ -162,9 +154,9 @@ Alles gerechnet oder simuliert, nichts davon an echten Teilen:
 - **Größtes Risiko sind saubere Filamentspitzen.** Beim Zurückziehen kann das Filament Fäden ziehen oder dick werden und dann im Schlauch klemmen. Der Vyper hat einen langen Schlauch bis zur Düse, das macht es schwerer. Notfalls hilft ein [Umbau auf Direktantrieb](https://www.printables.com/model/1170997-anycubic-vyper-direct-drive-extruder-mod-re-vyperd).
 - **Platz für den Drucker:** Der Vyper ist [457 mm tief](https://uk.anycubic.com/products/anycubic-vyper), sein Bett fährt aber vor und zurück. Miss das, bevor du Bretter bestellst: Es müssen unter 600 mm sein.
 - **Zuverlässigkeit:** Klappt jeder Wechsel zu 99,5 %, läuft nur etwa jeder fünfte Druck mit 300 Wechseln ohne Halt durch. Bei 99,9 % sind es drei von vier.
-- **Druckzeit:** Allein die 12 Aufwickler brauchen grob 60 bis 150 Stunden, je nach Schichthöhe, Tempo und Wandstärke.
+- **Druckzeit:** Allein die 24 Aufwickler brauchen grob 120 bis 300 Stunden, je nach Schichthöhe, Tempo und Wandstärke.
 - **Abfall:** je Wechsel geschätzt 0,3 bis 1 g Filament.
-- **Trockene Luft:** Wie dicht der Schrank wird, zeigt erst eine Woche Messen mit dem Hygrometer. Ob der Drucker den Schrank zum Wackeln bringt, zeigt auch erst der Bau.
+- **Trockene Luft:** Womit der Schrank trocken bleibt, ist noch offen. Wie dicht der Schrank wird, zeigt erst eine Woche Messen mit dem Hygrometer. Ob der Drucker den Schrank zum Wackeln bringt, zeigt auch erst der Bau.
 
 ## Gefahren
 
@@ -172,7 +164,7 @@ Diese Punkte habe ich gefunden und im Entwurf berücksichtigt. Ob es reicht, zei
 
 - **Feuer:** Spanplatte brennt, Stahl hätte das nicht getan. Zwei unabhängige Abschalter und ein Blech sollen den Trockner vor Überhitzung schützen. Auch ein Drucker kann brennen: nicht unbeaufsichtigt drucken und einen Rauchmelder darüber hängen. Vor dem ersten Einsatz den Abschalter mit ausgestecktem Lüfter testen, das erste Trocknen beaufsichtigen.
 - **Kippen:** Zuerst an die Wand schrauben, dann von unten nach oben beladen. Nicht an die Türen hängen.
-- **Strom:** Das geschlossene Netzteil bleibt außen. Drei Sicherungen sollen die 24-Volt-Kreise schützen.
+- **Strom:** Das geschlossene Netzteil bleibt außen. Sicherungen sollen die 24-Volt-Kreise schützen.
 - **Bewegung:** Der Schlitten soll stehen bleiben, sobald eine Tür aufgeht.
 - **Bau:** Beim Sägen und Bohren von Spanplatte Staubmaske und Absaugung, dazu Schutzbrille.
 
@@ -182,7 +174,7 @@ Bevor du den Schrank benutzt, sollte jemand vom Fach den Entwurf ansehen, vor al
 
 1. **Drucker messen,** dann Bretter bestellen und den Schrank bauen (Etappe 1). Lagern kannst du darin sofort.
 2. **Test am Vyper, 0 €:** je Material 50-mal eine Spitze formen, 40 cm zurückziehen, neu laden. Jede Spitze muss unter 1,85 mm dick bleiben.
-3. **Eine einzelne Spur bauen, etwa 50 €:** Aufwickler und Antrieb, 500 Wechsel am Stück. Erst wenn das klappt, alle zwölf.
+3. **Eine einzelne Spur bauen, etwa 50 €:** Aufwickler und Antrieb, 500 Wechsel am Stück. Erst wenn das klappt, alle 24.
 4. **Trockner** zum Schluss.
 
 Als Nächstes kommen nach der Testspur die Druckdateien der Aufwickler, dann Schaltplan und Programm für den Trockner und das Senden an den Drucker.

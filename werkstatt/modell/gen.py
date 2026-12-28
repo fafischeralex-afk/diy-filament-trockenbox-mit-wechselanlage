@@ -66,7 +66,7 @@ part "Seite {side}" {{
   param t = {T} mm in 16..22 mm "Dicke"
   sketch side_plan on yz {{ side = rect({SIDE_D} mm, {SIDE_H} mm, center: [{Y_SIDE + SIDE_D / 2:g} mm, {SIDE_H / 2:g} mm]) }}
   board = extrude(side_plan, t)
-  // Drei Rohrpaare übereinander, Abstand im Paar {2 * HALF} mm: unten Lager und Trockner, in der Mitte Lager oder später die Spuren 13 bis 24, oben die Spuren 1 bis 12
+  // Drei Rohrpaare übereinander, Abstand im Paar {2 * HALF} mm: unten Lager und Trockner, in der Mitte die Spuren 13 bis 24, oben die Spuren 1 bis 12
   tube_holes = hole(board.{face}, at: [{at(pipes())}], d: {TUBE_HOLE} mm)
   // Konfirmatschrauben in Boden und Querleiste
   screw_holes = hole(board.{face}, at: [{at([(y, FLOOR_Z + T / 2) for y in SCREWS_FLOOR] + [(Y_SIDE + T / 2, z) for z in SCREWS_RAIL])}], d: 7 mm){vents}
@@ -363,11 +363,10 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rewinder.py'
 # which colour sits where
 SETS = {'lager': ["silber", "grau", "holz", "weiss", "schwarz"], 'geladen': ["rot", "orange", "gelb", "hellgruen", "smaragd", "cyan", "blau", "violett", "pink", "weiss", "grau", "schwarz"],
         'mitte': ["zinnober", "bernstein", "limette", "gruen", "tuerkis", "himmelblau", "koenigsblau", "indigo", "lila", "magenta", "rose", "natur"]}
-CASSETTE_X = DRYER[0] + 430 + 2             # drying agent between dryer and store
 def slot_x(row, i):
     if row != 'lager': return -ROOM / 2 + PITCH * (i + .5)
     return BAY / 2 - 21 - STORE * (len(SETS[row]) - i - .5)       # leaves room for the hinge
-TITLE = {'lager': "Lager vorn, neben dem Trockner", 'geladen': "Geladene Rollen", 'mitte': "Mittlere Reihe"}
+TITLE = {'lager': "Lager vorn, neben dem Trockner", 'geladen': "Obere Reihe, Spuren 1 bis 12", 'mitte': "Mittlere Reihe, Spuren 13 bis 24" if FULL else "Mittlere Reihe"}
 for r in ROWS:
     keys = SETS[r]; loaded = r == 'geladen' or (FULL and r == 'mitte')
     cy, up = cradle(100) if loaded else (0, rise(100, R_TUBE))

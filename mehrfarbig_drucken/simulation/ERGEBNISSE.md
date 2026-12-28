@@ -1,10 +1,10 @@
 # Ergebnisse der Simulation
 
-Echter Code von [Happy Hare](https://github.com/moggieuk/Happy-Hare) 4.3.1 (Stand `43e5901`), simulierte Mechanik eines TradRack mit 12 Fächern. An echten Teilen ist nichts getestet.
+Echter Code von [Happy Hare](https://github.com/moggieuk/Happy-Hare) 4.3.1 (Stand `43e5901`), simulierte Mechanik eines TradRack mit 24 Fächern. An echten Teilen ist nichts getestet.
 
 ## Farben und Wechsel
 
-Geladen waren 12 verschiedene Rollen aus PLA, PETG, ASA und TPU, absichtlich nicht in der Reihenfolge der Datei. Einige Farben gab es zusätzlich in einem anderen Material, um Verwechslungen zu finden.
+Geladen waren 24 verschiedene Rollen aus PLA, PETG, ASA und TPU, absichtlich nicht in der Reihenfolge der Datei. Einige Farben gab es zusätzlich in einem anderen Material, um Verwechslungen zu finden.
 
 | Datei | Wechsel | Pausen | je Wechsel |
 |---|---|---|---|
@@ -27,7 +27,7 @@ Beide Male kam jede Farbe von der richtigen Rolle:
 
 ## Zeit je Wechsel mit langem Schlauch
 
-Die Zeilen ab 2,0 m und mit 150 mm/s stammen aus dem Lauf mit 24 Fächern.
+Die Zeilen mit 1,0 und 1,5 m bei 100 / 80 mm/s stammen aus einem früheren Lauf mit 12 Fächern, die übrigen aus dem Lauf mit 24.
 
 | Weg vom Wechsler zum Extruder | Laden / Entladen | Beschleunigung | je Wechsel |
 |---|---|---|---|

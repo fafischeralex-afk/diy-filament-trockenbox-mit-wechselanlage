@@ -61,9 +61,6 @@
     "side_lights",
     "side_lights_top",
     "top_light",
-    "desiccant",
-    "desiccant_lid",
-    "fan",
     "supply",
     "supply_straps",
     "fuses",
@@ -71,8 +68,8 @@
     "gland"
    ],
    "color": "#8b939a",
-   "value": "630 €",
-   "note": "Schrank mit Fenstern, Licht und trockener Luft, der Drucker kann schon darauf stehen. Danach lagern alle Rollen trocken."
+   "value": "600 €",
+   "note": "Dichter Schrank mit Fenstern und Licht, der Drucker kann schon darauf stehen. Womit die Luft darin trocken bleibt, steht noch nicht fest und ist nicht eingerechnet."
   },
   {
    "name": "2. Farbwechsler und Aufwickler",
@@ -92,11 +89,23 @@
     "hose_9",
     "hose_10",
     "hose_11",
-    "hose_12"
+    "hose_12",
+    "hose_13",
+    "hose_14",
+    "hose_15",
+    "hose_16",
+    "hose_17",
+    "hose_18",
+    "hose_19",
+    "hose_20",
+    "hose_21",
+    "hose_22",
+    "hose_23",
+    "hose_24"
    ],
    "color": "blue",
-   "value": "310 €",
-   "note": "Erst eine einzelne Spur bauen und testen, dann alle zwölf."
+   "value": "440 €",
+   "note": "Erst eine einzelne Spur bauen und testen, dann alle 24."
   },
   {
    "name": "3. Trockner",
@@ -117,14 +126,8 @@
    "note": "Für fünf Rollen, die feucht geworden sind. Zum Einbauen die zwei unteren Rohre kurz herausziehen."
   },
   {
-   "name": "Später: Spuren 13 bis 24",
-   "color": "#7a5cc0",
-   "value": "120–190 €",
-   "note": "Die mittlere Reihe bekommt dann auch Aufwickler. Löcher, Rohre, Schiene und Riemen sind schon da, am Schrank ändert sich nichts."
-  },
-  {
    "name": "Etappe 1 bis 3 zusammen",
-   "value": "1010 €",
+   "value": "1110 €",
    "note": "Mit Versand, ohne Werkzeug und ohne den Rechner für Klipper."
   }
  ]

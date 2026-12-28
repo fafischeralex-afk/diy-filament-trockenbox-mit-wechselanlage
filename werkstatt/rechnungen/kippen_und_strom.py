@@ -13,7 +13,7 @@ parts = [                                  # name, kg, distance of the middle be
  ('back', board(M.W, M.BACK_H, M.T), M.Y_BACK + M.T / 2), ('top', board(M.TOP_W, M.TOP_D, M.TOP_T, TOP), M.Y_TOP + M.TOP_D / 2),
  ('rail and plinth', board(M.BAY, M.RAIL_H + M.PLINTH_H, M.T), 50), ('pipes', 6 * m(M.W) * 1.2, M.Y0),
  ('changer, dryer, electronics', 7, 220), ('power supply', 1.1, 500)]
-spools = [('spools', 34 * 1.25, M.Y0), ('rewinders', 12 * .18, M.Y0)]
+spools = [('spools', 34 * 1.25, M.Y0), ('rewinders', 24 * .18, M.Y0)]
 printer = [('printer', 10, 300)]
 PIVOT = M.Y_SIDE + 10                      # it would turn over the front gliders, 10 mm behind the front edge of the side boards
 print(f'one door {door:.1f} kg; body without spools and printer {sum(p[1] for p in parts) + 2 * door:.0f} kg')
@@ -27,5 +27,5 @@ for name, items in (('empty', parts), ('empty with printer', parts + printer), (
         line += f'; {force} N: ' + (f'needs {turn / m(M.H):.0f} N from the wall brackets' if turn > 0 else 'stands')
     line += f'; push at the front edge of the worktop tips from {hold(items) / m(M.H):.0f} N pulled forward (doors closed)'
     print(line)
-load = {'heater': 100, 'LED strip, 2.2 m at 10 W/m': 22, 'two motors': 20, 'fans': 8, 'board and sensors': 6}
+load = {'heater': 100, 'LED strip, 2.2 m at 10 W/m': 22, 'two motors': 20, 'fans of the dryer': 6, 'board and sensors': 6}
 print(f'24 V load, everything on at once: {sum(load.values()):.0f} W of 221 W (' + ', '.join(f'{k} {v:g}' for k, v in load.items()) + ')')

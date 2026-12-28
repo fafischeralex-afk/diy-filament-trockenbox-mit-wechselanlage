@@ -6,7 +6,7 @@ from masse import *
 f = lambda v: f'{v:g}'.replace('.', ',')
 hz = [f(DOOR_Z + z) for z in HINGE_Z]
 ETAPPEN = [
-('Etappe 1: der Schrank', 'Danach hast du ein Lager mit Trockenmittel und Licht für 34 Rollen, der Drucker steht obendrauf. Maße, Druckdateien und Einkaufsliste dafür stehen alle auf dieser Seite.', [
+('Etappe 1: der Schrank', 'Danach hast du ein dichtes Lager mit Licht für 34 Rollen, der Drucker steht obendrauf. Maße, Druckdateien und Einkaufsliste dafür stehen alle auf dieser Seite.', [
  ('Bretter prüfen, Kanten aufbügeln', '', [
   'Miss jedes Brett nach und beschrifte es innen: links, rechts, oben, vorn.',
   f'Säg den Streifen auf: Querleiste {BAY} × {RAIL_H} und Sockelleiste {PLINTH_W} × {PLINTH_H}.',
@@ -62,25 +62,24 @@ ETAPPEN = [
   'Schraub den Sicherungskasten innen an die linke Seite, 180 bis 236 mm hinter der Vorderkante und 880 bis 962 mm über dem Fußboden. Der Dimmer passt direkt dahinter.',
   'Führ das dicke Kabel hinten an der Seite hoch. Auf die Enden am Kasten kommen Kabelschuhe, schau vorher nach der Größe seiner Schrauben.',
   'Kleb das LED-Band ein: an jeder Seite 414 und 224 mm, dazu 840 mm hinter der Querleiste unter die Arbeitsplatte. Schneiden nur an den Markierungen, die Stücke verbindest du mit Steckverbindern und Kabel.',
-  'Licht und Lüfter bekommen eine Sicherung mit 3 Ampere. Der Dimmer sitzt nur vor dem Licht, der Lüfter läuft immer.'],
+  'Das Licht bekommt eine Sicherung mit 3 Ampere, davor sitzt der Dimmer.'],
   'Alles stromlos anschließen. Prüf plus und minus, bevor du die Sicherung steckst.'),
- ('Trockenmittel und Lüfter einsetzen', '4 Schrauben 3 × 35', [
-  'Füll 1,8 kg oranges Silikagel in den gedruckten Kasten und setz den Deckel auf.',
-  'Kleb Schaumstoff unter den Lüfter und schraub ihn auf den Deckel. Er bläst nach unten durch das Gel.',
-  'Der Kasten steht auf den unteren Rohren, knapp rechts der Mitte. Links davon bleibt Platz für den Trockner.',
-  'Wird das Gel blass oder grün, trocknest du es bei 110 bis 120 °C auf dem Backblech und lässt es abkühlen.'], ''),
+ ('Luft trocken halten', '', [
+  'Dieser Schritt ist noch offen. Silikagel kommt nicht in den Schrank, und auch nichts, was Wasser sammelt oder auslaufen kann. Kauf dafür noch nichts.',
+  'Links unten bleibt Platz für den Trockner aus Etappe 3, rechts daneben liegen fünf Rollen.',
+  'Bis dahin schützt der dichte Schrank vor Staub und vor schnellen Wechseln der Luftfeuchte. Trocken wird Filament davon nicht.'], ''),
  ('Festschrauben, beladen, Drucker drauf', '8 Schrauben 5 × 30, dazu Dübel und Schrauben für deine Wand', [
   f'Leer wiegt der Schrank gut 70 kg: Schieb ihn zu zweit an die Wand und richte ihn aus. Schraub die zwei Wandwinkel erst auf die Arbeitsplatte, {WALL_X[1]} mm links und rechts der Mitte, dann an die Wand. Sie verschwinden hinter dem Drucker.',
   f'Schraub die Gegenplatten an die Sockelleiste und setz sie ein, {PLINTH_Y - Y_SIDE} mm hinter der Vorderkante der Seiten.',
-  'Belade von unten nach oben. Oben passen 12 Rollen, in die Mitte 12, unten 5 neben das Trockenmittel und noch einmal 5, solange der Trockner fehlt.',
-  'Lies nach einem Tag das Hygrometer ab. Bleibt es über 30 %, prüf zuerst die Dichtung mit dem Papierstreifen und dann das Silikagel.'],
+  'Belade von unten nach oben. Oben passen 12 Rollen, in die Mitte 12, unten 5 rechts und noch einmal 5 links, solange der Trockner fehlt.',
+  'Schreib eine Woche lang auf, was die Hygrometer oben und unten zeigen. Daran siehst du, wie dicht der Schrank ist.'],
   'Erst festschrauben, dann beladen. Häng einen Rauchmelder darüber und lass den Drucker nicht unbeaufsichtigt laufen: Spanplatte brennt.')]),
 ('Etappe 2: der Farbwechsler', 'Der Wechsler ist ein TradRack von Annex Engineering. Druckdateien, Teileliste und die genaue Montage kommen aus dem <a href="https://github.com/Annex-Engineering/TradRack" target="_blank" rel="noopener">Originalprojekt</a>, hier siehst du, wie er in deinen Schrank kommt. Aufwickler und Gehäuse der Steuerung sind als Modell fertig, die Druckdateien dafür zeichne ich erst, wenn deine Testspur läuft.', [
  ('Einen Aufwickler bauen', '', [
   'Er klemmt auf den zwei oberen Rohren. Die Rolle liegt auf der Trommel hinten und der Laufrolle vorn.',
   'Schiebt der Wechsler Filament zurück, dreht es über ein Rad mit Freilauf die Trommel, und die Rolle wickelt auf. Einen Motor braucht er nicht.',
   'Es passen Rollen mit 110 bis 205 mm Durchmesser und bis 73 mm Breite.'],
-  'Bau zuerst nur einen. Erst wenn er sauber aufwickelt, lohnen sich die anderen elf.'),
+  'Bau zuerst nur einen. Erst wenn er sauber aufwickelt, lohnen sich die anderen 23.'),
  ('Träger und Schiene einbauen', '', [
   f'Säg das Aluprofil auf {BAY} mm. Es sitzt mit zwei Winkeln zwischen den Seiten.',
   f'Die Achse der Spuren liegt {ZL} mm über dem Fußboden und {YC - Y_SIDE} mm hinter der Vorderkante der Seiten.',
@@ -90,19 +89,21 @@ ETAPPEN = [
   'Das Servo drückt das Filament an das Zahnrad, der Motor schiebt es.'],
   'Begrenze den Strom vom Antriebsmotor. Mit voller Kraft zieht er eine Rolle vom Aufwickler.'),
  ('Riemen und Fahrmotor', '', [
-  'Links sitzt der Motor, rechts die Umlenkung. Der Riemen läuft über den ganzen Träger, auch für die späteren Spuren.',
+  'Links sitzt der Motor, rechts die Umlenkung. Der Riemen läuft über den ganzen Träger, also über alle 24 Spuren.',
   'Schieb den Schlitten von Hand einmal ganz durch. Er darf nirgends klemmen.'], ''),
- ('Eine Spur testen, dann zwölf', '', [
+ ('Eine Spur testen, dann alle 24', '', [
   'Bau zuerst nur Spur 1 ein und schließ sie mit einem Schlauch an.',
   'Forme je Material 50-mal eine Spitze. Sie muss durch ein Loch von 1,85 mm passen.',
-  'Lass danach 500 Wechsel laufen. Erst wenn das ohne Halt klappt, druckst du die anderen elf Spuren.',
-  'Alle Spuren sitzen 17 mm auseinander. Rechts bleibt Platz für 13 bis 24.'],
+  'Lass danach 500 Wechsel laufen. Erst wenn das ohne Halt klappt, druckst du die anderen 23 Spuren.',
+  'Alle Spuren sitzen 17 mm auseinander. 1 bis 12 gehören zur oberen Reihe, 13 bis 24 zur mittleren.'],
   'Diese Probe entscheidet, ob sich der Rest lohnt. Saubere Filamentspitzen sind das größte offene Risiko.'),
  ('Die restlichen Aufwickler', '', [
-  'Zwölf Stück sitzen im Abstand von 77 mm auf den Rohren.',
-  'Rechne grob mit 60 bis 150 Stunden Druckzeit und 1,6 bis 2,3 kg Filament für alle zusammen.'], ''),
+  'Elf kommen noch in die obere Reihe und zwölf in die mittlere, im Abstand von 77 mm.',
+  'Fang mit der mittleren Reihe an, solange du von oben gut herankommst.',
+  'Rechne grob mit 120 bis 300 Stunden Druckzeit und 3,2 bis 4,6 kg Filament für alle 24. Jede fertige Spur kannst du schon benutzen.'], ''),
  ('Schläuche verlegen', '', [
-  'Je Rolle ein PTFE-Schlauch vom Aufwickler zur Spur, 40 bis 68 cm lang, zusammen 6,3 m.',
+  'Je Rolle ein PTFE-Schlauch vom Aufwickler zur Spur, 40 bis 101 cm lang, zusammen 16,5 m.',
+  'Die Schläuche der mittleren Reihe laufen hinter denen der oberen nach oben. Verleg sie deshalb zuerst.',
   'Schneid sie rechtwinklig ab und steck sie ganz in die Anschlüsse.',
   'Keine engen Bögen, sonst muss der Motor gegen die Reibung schieben.'], ''),
  ('Steuerung, Anzeige und Auslass', '', [
