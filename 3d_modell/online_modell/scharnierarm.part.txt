@@ -1,0 +1,13 @@
+partdown 3
+part "Scharnier, Arm" {
+  // rough: gehört zum Topf, der Arm ist hier fest gezeichnet; Kreuzplatte 34 mm hinter der Vorderkante der Seite
+  material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 235 MPa)
+  color "#c9ced2"
+  bought
+  designation ""
+  sketch plate_plan on yz(0.06 mm) { plate = rect(24 mm, 52 mm, center: [34 mm, 0], corner: 4 mm) }
+  plate = extrude(plate_plan, 3 mm)
+  sketch arm_plan on yz(3.06 mm) { arm = rect(66 mm, 16 mm, center: [34 mm, 0], corner: 3 mm) }
+  arm = extrude(arm_plan, 13 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

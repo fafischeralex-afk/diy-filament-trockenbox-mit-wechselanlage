@@ -1,0 +1,12 @@
+partdown 3
+part "Konfirmatschraube mit Kappe" {
+  // Hält Boden und Querleiste zwischen den Seiten; vorbohren 5 mm in die Kante, 7 mm durch die Seite
+  material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 235 MPa)
+  color "#1a1b1d"
+  bought
+  designation "Konfirmatschraube 7 × 50 mit schwarzer Abdeckkappe"
+  // rough: das Gewinde ist nur so dick gezeichnet wie sein Kern
+  sketch half on xz { half = polygon([[0, -50 mm], [2.4 mm, -50 mm], [2.4 mm, -18.9 mm], [3.4 mm, -18.9 mm], [3.4 mm, 0.06 mm], [6.5 mm, 0.06 mm], [6 mm, 1.6 mm], [0, 1.6 mm]]) }
+  bolt = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

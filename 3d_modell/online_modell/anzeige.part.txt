@@ -9,78 +9,42 @@ part "Anzeige" {
   sketch glass_plan on case.front { glass = rect(120 mm, 70 mm, center: [0, 16 mm], corner: 2 mm) }
   glass = extrude(glass_plan, 0.6 mm)
   color glass.end "#0e1012"
-  sketch cell_plan_1 on glass.end { cell_1 = rect(12 mm, 14 mm, center: [-49 mm, 32 mm], corner: 2 mm) }
+  sketch cell_plan_1 on glass.end { cell_1 = rect(16 mm, 24 mm, center: [-47.5 mm, 31 mm], corner: 2 mm) }
   cell_1 = extrude(cell_plan_1, 0.4 mm)
-  color cell_1.end "#2b6ad6"
-  sketch cell_plan_2 on glass.end { cell_2 = rect(12 mm, 14 mm, center: [-35 mm, 32 mm], corner: 2 mm) }
+  color cell_1.end "#d12f2f"
+  sketch cell_plan_2 on glass.end { cell_2 = rect(16 mm, 24 mm, center: [-28.5 mm, 31 mm], corner: 2 mm) }
   cell_2 = extrude(cell_plan_2, 0.4 mm)
-  color cell_2.end "#d12f2f"
-  sketch cell_plan_3 on glass.end { cell_3 = rect(12 mm, 14 mm, center: [-21 mm, 32 mm], corner: 2 mm) }
+  color cell_2.end "#f07a22"
+  sketch cell_plan_3 on glass.end { cell_3 = rect(16 mm, 24 mm, center: [-9.5 mm, 31 mm], corner: 2 mm) }
   cell_3 = extrude(cell_plan_3, 0.4 mm)
-  color cell_3.end "#3a4fc9"
-  sketch cell_plan_4 on glass.end { cell_4 = rect(12 mm, 14 mm, center: [-7 mm, 32 mm], corner: 2 mm) }
+  color cell_3.end "#f7cf2e"
+  sketch cell_plan_4 on glass.end { cell_4 = rect(16 mm, 24 mm, center: [9.5 mm, 31 mm], corner: 2 mm) }
   cell_4 = extrude(cell_plan_4, 0.4 mm)
-  color cell_4.end "#e5502a"
-  sketch cell_plan_5 on glass.end { cell_5 = rect(12 mm, 14 mm, center: [7 mm, 32 mm], corner: 2 mm) }
+  color cell_4.end "#6cbf43"
+  sketch cell_plan_5 on glass.end { cell_5 = rect(16 mm, 24 mm, center: [28.5 mm, 31 mm], corner: 2 mm) }
   cell_5 = extrude(cell_plan_5, 0.4 mm)
-  color cell_5.end "#5540b8"
-  sketch cell_plan_6 on glass.end { cell_6 = rect(12 mm, 14 mm, center: [21 mm, 32 mm], corner: 2 mm) }
+  color cell_5.end "#1f9d74"
+  sketch cell_plan_6 on glass.end { cell_6 = rect(16 mm, 24 mm, center: [47.5 mm, 31 mm], corner: 2 mm) }
   cell_6 = extrude(cell_plan_6, 0.4 mm)
-  color cell_6.end "#f07a22"
-  sketch cell_plan_7 on glass.end { cell_7 = rect(12 mm, 14 mm, center: [35 mm, 32 mm], corner: 2 mm) }
+  color cell_6.end "#1fb0c9"
+  sketch cell_plan_7 on glass.end { cell_7 = rect(16 mm, 24 mm, center: [-47.5 mm, 1 mm], corner: 2 mm) }
   cell_7 = extrude(cell_plan_7, 0.4 mm)
-  color cell_7.end "#7a3fbf"
-  sketch cell_plan_8 on glass.end { cell_8 = rect(12 mm, 14 mm, center: [49 mm, 32 mm], corner: 2 mm) }
+  color cell_7.end "#2b6ad6"
+  sketch cell_plan_8 on glass.end { cell_8 = rect(16 mm, 24 mm, center: [-28.5 mm, 1 mm], corner: 2 mm) }
   cell_8 = extrude(cell_plan_8, 0.4 mm)
-  color cell_8.end "#f5a623"
-  sketch cell_plan_9 on glass.end { cell_9 = rect(12 mm, 14 mm, center: [-49 mm, 14 mm], corner: 2 mm) }
+  color cell_8.end "#7a3fbf"
+  sketch cell_plan_9 on glass.end { cell_9 = rect(16 mm, 24 mm, center: [-9.5 mm, 1 mm], corner: 2 mm) }
   cell_9 = extrude(cell_plan_9, 0.4 mm)
-  color cell_9.end "#9c3fb5"
-  sketch cell_plan_10 on glass.end { cell_10 = rect(12 mm, 14 mm, center: [-35 mm, 14 mm], corner: 2 mm) }
+  color cell_9.end "#e0528f"
+  sketch cell_plan_10 on glass.end { cell_10 = rect(16 mm, 24 mm, center: [9.5 mm, 1 mm], corner: 2 mm) }
   cell_10 = extrude(cell_plan_10, 0.4 mm)
-  color cell_10.end "#f7cf2e"
-  sketch cell_plan_11 on glass.end { cell_11 = rect(12 mm, 14 mm, center: [-21 mm, 14 mm], corner: 2 mm) }
+  color cell_10.end "#f2f1ec"
+  sketch cell_plan_11 on glass.end { cell_11 = rect(16 mm, 24 mm, center: [28.5 mm, 1 mm], corner: 2 mm) }
   cell_11 = extrude(cell_plan_11, 0.4 mm)
-  color cell_11.end "#c23a9c"
-  sketch cell_plan_12 on glass.end { cell_12 = rect(12 mm, 14 mm, center: [-7 mm, 14 mm], corner: 2 mm) }
+  color cell_11.end "#63696e"
+  sketch cell_plan_12 on glass.end { cell_12 = rect(16 mm, 24 mm, center: [47.5 mm, 1 mm], corner: 2 mm) }
   cell_12 = extrude(cell_plan_12, 0.4 mm)
-  color cell_12.end "#b9d331"
-  sketch cell_plan_13 on glass.end { cell_13 = rect(12 mm, 14 mm, center: [7 mm, 14 mm], corner: 2 mm) }
-  cell_13 = extrude(cell_plan_13, 0.4 mm)
-  color cell_13.end "#e0528f"
-  sketch cell_plan_14 on glass.end { cell_14 = rect(12 mm, 14 mm, center: [21 mm, 14 mm], corner: 2 mm) }
-  cell_14 = extrude(cell_plan_14, 0.4 mm)
-  color cell_14.end "#6cbf43"
-  sketch cell_plan_15 on glass.end { cell_15 = rect(12 mm, 14 mm, center: [35 mm, 14 mm], corner: 2 mm) }
-  cell_15 = extrude(cell_plan_15, 0.4 mm)
-  color cell_15.end "#e8708a"
-  sketch cell_plan_16 on glass.end { cell_16 = rect(12 mm, 14 mm, center: [49 mm, 14 mm], corner: 2 mm) }
-  cell_16 = extrude(cell_plan_16, 0.4 mm)
-  color cell_16.end "#3aa655"
-  sketch cell_plan_17 on glass.end { cell_17 = rect(12 mm, 14 mm, center: [-49 mm, -4 mm], corner: 2 mm) }
-  cell_17 = extrude(cell_plan_17, 0.4 mm)
-  color cell_17.end "#f2f1ec"
-  sketch cell_plan_18 on glass.end { cell_18 = rect(12 mm, 14 mm, center: [-35 mm, -4 mm], corner: 2 mm) }
-  cell_18 = extrude(cell_plan_18, 0.4 mm)
-  color cell_18.end "#1f9d74"
-  sketch cell_plan_19 on glass.end { cell_19 = rect(12 mm, 14 mm, center: [-21 mm, -4 mm], corner: 2 mm) }
-  cell_19 = extrude(cell_plan_19, 0.4 mm)
-  color cell_19.end "#b9bdc0"
-  sketch cell_plan_20 on glass.end { cell_20 = rect(12 mm, 14 mm, center: [-7 mm, -4 mm], corner: 2 mm) }
-  cell_20 = extrude(cell_plan_20, 0.4 mm)
-  color cell_20.end "#17a39a"
-  sketch cell_plan_21 on glass.end { cell_21 = rect(12 mm, 14 mm, center: [7 mm, -4 mm], corner: 2 mm) }
-  cell_21 = extrude(cell_plan_21, 0.4 mm)
-  color cell_21.end "#2a2c2f"
-  sketch cell_plan_22 on glass.end { cell_22 = rect(12 mm, 14 mm, center: [21 mm, -4 mm], corner: 2 mm) }
-  cell_22 = extrude(cell_plan_22, 0.4 mm)
-  color cell_22.end "#1fb0c9"
-  sketch cell_plan_23 on glass.end { cell_23 = rect(12 mm, 14 mm, center: [35 mm, -4 mm], corner: 2 mm) }
-  cell_23 = extrude(cell_plan_23, 0.4 mm)
-  color cell_23.end "#a9794a"
-  sketch cell_plan_24 on glass.end { cell_24 = rect(12 mm, 14 mm, center: [49 mm, -4 mm], corner: 2 mm) }
-  cell_24 = extrude(cell_plan_24, 0.4 mm)
-  color cell_24.end "#2f94e0"
+  color cell_12.end "#2a2c2f"
   // Fuß zum Verschrauben auf dem Querträger
   sketch foot_plan on xy { foot = rect(60 mm, 40 mm, center: [0, 12 mm], corner: 3 mm) }
   foot = extrude(foot_plan, 5 mm)

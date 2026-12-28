@@ -7,8 +7,8 @@ part "Trockner" {
   param wide = 430 mm in 300..440 mm "Breite"
   param deep = 334 mm in 280..345 mm "Tiefe"
   param high = 282 mm in 270..300 mm "Höhe"
-  param wall = 25 mm in 20..40 mm "Dämmung"
-  let floor = 25 mm
+  param wall = 20 mm in 20..40 mm "Dämmung"
+  let floor = 20 mm
   sketch box_plan on xy { box = rect(wide, deep, center: [wide / 2, deep / 2]) }
   box = extrude(box_plan, high)
   sketch room_plan on box.front { room = rect(wide - 2 * wall, high - floor - wall, center: [wide / 2, (high + floor - wall) / 2]) }
@@ -19,6 +19,6 @@ part "Trockner" {
   // Die unteren Tragrohre laufen einfach durch den Kasten
   tube_holes = hole(box.left, at: [[-60 mm, 40 mm], [-144 mm, 40 mm]], d: 22.3 mm)
   // Unten Zuluft, oben Abluft, beide zum Raum
-  vents = hole(box.left, at: [[-276 mm, 72 mm], [-276 mm, 212 mm]], d: 32.4 mm, depth: 30 mm)
+  vents = hole(box.left, at: [[-276 mm, 72 mm], [-276 mm, 212 mm]], d: 35 mm, depth: 30 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

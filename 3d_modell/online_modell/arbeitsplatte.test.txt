@@ -1,0 +1,79 @@
+{
+ "title": "Jemand setzt sich auf die Platte",
+ "format": "5.0",
+ "body": "top_board",
+ "target": 1.5,
+ "down": [
+  0,
+  0,
+  -1
+ ],
+ "clamps": [
+  {
+   "name": "Linke Seite",
+   "faces": [
+    [
+     0,
+     "292 mm",
+     0
+    ]
+   ],
+   "between": {
+    "x": [
+     "-486 mm",
+     "-467 mm"
+    ]
+   }
+  },
+  {
+   "name": "Rechte Seite",
+   "faces": [
+    [
+     0,
+     "292 mm",
+     0
+    ]
+   ],
+   "between": {
+    "x": [
+     "467 mm",
+     "486 mm"
+    ]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "80 kg, hart hingesetzt",
+   "spot": [
+    0,
+    "60 mm",
+    "38 mm"
+   ],
+   "force": [
+    0,
+    0,
+    "-1600 N"
+   ],
+   "supports": false
+  },
+  {
+   "name": "Drucker",
+   "spot": [
+    0,
+    "330 mm",
+    "38 mm"
+   ],
+   "force": [
+    0,
+    0,
+    "-100 N"
+   ],
+   "supports": false
+  }
+ ],
+ "inputs": [
+  "80 kg * gravity * 2",
+  "top_board.t"
+ ]
+}

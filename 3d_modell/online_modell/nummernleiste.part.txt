@@ -38,75 +38,75 @@ part "Spuranzeige" {
   // Ein Lichtpunkt je Spur
   sketch led_plan_1 on plate.front { led_1 = rect(6 mm, 5 mm, center: [0 mm, -20 mm], corner: 1 mm) }
   led_1 = extrude(led_plan_1, 1.2 mm)
-  color led_1.end "#2b6ad6"
+  color led_1.end "#d12f2f"
   sketch led_plan_2 on plate.front { led_2 = rect(6 mm, 5 mm, center: [17 mm, -20 mm], corner: 1 mm) }
   led_2 = extrude(led_plan_2, 1.2 mm)
-  color led_2.end "#d12f2f"
+  color led_2.end "#f07a22"
   sketch led_plan_3 on plate.front { led_3 = rect(6 mm, 5 mm, center: [34 mm, -20 mm], corner: 1 mm) }
   led_3 = extrude(led_plan_3, 1.2 mm)
-  color led_3.end "#3a4fc9"
+  color led_3.end "#f7cf2e"
   sketch led_plan_4 on plate.front { led_4 = rect(6 mm, 5 mm, center: [51 mm, -20 mm], corner: 1 mm) }
   led_4 = extrude(led_plan_4, 1.2 mm)
-  color led_4.end "#e5502a"
+  color led_4.end "#6cbf43"
   sketch led_plan_5 on plate.front { led_5 = rect(6 mm, 5 mm, center: [68 mm, -20 mm], corner: 1 mm) }
   led_5 = extrude(led_plan_5, 1.2 mm)
-  color led_5.end "#5540b8"
+  color led_5.end "#1f9d74"
   sketch led_plan_6 on plate.front { led_6 = rect(6 mm, 5 mm, center: [85 mm, -20 mm], corner: 1 mm) }
   led_6 = extrude(led_plan_6, 1.2 mm)
-  color led_6.end "#f07a22"
+  color led_6.end "#1fb0c9"
   sketch led_plan_7 on plate.front { led_7 = rect(6 mm, 5 mm, center: [102 mm, -20 mm], corner: 1 mm) }
   led_7 = extrude(led_plan_7, 1.2 mm)
-  color led_7.end "#7a3fbf"
+  color led_7.end "#2b6ad6"
   sketch led_plan_8 on plate.front { led_8 = rect(6 mm, 5 mm, center: [119 mm, -20 mm], corner: 1 mm) }
   led_8 = extrude(led_plan_8, 1.2 mm)
-  color led_8.end "#f5a623"
+  color led_8.end "#7a3fbf"
   sketch led_plan_9 on plate.front { led_9 = rect(6 mm, 5 mm, center: [136 mm, -20 mm], corner: 1 mm) }
   led_9 = extrude(led_plan_9, 1.2 mm)
-  color led_9.end "#9c3fb5"
+  color led_9.end "#e0528f"
   sketch led_plan_10 on plate.front { led_10 = rect(6 mm, 5 mm, center: [153 mm, -20 mm], corner: 1 mm) }
   led_10 = extrude(led_plan_10, 1.2 mm)
-  color led_10.end "#f7cf2e"
+  color led_10.end "#f2f1ec"
   sketch led_plan_11 on plate.front { led_11 = rect(6 mm, 5 mm, center: [170 mm, -20 mm], corner: 1 mm) }
   led_11 = extrude(led_plan_11, 1.2 mm)
-  color led_11.end "#c23a9c"
+  color led_11.end "#63696e"
   sketch led_plan_12 on plate.front { led_12 = rect(6 mm, 5 mm, center: [187 mm, -20 mm], corner: 1 mm) }
   led_12 = extrude(led_plan_12, 1.2 mm)
-  color led_12.end "#b9d331"
+  color led_12.end "#2a2c2f"
   sketch led_plan_13 on plate.front { led_13 = rect(6 mm, 5 mm, center: [204 mm, -20 mm], corner: 1 mm) }
   led_13 = extrude(led_plan_13, 1.2 mm)
-  color led_13.end "#e0528f"
+  color led_13.end "#4a4f54"
   sketch led_plan_14 on plate.front { led_14 = rect(6 mm, 5 mm, center: [221 mm, -20 mm], corner: 1 mm) }
   led_14 = extrude(led_plan_14, 1.2 mm)
-  color led_14.end "#6cbf43"
+  color led_14.end "#4a4f54"
   sketch led_plan_15 on plate.front { led_15 = rect(6 mm, 5 mm, center: [238 mm, -20 mm], corner: 1 mm) }
   led_15 = extrude(led_plan_15, 1.2 mm)
-  color led_15.end "#e8708a"
+  color led_15.end "#4a4f54"
   sketch led_plan_16 on plate.front { led_16 = rect(6 mm, 5 mm, center: [255 mm, -20 mm], corner: 1 mm) }
   led_16 = extrude(led_plan_16, 1.2 mm)
-  color led_16.end "#3aa655"
+  color led_16.end "#4a4f54"
   sketch led_plan_17 on plate.front { led_17 = rect(6 mm, 5 mm, center: [272 mm, -20 mm], corner: 1 mm) }
   led_17 = extrude(led_plan_17, 1.2 mm)
-  color led_17.end "#f2f1ec"
+  color led_17.end "#4a4f54"
   sketch led_plan_18 on plate.front { led_18 = rect(6 mm, 5 mm, center: [289 mm, -20 mm], corner: 1 mm) }
   led_18 = extrude(led_plan_18, 1.2 mm)
-  color led_18.end "#1f9d74"
+  color led_18.end "#4a4f54"
   sketch led_plan_19 on plate.front { led_19 = rect(6 mm, 5 mm, center: [306 mm, -20 mm], corner: 1 mm) }
   led_19 = extrude(led_plan_19, 1.2 mm)
-  color led_19.end "#b9bdc0"
+  color led_19.end "#4a4f54"
   sketch led_plan_20 on plate.front { led_20 = rect(6 mm, 5 mm, center: [323 mm, -20 mm], corner: 1 mm) }
   led_20 = extrude(led_plan_20, 1.2 mm)
-  color led_20.end "#17a39a"
+  color led_20.end "#4a4f54"
   sketch led_plan_21 on plate.front { led_21 = rect(6 mm, 5 mm, center: [340 mm, -20 mm], corner: 1 mm) }
   led_21 = extrude(led_plan_21, 1.2 mm)
-  color led_21.end "#2a2c2f"
+  color led_21.end "#4a4f54"
   sketch led_plan_22 on plate.front { led_22 = rect(6 mm, 5 mm, center: [357 mm, -20 mm], corner: 1 mm) }
   led_22 = extrude(led_plan_22, 1.2 mm)
-  color led_22.end "#1fb0c9"
+  color led_22.end "#4a4f54"
   sketch led_plan_23 on plate.front { led_23 = rect(6 mm, 5 mm, center: [374 mm, -20 mm], corner: 1 mm) }
   led_23 = extrude(led_plan_23, 1.2 mm)
-  color led_23.end "#a9794a"
+  color led_23.end "#4a4f54"
   sketch led_plan_24 on plate.front { led_24 = rect(6 mm, 5 mm, center: [391 mm, -20 mm], corner: 1 mm) }
   led_24 = extrude(led_plan_24, 1.2 mm)
-  color led_24.end "#2f94e0"
+  color led_24.end "#4a4f54"
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

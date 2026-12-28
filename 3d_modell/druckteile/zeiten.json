@@ -1,0 +1,47 @@
+{
+ "probe_klemmleiste": {
+  "stueck": 1,
+  "stunden": 0.19,
+  "gramm": 3
+ },
+ "bohrlehre_scharnierplatte": {
+  "stueck": 1,
+  "stunden": 0.62,
+  "gramm": 11
+ },
+ "rohrkappe": {
+  "stueck": 12,
+  "stunden": 3.57,
+  "gramm": 56
+ },
+ "klemmleiste_quer_a": {
+  "stueck": 4,
+  "stunden": 3.49,
+  "gramm": 56
+ },
+ "klemmleiste_quer_b": {
+  "stueck": 4,
+  "stunden": 3.43,
+  "gramm": 56
+ },
+ "klemmleiste_hoch": {
+  "stueck": 12,
+  "stunden": 9.46,
+  "gramm": 154
+ },
+ "kabeltuelle_haelfte": {
+  "stueck": 2,
+  "stunden": 0.61,
+  "gramm": 8
+ },
+ "kassette": {
+  "stueck": 1,
+  "stunden": 14.38,
+  "gramm": 205
+ },
+ "kassettendeckel": {
+  "stueck": 1,
+  "stunden": 2.3,
+  "gramm": 37
+ }
+}

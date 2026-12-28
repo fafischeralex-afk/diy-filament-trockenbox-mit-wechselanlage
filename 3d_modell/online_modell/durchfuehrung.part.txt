@@ -1,13 +1,13 @@
 partdown 3
 part "Durchführung" {
-  // Hier verlassen Filamentschlauch und USB-Kabel den Schrank; außen nur gesteckt, damit nichts abreißt
+  // Hier gehen Filamentschlauch und USB-Kabel durch die Arbeitsplatte zum Drucker; außen nur gesteckt, damit nichts abreißt
   material "PETG"
   color "#e8622a"
   made by print(walls: 3, infill: 20)
   sketch flange_plan on xy { flange = circle(d: 46 mm) }
   flange = extrude(flange_plan, 4 mm)
-  sketch sleeve_plan on xy { sleeve = circle(d: 27.4 mm) }
-  sleeve = extrude(sleeve_plan, 14 mm, down: true)
+  sketch sleeve_plan on xy { sleeve = circle(d: 34.6 mm) }
+  sleeve = extrude(sleeve_plan, 34 mm, down: true)
   tube_hole = hole(flange.top, at: [0, 6 mm], d: 4.2 mm)
   cable_hole = hole(flange.top, at: [0, -5 mm], d: 7 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

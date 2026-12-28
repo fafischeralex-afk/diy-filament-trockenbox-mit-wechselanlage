@@ -1,0 +1,17 @@
+partdown 3
+part "Boden" {
+  // Zuschnitt 934 × 530 mm, zwischen den Seiten
+  material "Particle board, coated" (density: 680 kg/m3, modulus: 2.5 GPa, yield: 11 MPa)
+  color "#202225"
+  made by saw then drill
+  sketch plan on xy(60 mm) { plan = rect(933.88 mm, 529.94 mm, center: [0 mm, 288.97 mm]) }
+  board = extrude(plan, 19 mm)
+  // Hier kommen nur 24 Volt herein, das Netzteil hängt unter dem Boden
+  power_hole = hole(board.bottom, at: [-440 mm, -489 mm], d: 22 mm)
+  frame power = axis(power_hole, at: board.bottom)
+  // Vorgebohrt für die Schrauben durch Seiten und Rückwand
+  left_holes = hole(board.left, at: [[-74 mm, 69.5 mm], [-204 mm, 69.5 mm], [-334 mm, 69.5 mm], [-454 mm, 69.5 mm]], d: 5 mm, depth: 32 mm)
+  right_holes = hole(board.right, at: [[74 mm, 69.5 mm], [204 mm, 69.5 mm], [334 mm, 69.5 mm], [454 mm, 69.5 mm]], d: 5 mm, depth: 32 mm)
+  back_holes = hole(board.back, at: [[370 mm, 69.5 mm], [185 mm, 69.5 mm], [0 mm, 69.5 mm], [-185 mm, 69.5 mm], [-370 mm, 69.5 mm]], d: 3 mm, depth: 32 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

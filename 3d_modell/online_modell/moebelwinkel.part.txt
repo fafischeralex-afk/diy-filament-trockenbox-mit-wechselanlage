@@ -1,0 +1,11 @@
+partdown 3
+part "Möbelwinkel" {
+  // Hält die Arbeitsplatte von unten an Seiten und Rückwand
+  material "Galvanised steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 235 MPa)
+  color "#c9ced2"
+  bought
+  designation "Winkelverbinder 30 × 30 × 15 mm"
+  sketch side_plan on xz(7.5 mm) { angle = polygon([[0, 0], [30 mm, 0], [30 mm, -2 mm], [2 mm, -2 mm], [2 mm, -30 mm], [0, -30 mm]]) }
+  angle = extrude(side_plan, 15 mm, down: true)
+  frame seat = place(origin: [-0.06 mm, 0, 0.06 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

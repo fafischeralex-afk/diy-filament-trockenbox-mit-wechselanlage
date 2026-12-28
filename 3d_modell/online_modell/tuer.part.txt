@@ -1,30 +1,26 @@
 partdown 3
 part "Tür" {
-  // Schranktür mit ausgeschnittenem Fenster; unten bleibt sie zu und verdeckt die Technik
-  material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 235 MPa)
+  // Zuschnitt 946 × 483 mm, Fenster ausgesägt; unten bleibt sie zu und verdeckt Trockner und Lager
+  material "Particle board, coated" (density: 680 kg/m3, modulus: 2.5 GPa, yield: 11 MPa)
   color "#202225"
-  made by cut then drill
-  param w = 463 mm in 380..500 mm "Breite"
-  param h = 920 mm in 850..1020 mm "Höhe"
-  param border = 42 mm in 35..70 mm "Rahmen um das Fenster"
-  param sill = 286 mm in 40..500 mm "Unterkante Fenster"
-  let t = 20 mm
-  let top_border = 48 mm
+  made by saw then drill
+  param w = 483 mm in 400..520 mm "Breite"
+  param h = 946 mm in 600..1100 mm "Höhe"
+  param border = 65 mm in 50..90 mm "Rahmen um das Fenster"
+  param sill = 320 mm in 60..400 mm "Unterkante Fenster"
+  let t = 19 mm
   let win_w = w - 2 * border
-  let win_h = h - sill - top_border
-
-  // Blechwanne, zum Schrank hin offen
+  let win_h = h - sill - 73 mm
   sketch leaf_plan on xz { leaf = rect(w, h, center: [w / 2, h / 2]) }
   leaf = extrude(leaf_plan, t)
-  hollow = shell(open: leaf.back, wall: 1 mm)
-  // Fenster, mit Stichsäge oder Trennscheibe ausgeschnitten
-  sketch window_plan on leaf.front { window = rect(win_w, win_h, center: [w / 2, sill + win_h / 2], corner: 4 mm) }
-  window = cut(window_plan, depth: 5 mm)
-
-  // Drehpunkt knapp vor der Schrankecke, damit die Tür beim Öffnen nicht anstößt
-  frame hinge = place(origin: [-2 mm, -1 mm, 0], z: [0, 0, -1], x: [1, 0, 0])
+  sketch window_plan on leaf.front { window = rect(win_w, win_h, center: [w / 2, sill + win_h / 2]) }
+  window = cut(window_plan)
+  // Töpfe der Scharniere, 5 mm vom Rand
+  cups = hole(leaf.back, at: [[-22.5 mm, 90 mm], [-22.5 mm, 576 mm], [-22.5 mm, 872 mm]], d: 35 mm, depth: 12.5 mm)
+  grip_holes = hole(leaf.front, at: [[w - 30 mm, 560 mm], [w - 30 mm, 720 mm]], d: 4.5 mm)
+  // why: Topfscharniere schwenken um einen gedachten Punkt; hier als fester Drehpunkt angenähert
+  frame hinge = place(origin: [2 mm, -16 mm, 0], z: [0, 0, -1], x: [1, 0, 0])
   frame inside = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame magnet_low = place(origin: [w - 14 mm, -t + 1 mm, 10.5 mm], z: [0, 1, 0], x: [1, 0, 0])
-  frame magnet_high = place(origin: [w - 14 mm, -t + 1 mm, h - 10.5 mm], z: [0, 1, 0], x: [1, 0, 0])
-  frame grip = place(origin: [w - border / 2, -t, 400 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame cup = axis(cups, at: leaf.back)
+  frame grip = place(origin: [w - 30 mm, -t, 640 mm], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -1,10 +1,11 @@
 # ---------- tubes from the rewinders to the changer, one per lane ----------
-BEND = 40                                     # tube bend radius
-YP = {2: 326, 1: 345}                         # depth of the two layers of tubes behind the spools
+BEND = 45                                     # tube bend radius
+YP = {'geladen': (345, 365), 'mitte': (385, 405)}      # neighbours run in two layers behind the spools, the middle row in two more behind them, so that no tube touches another
+ZB = ZL - BEND - 37                           # end of the slanted part between spool and lane
 def hose(i):
-    c, r = i // 2, 1 + i % 2; xs, xl = slot_x(r, c), XL0 + LP * i
-    za, zb = (ZL - 400, ZL - 72) if r == 1 else (ZL - 172, ZL - 72)
-    return [[xs, Y0 + RW_BACK + .1, ROWS[r] + RW_OUT], [xs, YP[r], ROWS[r] + RW_OUT], [xs, YP[r], za], [xl, YP[r], zb], [xl, YP[r], ZL], [xl, YC + 44.1, ZL]]
+    row = 'geladen' if i < N else 'mitte'
+    xs, xl, yp, zs = slot_x(row, i % N), XL0 + LP * i, YP[row][i % 2], ROWS[row][1] + RW_OUT
+    return [[xs, Y0 + RW_BACK + .1, zs], [xs, yp, zs], [xs, yp, zs + BEND + 37], [xl, yp, ZB], [xl, yp, ZL], [xl, YC + 44.1, ZL]]
 def hose_length(p):
     L = sum(math.dist(a, b) for a, b in zip(p, p[1:]))
     for a, b, c in zip(p, p[1:], p[2:]):
@@ -23,58 +24,14 @@ part "Zuführschlauch" {{
   color "#eceff0"
   bought
   designation "PTFE-Schlauch 2,5 × 4 mm"
-  param xs = 0 mm in -450..450 mm "Rolle, seitlich"
-  param zs = 675 mm in 300..900 mm "Rolle, Höhe"
+  param xs = 0 mm in -480..480 mm "Rolle, seitlich"
   param xl = 100 mm in -450..450 mm "Spur, seitlich"
-  param yp = 326 mm in 300..380 mm "Tiefe hinter den Rollen"
-  param za = {ZL - 172} mm in 400..900 mm "Beginn der Schräge"
+  param yp = 345 mm in 330..420 mm "Tiefe hinter den Rollen"
+  param zs = {ROWS['geladen'][1] + RW_OUT:g} mm in 300..900 mm "Rolle, Höhe"
   sketch start_plan on xz(-{Y0 + RW_BACK + .1:g} mm) {{ ring = circle(d: 4 mm, center: [xs, zs]) - circle(d: 2.5 mm, center: [xs, zs]) }}
-  tube = sweep(start_plan, along: [[xs, {Y0 + RW_BACK + .1:g} mm, zs], [xs, yp, zs], [xs, yp, za], [xl, yp, {ZL - 72} mm], [xl, yp, {ZL} mm], [xl, {YC + 44.1:g} mm, {ZL} mm]], bend: {BEND} mm)
+  tube = sweep(start_plan, along: [[xs, {Y0 + RW_BACK + .1:g} mm, zs], [xs, yp, zs], [xs, yp, zs + {BEND + 37} mm], [xl, yp, {ZB} mm], [xl, yp, {ZL} mm], [xl, {YC + 44.1:g} mm, {ZL} mm]], bend: {BEND} mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }}''')
-# ---------- windows: edge profile, door magnets ----------
-w('kantenprofil.part', '''
-partdown 3
-part "Kantenprofil" {
-  // Gummiprofil auf der gesägten Blechkante: deckt den Grat ab und dichtet die Scheibe
-  use door = part("tuer.part")
-  material "Rubber" (density: 1200 kg/m3)
-  color "#141517"
-  bought
-  designation "Kantenschutzprofil für 1 bis 2 mm Blech, schwarz, mit Klemmeinlage"
-  let mid = door.sill + door.win_h / 2
-  sketch web_plan on xz(17.06 mm) { web = rect(door.win_w - 0.12 mm, door.win_h - 0.12 mm, center: [door.w / 2, mid], corner: 4 mm) - rect(door.win_w - 3.2 mm, door.win_h - 3.2 mm, center: [door.w / 2, mid], corner: 3 mm) }
-  web = extrude(web_plan, 4.94 mm)
-  sketch front_plan on xz(20.06 mm) { lip = rect(door.win_w + 11 mm, door.win_h + 11 mm, center: [door.w / 2, mid], corner: 9 mm) - rect(door.win_w - 3.2 mm, door.win_h - 3.2 mm, center: [door.w / 2, mid], corner: 3 mm) }
-  front_lip = extrude(front_plan, 1.94 mm)
-  sketch back_plan on xz(17.06 mm) { lip = rect(door.win_w + 11 mm, door.win_h + 11 mm, center: [door.w / 2, mid], corner: 9 mm) - rect(door.win_w - 3.2 mm, door.win_h - 3.2 mm, center: [door.w / 2, mid], corner: 3 mm) }
-  back_lip = extrude(back_plan, 1.88 mm)
-  frame inside = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-}''')
-w('tuermagnet.part', '''
-partdown 3
-part "Türmagnet" {
-  // Hält die Tür zu, damit sie nicht von selbst aufgeht; sitzt innen im Türblech auf einem gedruckten Sockel
-  material "Neodymium magnet" (density: 7500 kg/m3)
-  color "#c9ced2"
-  bought
-  designation "Neodym-Magnet 16 × 5 mm mit Senkbohrung"
-  sketch round_plan on xy(0.06 mm) { round = circle(d: 16 mm) }
-  magnet = extrude(round_plan, 18.4 mm)
-  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-}''')
-w('wangenschraube.part', '''
-partdown 3
-part "Wangenschraube" {
-  // Durch Schrankblech und Seitenwange, innen mit Mutter
-  material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 235 MPa)
-  color "#1a1b1d"
-  bought
-  designation "Linsenkopfschraube M5 × 25 schwarz, Scheibe, Mutter"
-  sketch half on xz { half = polygon([[0, -24.3 mm], [4.6 mm, -24.3 mm], [4.6 mm, -20.1 mm], [2.5 mm, -20.1 mm], [2.5 mm, 0.06 mm], [4.75 mm, 0.06 mm], [4.2 mm, 1.8 mm], [2 mm, 2.7 mm], [0, 2.7 mm]]) }
-  bolt = revolve(half, axis: y)
-  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-}''')
 # ---------- dryer ----------
 w('trockner.part', f'''
 partdown 3
@@ -86,8 +43,8 @@ part "Trockner" {{
   param wide = 430 mm in 300..440 mm "Breite"
   param deep = 334 mm in 280..345 mm "Tiefe"
   param high = 282 mm in 270..300 mm "Höhe"
-  param wall = 25 mm in 20..40 mm "Dämmung"
-  let floor = 25 mm
+  param wall = 20 mm in 20..40 mm "Dämmung"
+  let floor = 20 mm
   sketch box_plan on xy {{ box = rect(wide, deep, center: [wide / 2, deep / 2]) }}
   box = extrude(box_plan, high)
   sketch room_plan on box.front {{ room = rect(wide - 2 * wall, high - floor - wall, center: [wide / 2, (high + floor - wall) / 2]) }}
@@ -96,9 +53,9 @@ part "Trockner" {{
   sketch lip_plan on xz {{ lip = rect(wide - 2 * wall, 10 mm, center: [wide / 2, floor + 5 mm]) }}
   lip = extrude(lip_plan, 12 mm, down: true)
   // Die unteren Tragrohre laufen einfach durch den Kasten
-  tube_holes = hole(box.left, at: [[{-(Y0 - HALF - 44)} mm, {ROWS[0] - 78} mm], [{-(Y0 + HALF - 44)} mm, {ROWS[0] - 78} mm]], d: 22.3 mm)
+  tube_holes = hole(box.left, at: [[{-(Y0 - HALF - DRYER[1])} mm, {ROWS['lager'][1] - DRYER[2]} mm], [{-(Y0 + HALF - DRYER[1])} mm, {ROWS['lager'][1] - DRYER[2]} mm]], d: 22.3 mm)
   // Unten Zuluft, oben Abluft, beide zum Raum
-  vents = hole(box.left, at: [[-276 mm, 72 mm], [-276 mm, 212 mm]], d: 32.4 mm, depth: 30 mm)
+  vents = hole(box.left, at: [{', '.join(f'[{DRYER[1] - VENTS_Y} mm, {z - DRYER[2]} mm]' for z in VENTS_Z)}], d: 35 mm, depth: 30 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }}''')
 w('trocknerdeckel.part', '''
@@ -111,7 +68,7 @@ part "Trocknerdeckel" {
   param wide = 424 mm in 300..434 mm "Breite"
   param high = 256 mm in 240..280 mm "Höhe"
   sketch lid_plan on xz { lid = rect(wide, high, center: [wide / 2, high / 2]) }
-  lid = extrude(lid_plan, 22 mm)
+  lid = extrude(lid_plan, 20 mm)
   sketch grip_plan on lid.front { grip = slot(from: [wide / 2 - 55 mm, high - 34 mm], to: [wide / 2 + 55 mm, high - 34 mm], width: 20 mm) }
   grip = cut(grip_plan, depth: 12 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
@@ -180,9 +137,9 @@ part "Lüftungsrohr" {
   material "PETG"
   color "#2b2e31"
   made by print(walls: 3, infill: 20)
-  sketch ring_plan on xy { ring = circle(d: 32 mm) - circle(d: 28 mm) }
-  tube = extrude(ring_plan, 47 mm, down: true)
-  sketch flange_plan on xy { flange = circle(d: 46 mm) - circle(d: 28 mm) }
+  sketch ring_plan on xy(0.06 mm) { ring = circle(d: 34.6 mm) - circle(d: 30.6 mm) }
+  tube = extrude(ring_plan, 60 mm, down: true)
+  sketch flange_plan on xy(0.06 mm) { flange = circle(d: 48 mm) - circle(d: 30.6 mm) }
   flange = extrude(flange_plan, 3 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }''')
@@ -190,21 +147,48 @@ part "Lüftungsrohr" {
 w('kassette.part', '''
 partdown 3
 part "Trockenmittel-Kassette" {
-  // Rund 2 kg Silikagel halten den ganzen Schrank trocken; zum Regenerieren herausnehmen
-  material "Perforated steel sheet" (density: 5500 kg/m3, modulus: 200 GPa, yield: 235 MPa)
-  color "#d5d9dc"
-  mass 2.6 kg
-  made by bend
-  param wide = 78 mm in 50..80 mm "Breite"
-  param deep = 205 mm in 150..210 mm "Tiefe"
-  param high = 185 mm in 100..190 mm "Höhe"
+  // Rund 1,8 kg Silikagel halten den ganzen Schrank trocken; zum Regenerieren den Inhalt auf ein Backblech schütten
+  // why: Schlitze 1,6 mm breit, die Kugeln messen 2 bis 5 mm
+  material "PETG"
+  color "#c9ced2"
+  mass 2 kg
+  made by print(walls: 3, infill: 20)
+  let wide = 80 mm
+  let deep = 205 mm
+  let high = 182 mm
   sketch box_plan on xy { box = rect(wide, deep, center: [wide / 2, deep / 2], corner: 4 mm) }
   box = extrude(box_plan, high)
-  hollow = shell(open: box.top, wall: 1 mm)
-  mesh_front = hole(box.front, at: grid(center: [wide / 2, high / 2], count: [5, 12], step: [13 mm, 13 mm]), d: 7 mm)
-  sketch fill_plan on xy(1 mm) { fill = rect(wide - 3 mm, deep - 3 mm, center: [wide / 2, deep / 2]) }
-  fill = extrude(fill_plan, high - 20 mm)
-  color fill.top "#e8a13a"
+  hollow = shell(open: box.top, wall: 1.6 mm)
+  sketch side_plan on yz {
+    low = repeat(rect(1.6 mm, 44 mm, center: [12.5 mm, 30 mm]), at: plot(k, from: 0, to: 22, count: 23, at: [8 mm * k, 0]))
+    mid = repeat(rect(1.6 mm, 44 mm, center: [12.5 mm, 80 mm]), at: plot(k, from: 0, to: 22, count: 23, at: [8 mm * k, 0]))
+    high_row = repeat(rect(1.6 mm, 44 mm, center: [12.5 mm, 130 mm]), at: plot(k, from: 0, to: 22, count: 23, at: [8 mm * k, 0]))
+  }
+  side_slots = cut(side_plan, depth: 100 mm, both: true)
+  sketch front_plan on xz(1 mm) {
+    low = repeat(rect(1.6 mm, 44 mm, center: [12.5 mm, 30 mm]), at: plot(k, from: 0, to: 7, count: 8, at: [8 mm * k, 0]))
+    mid = repeat(rect(1.6 mm, 44 mm, center: [12.5 mm, 80 mm]), at: plot(k, from: 0, to: 7, count: 8, at: [8 mm * k, 0]))
+    high_row = repeat(rect(1.6 mm, 44 mm, center: [12.5 mm, 130 mm]), at: plot(k, from: 0, to: 7, count: 8, at: [8 mm * k, 0]))
+  }
+  front_slots = cut(front_plan, depth: 220 mm, both: true)
+  sketch fill_plan on xy(1.6 mm) { fill = rect(wide - 3.3 mm, deep - 3.3 mm, center: [wide / 2, deep / 2]) }
+  fill = extrude(fill_plan, 160 mm)
+  color fill "#e8a13a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}''')
+w('kassettendeckel.part', '''
+partdown 3
+part "Kassettendeckel" {
+  // Schließt die Kassette oben und trägt den Lüfter, damit er die Luft durch das Trockenmittel ziehen muss
+  material "PETG"
+  color "#1d1f21"
+  made by print(walls: 3, infill: 20)
+  sketch plate_plan on xy(0.06 mm) { plate = rect(80 mm, 205 mm, center: [40 mm, 102.5 mm], corner: 4 mm) - circle(d: 72 mm, center: [40 mm, 102 mm]) }
+  plate = extrude(plate_plan, 2.88 mm)
+  sketch bar_plan on xy(0.94 mm) { bars = repeat(rect(1.6 mm, 74 mm, center: [16 mm, 102 mm]), at: plot(k, from: 0, to: 6, count: 7, at: [8 mm * k, 0])) }
+  bars = extrude(bar_plan, 2 mm)
+  sketch rim_plan on xy(-6 mm) { rim = rect(76.1 mm, 201.1 mm, center: [40 mm, 102.5 mm], corner: 2 mm) - rect(72.9 mm, 197.9 mm, center: [40 mm, 102.5 mm], corner: 1 mm) }
+  rim = extrude(rim_plan, 6.2 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }''')
 w('luefter.part', '''
@@ -215,16 +199,17 @@ part "Umluftlüfter" {
   color "#1d1f21"
   bought
   designation "Lüfter 80 × 80 × 25 mm, 24 V, leise"
-  sketch frame_plan on xy { ring = rect(78 mm, 80 mm, center: [39 mm, 40 mm], corner: 5 mm) - circle(d: 74 mm, center: [39 mm, 40 mm]) }
+  sketch frame_plan on xy { ring = rect(80 mm, 80 mm, center: [40 mm, 40 mm], corner: 5 mm) - circle(d: 76 mm, center: [40 mm, 40 mm]) }
   ring = extrude(frame_plan, 25 mm)
   sketch hub_plan on xy(4 mm) {
-    hub = circle(d: 32 mm, center: [39 mm, 40 mm])
-    arms = rect(76 mm, 4 mm, center: [39 mm, 40 mm]) + rect(4 mm, 76 mm, center: [39 mm, 40 mm])
+    hub = circle(d: 32 mm, center: [40 mm, 40 mm])
+    arms = rect(78 mm, 4 mm, center: [40 mm, 40 mm]) + rect(4 mm, 78 mm, center: [40 mm, 40 mm])
   }
   hub = extrude(hub_plan, 16 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }''')
 # ---------- power ----------
+PSU, FUSE_Y = (-400, GLAND[1] + 43), 204          # supply under the floor board: left end, back edge
 w('netzteil.part', '''
 partdown 3
 part "Netzteil" {
@@ -242,7 +227,7 @@ part "Netzteil" {
 w('netzteilbuegel.part', '''
 partdown 3
 part "Netzteilbügel" {
-  // Hält das Netzteil außen an der linken Schrankseite, damit es nicht herunterfallen kann
+  // Hält das Netzteil unter dem Boden, außerhalb des trockenen Schranks
   material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 235 MPa)
   color "#2b2e31"
   made by cut then drill then bend
@@ -252,29 +237,29 @@ part "Netzteilbügel" {
   screws = cut(screw_plan, depth: 4 mm, both: true)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }''')
-w('kabelverschraubung.part', '''
+w('kabeltuelle.part', '''
 partdown 3
-part "Kabelverschraubung M20" {
-  // Klemmt das 24-V-Kabel in der Schrankseite fest, damit niemand es herausreißt
-  material "Polyamide" (density: 1140 kg/m3)
+part "Kabeltülle" {
+  // Führt das 24-V-Kabel dicht durch den Boden; am Hals oben hält ein Kabelbinder das Kabel fest, damit niemand es herausreißt
+  // rough: als ein Teil gezeichnet, gedruckt werden zwei Hälften
+  material "PETG"
   color "#1d1f21"
-  bought
-  designation "Kabelverschraubung M20 × 1,5 mit Mutter"
-  sketch half on xz { half = polygon([[3.7 mm, -12 mm], [10 mm, -12 mm], [10 mm, -7 mm], [13 mm, -7 mm], [13 mm, -1.1 mm], [10 mm, -1.1 mm], [10 mm, 0.06 mm], [13 mm, 0.06 mm], [13 mm, 10 mm], [9 mm, 15 mm], [3.7 mm, 15 mm]]) }
-  gland = revolve(half, axis: y)
+  made by print(walls: 4, infill: 40)
+  sketch half on xz { half = polygon([[4 mm, 0], [10.8 mm, 0], [10.8 mm, -19.06 mm], [16 mm, -19.06 mm], [16 mm, -23 mm], [6.5 mm, -23 mm], [6.5 mm, -36 mm], [4 mm, -36 mm]]) }
+  bush = revolve(half, axis: y)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }''')
 w('kabel.part', f'''
 partdown 3
 part "24-V-Kabel" {{
-  // Vom Netzteil durch die Seitenwand direkt zu den Sicherungen; nirgends zwischen Schrank und Wand
+  // Vom Netzteil durch den Boden hinten hoch zu den Sicherungen
   // rough: Verlauf vereinfacht
   material "PVC" (density: 1400 kg/m3)
   color "#17181a"
   bought
   designation "Kabel 2 × 2,5 mm²"
-  sketch start_plan on xy({PSU_Z + 210.1:g} mm) {{ round = circle(d: 7 mm, center: [-496 mm, {PSU_Y + 43} mm]) }}
-  cable = sweep(start_plan, along: [[-496 mm, {PSU_Y + 43} mm, {PSU_Z + 210.1:g} mm], [-496 mm, {PSU_Y + 43} mm, {CAB_Z} mm], [-496 mm, {CAB_Y} mm, {CAB_Z} mm], [-426 mm, {CAB_Y} mm, {CAB_Z} mm], [-426 mm, 260.1 mm, {CAB_Z} mm]], bend: 14 mm)
+  sketch start_plan on yz({PSU[0] - .1:g} mm) {{ round = circle(d: 7 mm, center: [{GLAND[1]} mm, 37 mm]) }}
+  cable = sweep(start_plan, along: [[{PSU[0] - .1:g} mm, {GLAND[1]} mm, 37 mm], [{GLAND[0]} mm, {GLAND[1]} mm, 37 mm], [{GLAND[0]} mm, {GLAND[1]} mm, {ZL} mm], [{GLAND[0]} mm, {FUSE_Y + 56.1} mm, {ZL} mm]], bend: 14 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }}''')
 w('sicherungen.part', '''
@@ -308,9 +293,8 @@ part "Steuerung" {
 }''')
 cells = []
 for i in range(LANES):
-    cx, cy = 13 + 15 * (i // 2 % 8) , 0
-    col, rowi = i % 8, i // 8
-    cells.append(f'  sketch cell_plan_{i+1} on glass.end {{ cell_{i+1} = rect(12 mm, 14 mm, center: [{-49 + 14 * col} mm, {32 - 18 * rowi} mm], corner: 2 mm) }}\n  cell_{i+1} = extrude(cell_plan_{i+1}, 0.4 mm)\n  color cell_{i+1}.end "{SPOOL[lane_key(i)][1]}"')
+    n, dx, dy = (8, 14.5, 22) if FULL else (6, 19, 30); col, rowi = i % n, i // n
+    cells.append(f'  sketch cell_plan_{i+1} on glass.end {{ cell_{i+1} = rect({dx - 3} mm, {dy - 6} mm, center: [{dx * (col - (n - 1) / 2):g} mm, {(38 if FULL else 31) - dy * rowi} mm], corner: 2 mm) }}\n  cell_{i+1} = extrude(cell_plan_{i+1}, 0.4 mm)\n  color cell_{i+1}.end "{SPOOL[lane_key(i)][1]}"')
 cells = '\n'.join(cells)
 w('anzeige.part', f'''
 partdown 3
@@ -333,12 +317,12 @@ part "Anzeige" {{
 w('lichtleiste.part', f'''
 partdown 3
 part "Lichtleiste" {{
-  // LED-Band auf der umgebogenen Schrankkante, von vorn unsichtbar
+  // LED-Band innen dicht hinter der Tür, von vorn kaum zu sehen
   material "Acrylic"
   color "#fff1cf"
   bought
   designation "COB-LED-Band 24 V, 4000 K, {{length:mm}} mm"
-  param length = {H - 160} mm in 300..1850 mm "Länge"
+  param length = 440 mm in 150..950 mm "Länge"
   sketch strip_plan on xy {{ strip = rect(3 mm, 10 mm, center: [1.5 mm, 5 mm]) }}
   strip = extrude(strip_plan, length)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
@@ -346,75 +330,73 @@ part "Lichtleiste" {{
 w('durchfuehrung.part', '''
 partdown 3
 part "Durchführung" {
-  // Hier verlassen Filamentschlauch und USB-Kabel den Schrank; außen nur gesteckt, damit nichts abreißt
+  // Hier gehen Filamentschlauch und USB-Kabel durch die Arbeitsplatte zum Drucker; außen nur gesteckt, damit nichts abreißt
   material "PETG"
   color "#e8622a"
   made by print(walls: 3, infill: 20)
   sketch flange_plan on xy { flange = circle(d: 46 mm) }
   flange = extrude(flange_plan, 4 mm)
-  sketch sleeve_plan on xy { sleeve = circle(d: 27.4 mm) }
-  sleeve = extrude(sleeve_plan, 14 mm, down: true)
+  sketch sleeve_plan on xy { sleeve = circle(d: 34.6 mm) }
+  sleeve = extrude(sleeve_plan, 34 mm, down: true)
   tube_hole = hole(flange.top, at: [0, 6 mm], d: 4.2 mm)
   cable_hole = hole(flange.top, at: [0, -5 mm], d: 7 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }''')
 # ---------- main assembly ----------
-M = ['partdown 3', 'assembly "Filamentschrank mit Farbwechsler" {',
- '  // Hülle', '  use cabinet = part("schrank.part")', '  use door_left = part("tuer.part")', '  use door_right = part("tuer.part", mirror: yz)',
- '  use pane_left = part("scheibe.part")', '  use pane_right = part("scheibe.part", mirror: yz)',
- '  use edge_left = part("kantenprofil.part")', '  use edge_right = part("kantenprofil.part", mirror: yz)',
- '  use magnets_left = part("tuermagnet.part", copies: 2)', '  use magnets_right = part("tuermagnet.part", copies: 2, mirror: yz)',
- '  use clamp_left = part("klemmrahmen.part")', '  use clamp_right = part("klemmrahmen.part", mirror: yz)',
- '  use handle_left = part("griff.part")', '  use handle_right = part("griff.part", mirror: yz)', '  use top_board = part("deckplatte.part")', '  use wall_brackets = part("winkel.part", copies: 2)',
- '  use side_lights = part("lichtleiste.part", copies: 2)', '  use top_light = part("lichtleiste.part", length: 840 mm)',
- '  // Rollenwand', '  use boards = part("wange.part", copies: 2)', f'  use tubes = assembly("tragrohr.asm", copies: {2 * len(ROWS) - len(TIE)})', f'  use tie_tubes = part("zugrohr.part", copies: {len(TIE)})', '  use board_bolts_left = part("wangenschraube.part", copies: 4)', '  use board_bolts_right = part("wangenschraube.part", copies: 4)']
-for r in range(len(ROWS)): M.append(f'  use row_{r} = assembly("reihe_{r}.asm")')
-M += ['  // Wechsler, Schläuche und Steuerung', '  use changer = assembly("wechsler.asm")']
-for i, p in enumerate(HOSES): M.append(f'  use hose_{i+1} = part("schlauch.part", xs: {p[0][0]:.1f} mm, zs: {p[0][2]:g} mm, xl: {p[4][0]} mm, yp: {p[1][1]} mm, za: {p[2][2]} mm)')
-M += ['  use outlet = part("durchfuehrung.part")', '  use controller = part("steuerung.part")', '  use display = part("anzeige.part")', '  use fuses = part("sicherungen.part")', '  use cable = part("kabel.part")',
- '  use gland = part("kabelverschraubung.part")', '  use supply = part("netzteil.part")', '  use supply_straps = part("netzteilbuegel.part", copies: 2)',
- '  // Trockner unten links, daneben das Trockenmittel', '  use dryer = part("trockner.part")', '  use dryer_lid = part("trocknerdeckel.part")', '  use shield = part("hitzeschild.part")',
- '  use heater = part("heizer.part")', '  use vents = part("abluft.part", copies: 2)']
-dk = ["natur", "tuerkis", "schwarz", "bernstein", "weiss"]
-for i, k in enumerate(dk): M.append(f'  use drying_{i+1} = part("rolle_{k}.part")')
-M += ['  use desiccant = part("kassette.part")', '  use fan = part("luefter.part")', '',
- '  joint door_l = revolute(cabinet.hinge_left, door_left.hinge, same_way: true, limit: 0..120 deg, at: 108 deg)',
- '  joint door_r = revolute(cabinet.hinge_right, door_right.hinge, same_way: true, limit: -120..0 deg, at: -108 deg)',
- '  joint pane_l = fixed(door_left.inside, pane_left.inside, same_way: true)', '  joint pane_r = fixed(door_right.inside, pane_right.inside, same_way: true)',
- '  joint clamp_l = fixed(door_left.inside, clamp_left.inside, same_way: true)', '  joint clamp_r = fixed(door_right.inside, clamp_right.inside, same_way: true)',
- '  joint edge_l = fixed(door_left.inside, edge_left.inside, same_way: true)', '  joint edge_r = fixed(door_right.inside, edge_right.inside, same_way: true)',
- '  joint magnet_l1 = fixed(door_left.magnet_low, magnets_left[0].seat, same_way: true)', '  joint magnet_l2 = fixed(door_left.magnet_high, magnets_left[1].seat, same_way: true)',
- '  joint magnet_r1 = fixed(door_right.magnet_low, magnets_right[0].seat, same_way: true)', '  joint magnet_r2 = fixed(door_right.magnet_high, magnets_right[1].seat, same_way: true)',
- '  joint handle_l = fixed(door_left.grip, handle_left.seat, same_way: true)', '  joint handle_r = fixed(door_right.grip, handle_right.seat, same_way: true)',
- f'  frame top_place = place(origin: [0, 0, {H} mm], z: [0, 0, 1], x: [1, 0, 0])', '  joint top_joint = fixed(top_place, top_board.seat, same_way: true)']
 def fr(name, x, y, z, zx='[0, 0, 1]', xx='[1, 0, 0]'): return f'  frame {name} = place(origin: [{x:g} mm, {y:g} mm, {z:g} mm], z: {zx}, x: {xx})'
-LEFT = ('[-1, 0, 0]', '[0, 0, 1]')              # lying flat against the left side of the cabinet, long side upright
 def fix(n, a, b): return f'  joint {n} = fixed({a}, {b}, same_way: true)'
-M += [fr('bracket_a', -300, D + GAP, H + 18), fix('bracket_joint_a', 'bracket_a', 'wall_brackets[0].seat'), fr('bracket_b', 300, D + GAP, H + 18), fix('bracket_joint_b', 'bracket_b', 'wall_brackets[1].seat'),
- fr('light_a', -443, 25, 110), fix('light_joint_a', 'light_a', 'side_lights[0].seat'), fr('light_b', 440, 25, 110), fix('light_joint_b', 'light_b', 'side_lights[1].seat'),
- fr('light_c', -420, 25, H - 22, '[1, 0, 0]', '[0, 0, -1]'), fix('light_joint_c', 'light_c', 'top_light.seat'),
- fr('board_a', -BAY / 2 - BOARD, 0, 0), fix('board_joint_a', 'board_a', 'boards[0].seat'), fr('board_b', BAY / 2, 0, 0), fix('board_joint_b', 'board_b', 'boards[1].seat'),
- fix('board_bolts_joint_a', 'cabinet.bolts_left', 'board_bolts_left.seat'), fix('board_bolts_joint_b', 'cabinet.bolts_right', 'board_bolts_right.seat')]
-free = [i for i in range(2 * len(ROWS)) if i not in TIE]
-def tube_y(i): return Y0 + (-HALF if i % 2 == 0 else HALF)
-for n, i in enumerate(free): M += [fr(f'tube_place_{n+1}', -BAY / 2, tube_y(i), ROWS[i // 2]), fix(f'tube_joint_{n+1}', f'tube_place_{n+1}', f'tubes[{n}].world')]
-for n, i in enumerate(sorted(TIE)): M += [fr(f'tie_place_{n+1}', -BAY / 2 + .1, tube_y(i), ROWS[i // 2], '[1, 0, 0]', '[0, 1, 0]'), fix(f'tie_joint_{n+1}', f'tie_place_{n+1}', f'tie_tubes[{n}].seat')]
-for r, z in enumerate(ROWS): M += [fr(f'row_place_{r}', 0, Y0, z), fix(f'row_joint_{r}', f'row_place_{r}', f'row_{r}.world')]
-M += [fr('changer_place', XL0, YC, ZL), fix('changer_joint', 'changer_place', 'changer.world'),
- ] + [x for i in range(LANES) for x in (fix(f'hose_joint_{i+1}', 'world', f'hose_{i+1}.seat'),)]
-M += [fix('outlet_joint', 'cabinet.outlet', 'outlet.seat'), fix('vent_joint', 'cabinet.vents', 'vents.seat'),
- fr('controller_place', -441, 168, ZL - 14.94), fix('controller_joint', 'controller_place', 'controller.seat'),
- fr('display_place', -238, 146, ZL - 14.94), fix('display_joint', 'display_place', 'display.seat'),
- fr('dryer_place', -440, 44, 78), fix('dryer_joint', 'dryer_place', 'dryer.seat'),
- fr('lid_place', -437, 44, 98), fix('lid_joint', 'lid_place', 'dryer_lid.seat'),
- fr('shield_place', -225, 256, 113), fix('shield_joint', 'shield_place', 'shield.seat'),
- fr('heater_place', -288, 264, 114.06), fix('heater_joint', 'heater_place', 'heater.seat')]
-for i in range(5): M += [fr(f'drying_place_{i+1}', -440 + 25 + 76 * (i + .5), Y0, ROWS[0] + rise(100, R_TUBE), '[1, 0, 0]', '[0, 0, 1]'), fix(f'drying_joint_{i+1}', f'drying_place_{i+1}', f'drying_{i+1}.axle')]
-M += [fr('desiccant_place', -6, 52, ROWS[0] + R_TUBE + .06), fix('desiccant_joint', 'desiccant_place', 'desiccant.seat'),
- fr('fan_place', -6, 114, ROWS[0] + R_TUBE + 185.06), fix('fan_joint', 'fan_place', 'fan.seat'),
- fr('supply_place', -W / 2 - .06, PSU_Y, PSU_Z, *LEFT), fix('supply_joint', 'supply_place', 'supply.seat'),
- fr('strap_a', -W / 2, PSU_Y, PSU_Z + 40, *LEFT), fix('strap_joint_a', 'strap_a', 'supply_straps[0].seat'), fr('strap_b', -W / 2, PSU_Y, PSU_Z + 160, *LEFT), fix('strap_joint_b', 'strap_b', 'supply_straps[1].seat'),
- fix('gland_joint', 'cabinet.power', 'gland.seat'),
- fix('cable_joint', 'world', 'cable.seat'), fr('fuse_place', -BAY / 2, 204, ZL - 50), fix('fuse_joint', 'fuse_place', 'fuses.seat'),
- '  pose geschlossen = [door_l: 0 deg, door_r: 0 deg]', '}']
-w('main.asm', '\n'.join(M))
+uses, joints = [], []
+def put(name, file, *seats, kind='part', opts='', port='seat'):
+    """one part or several copies, each on its frame; a seat is a frame name or a frame line"""
+    n = len(seats); uses.append(f'  use {name} = {kind}("{file}"' + (f', copies: {n}' if n > 1 else '') + (f', {opts}' if opts else '') + ')')
+    for i, s in enumerate(seats):
+        if not isinstance(s, str): f = f'{name}_at_{i + 1}'; joints.append(fr(f, *s)); s = f
+        joints.append(fix(f'{name}_joint_{i + 1}', s, f'{name}[{i}].{port}' if n > 1 else f'{name}.{port}'))
+def group(text): uses.append(f'  // {text}')
+O = (0, 0, 0); FLIP = ('[0, 0, 1]', '[-1, 0, 0]')
+group('Korpus aus Zuschnitten')
+put('side_left', 'seite_links.part', (-W / 2, 0, 0)); put('side_right', 'seite_rechts.part', (BAY / 2, 0, 0))
+put('floor', 'boden.part', O); put('back', 'rueckwand.part', O); put('rail', 'querleiste.part', O); put('plinth', 'sockel.part', O)
+put('top_board', 'deckplatte.part', (0, 0, SIDE_H))
+put('body_screws_left', 'konfirmat.part', *[f'side_left.screws[{i}]' for i in range(5)]); put('body_screws_right', 'konfirmat.part', *[f'side_right.screws[{i}]' for i in range(5)])
+put('back_screws', 'holzschraube.part', *[f'back.screws[{i}]' for i in range(len(BACK_SCREWS))]); put('rail_screws', 'holzschraube.part', 'rail.up[0]', 'rail.up[1]', opts='length: 70 mm')
+put('top_brackets_left', 'moebelwinkel.part', *[(-BAY / 2 + .12, y, SIDE_H - .12) for y in TOP_BRACKETS_Y]); put('top_brackets_right', 'moebelwinkel.part', *[(BAY / 2 - .12, y, SIDE_H - .12, *FLIP) for y in TOP_BRACKETS_Y])
+put('top_brackets_back', 'moebelwinkel.part', *[(x, Y_BACK - .12, SIDE_H - .12, '[0, 0, 1]', '[0, -1, 0]') for x in TOP_BRACKETS_X])
+put('wall_brackets', 'winkel.part', *[(x, Y_TOP + TOP_D, H + .06) for x in WALL_X])
+group('Türen')
+for side, sg, mir in (('left', -1, ''), ('right', 1, 'mirror: yz')):
+    uses.append(f'  use door_{side} = part("tuer.part"' + (f', {mir})' if mir else ')'))
+    joints += [fr(f'hinge_{side}', sg * (W / 2 - 1 - 2), DOOR_BACK - 16, DOOR_Z, '[0, 0, -1]', f'[{-sg}, 0, 0]'),
+               f'  joint door_{side[0]} = revolute(hinge_{side}, door_{side}.hinge, same_way: true, limit: {"0..110" if sg < 0 else "-110..0"} deg, at: {-sg * 105} deg)']
+    put(f'pane_{side}', 'scheibe.part', f'door_{side}.inside', opts=mir, port='inside'); put(f'clamp_{side}', 'klemmrahmen.part', f'door_{side}.inside', opts=mir, port='inside')
+    put(f'handle_{side}', 'griff.part', f'door_{side}.grip', opts=mir)
+    put(f'hinge_cups_{side}', 'scharniertopf.part', *[f'door_{side}.cup[{i}]' for i in range(len(HINGE_Z))])
+    put(f'hinge_arms_{side}', 'scharnierarm.part', *[(sg * BAY / 2, Y_SIDE, DOOR_Z + z, '[0, 0, 1]', f'[{-sg}, 0, 0]') for z in HINGE_Z], opts=mir)
+put('strip', 'schlagleiste.part', 'door_right.inside', opts='mirror: yz', port='inside')
+put('seal', 'dichtung.part', O)
+group('Licht')
+Z_ARM = DOOR_Z + HINGE_Z[1]                   # the side strips are interrupted by the middle hinges
+for name, z0, z1 in (('side_lights', 188, Z_ARM - 36), ('side_lights_top', Z_ARM + 36, DOOR_Z + HINGE_Z[2] - 36)):
+    put(name, 'lichtleiste.part', (-BAY / 2 + .06, Y_SIDE + 3, z0), (BAY / 2 - 3.06, Y_SIDE + 3, z0), opts=f'length: {z1 - z0} mm')
+put('top_light', 'lichtleiste.part', (-420, Y_SIDE + T + 3, SIDE_H - .06, '[1, 0, 0]', '[0, 0, -1]'), opts='length: 840 mm')
+group('Tragrohre und Rollen')
+put('tubes', 'rohr.part', *[(-W / 2, y, z) for y, z in pipes()])
+put('tube_caps_left', 'rohrkappe.part', *[f'side_left.tubes[{i}]' for i in range(6)]); put('tube_caps_right', 'rohrkappe.part', *[f'side_right.tubes[{i}]' for i in range(6)])
+for r, (y, z) in ROWS.items(): put(f'row_{r}', f'reihe_{r}.asm', (0, y, z), kind='assembly', port='world')
+group('Wechsler, Schläuche und Steuerung')
+put('changer', 'wechsler.asm', (XL0, YC, ZL), kind='assembly', port='world')
+for i, p in enumerate(HOSES): uses.append(f'  use hose_{i+1} = part("schlauch.part", xs: {p[0][0]:.1f} mm, xl: {p[4][0]} mm, yp: {p[1][1]} mm, zs: {p[0][2]:g} mm)'); joints.append(fix(f'hose_joint_{i+1}', 'world', f'hose_{i+1}.seat'))
+put('outlet', 'durchfuehrung.part', 'top_board.outlet')
+put('controller', 'steuerung.part', (-BAY / 2 + 4, 168, ZL - 14.94)); put('display', 'anzeige.part', (-250, 146, ZL - 14.94)); put('fuses', 'sicherungen.part', (-BAY / 2, FUSE_Y, ZL - 50))
+put('cable', 'kabel.part', 'world'); put('gland', 'kabeltuelle.part', 'floor.power')
+DOWN = ('[0, 0, -1]', '[1, 0, 0]')
+put('supply', 'netzteil.part', (*PSU, FLOOR_Z - .06, *DOWN)); put('supply_straps', 'netzteilbuegel.part', *[(PSU[0] + a, PSU[1], FLOOR_Z, *DOWN) for a in (60, 170)])
+group('Trockner unten links, daneben das Trockenmittel')
+dx, dy, dz = DRYER
+put('dryer', 'trockner.part', DRYER); put('dryer_lid', 'trocknerdeckel.part', (dx + 3, dy, dz + 20))
+put('shield', 'hitzeschild.part', (dx + 215, dy + 212, dz + 30)); put('heater', 'heizer.part', (dx + 152, dy + 220, dz + 31.06)); put('vents', 'abluft.part', 'side_left.vents[0]', 'side_left.vents[1]')
+zl = ROWS['lager'][1]
+for i, k in enumerate(["natur", "tuerkis", "schwarz", "bernstein", "weiss"]): put(f'drying_{i+1}', f'rolle_{k}.part', (dx + 20 + 78 * (i + .5), Y0, zl + rise(100, R_TUBE), '[1, 0, 0]', '[0, 0, 1]'), port='axle')
+put('desiccant', 'kassette.part', (CASSETTE_X, 52, zl + R_TUBE + .06)); put('desiccant_lid', 'kassettendeckel.part', (CASSETTE_X, 52, zl + R_TUBE + 182.06)); put('fan', 'luefter.part', (CASSETTE_X, 114, zl + R_TUBE + 185.06))
+M_ = ['partdown 3', 'assembly "Filamentschrank mit Farbwechsler" {'] + uses + [''] + joints + ['  pose geschlossen = [door_l: 0 deg, door_r: 0 deg]', '}']
+w('main.asm', '\n'.join(M_))

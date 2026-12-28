@@ -1,12 +1,12 @@
 partdown 3
 part "24-V-Kabel" {
-  // Vom Netzteil durch die Seitenwand direkt zu den Sicherungen; nirgends zwischen Schrank und Wand
+  // Vom Netzteil durch den Boden hinten hoch zu den Sicherungen
   // rough: Verlauf vereinfacht
   material "PVC" (density: 1400 kg/m3)
   color "#17181a"
   bought
   designation "Kabel 2 × 2,5 mm²"
-  sketch start_plan on xy(850.1 mm) { round = circle(d: 7 mm, center: [-496 mm, 133 mm]) }
-  cable = sweep(start_plan, along: [[-496 mm, 133 mm, 850.1 mm], [-496 mm, 133 mm, 890 mm], [-496 mm, 283 mm, 890 mm], [-426 mm, 283 mm, 890 mm], [-426 mm, 260.1 mm, 890 mm]], bend: 14 mm)
+  sketch start_plan on yz(-400.1 mm) { round = circle(d: 7 mm, center: [489 mm, 37 mm]) }
+  cable = sweep(start_plan, along: [[-400.1 mm, 489 mm, 37 mm], [-440 mm, 489 mm, 37 mm], [-440 mm, 489 mm, 930 mm], [-440 mm, 260.1 mm, 930 mm]], bend: 14 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

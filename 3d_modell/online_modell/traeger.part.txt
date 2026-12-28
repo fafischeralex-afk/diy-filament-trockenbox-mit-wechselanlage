@@ -5,7 +5,7 @@ part "Querträger" {
   color "#2f3337"
   bought
   designation "Aluprofil 2020 Nut 6, schwarz, {length:mm} mm"
-  param length = 890 mm in 500..950 mm "Länge"
+  param length = 934 mm in 500..1000 mm "Länge"
   sketch profile on yz {
     body = rect(20 mm, 20 mm, corner: 1 mm)
     slot_top = rect(6 mm, 6 mm, center: [0, 8 mm]) + rect(6 mm, 6 mm, center: [0, -8 mm])

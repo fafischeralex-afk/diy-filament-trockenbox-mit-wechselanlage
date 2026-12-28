@@ -17,9 +17,9 @@
    ],
    "y": [
     "-3.2 m",
-    "0.42 m"
+    "0.6 m"
    ],
-   "high": "2.55 m",
+   "high": "2.6 m",
    "material": "painted_brick",
    "color": "#d9d5cb"
   }
@@ -30,14 +30,15 @@
    "pane_left": "glass",
    "pane_right": "glass",
    "side_lights": "glow",
+   "side_lights_top": "glow",
    "top_light": "glow"
   },
   "hollow": [
-   "cabinet",
-   "tie_tubes"
+   "dryer",
+   "seal"
   ],
   "loose": [
-   "row_0.p03"
+   "row_lager.p04"
   ]
  },
  "joints": {
@@ -58,8 +59,8 @@
    "kind": "wrap",
    "at": [
     0,
-    "-14 mm",
-    "180 mm"
+    "-29 mm",
+    0
    ],
    "from": [
     0,
@@ -76,8 +77,8 @@
    "kind": "wrap",
    "at": [
     0,
-    "-14 mm",
-    "180 mm"
+    "-29 mm",
+    0
    ],
    "from": [
     0,
@@ -90,7 +91,7 @@
     1
    ]
   },
-  "row_0.p03": {
+  "row_lager.p04": {
    "kind": "wrap",
    "at": [
     0,
@@ -113,24 +114,24 @@
   "bench": {
    "model": "workbench",
    "at": [
-    "1500 mm",
-    "400 mm",
+    "1560 mm",
+    "580 mm",
     0
    ]
   },
   "tools": {
    "model": "tool_wall",
    "at": [
-    "1750 mm",
-    "400 mm",
+    "1810 mm",
+    "580 mm",
     "1330 mm"
    ]
   },
   "plant": {
    "model": "snake_plant",
    "at": [
-    "-860 mm",
-    "170 mm",
+    "-900 mm",
+    "330 mm",
     0
    ],
    "size": 1.35
@@ -146,25 +147,25 @@
   "boxes": {
    "model": "carton",
    "at": [
-    "1900 mm",
-    "120 mm",
+    "1960 mm",
+    "300 mm",
     "900 mm"
    ]
   },
   "cup": {
    "model": "mug",
    "at": [
-    "1390 mm",
-    "-40 mm",
+    "1450 mm",
+    "140 mm",
     "900 mm"
    ],
    "color": "#d98a3a"
   },
   "printer": {
    "at": [
-    "980 mm",
-    "10 mm",
-    "900 mm"
+    "-40 mm",
+    "300 mm",
+    "1050 mm"
    ],
    "shapes": [
     {
@@ -293,7 +294,7 @@
      ],
      "round": "5 mm",
      "at": [
-      "-120 mm",
+      "120 mm",
       "40 mm",
       "586 mm"
      ],
@@ -304,9 +305,9 @@
   },
   "head": {
    "at": [
-    "980 mm",
-    "10 mm",
-    "1006 mm"
+    "-40 mm",
+    "300 mm",
+    "1156 mm"
    ],
    "shapes": [
     {
@@ -396,49 +397,39 @@
     {
      "tube": [
       [
-       "462 mm",
-       "100 mm",
-       "952 mm"
+       "370 mm",
+       "110 mm",
+       "1054 mm"
       ],
       [
-       "525 mm",
-       "100 mm",
-       "952 mm"
+       "374 mm",
+       "110 mm",
+       "1160 mm"
       ],
       [
-       "620 mm",
-       "94 mm",
-       "1010 mm"
+       "376 mm",
+       "150 mm",
+       "1380 mm"
       ],
       [
-       "690 mm",
-       "80 mm",
-       "1190 mm"
-      ],
-      [
-       "735 mm",
-       "66 mm",
-       "1420 mm"
-      ],
-      [
-       "785 mm",
-       "56 mm",
-       "1590 mm"
-      ],
-      [
-       "840 mm",
-       "50 mm",
+       "340 mm",
+       "240 mm",
        "1610 mm"
       ],
       [
-       "860 mm",
-       "50 mm",
-       "1560 mm"
+       "210 mm",
+       "320 mm",
+       "1740 mm"
       ],
       [
-       "860 mm",
-       "50 mm",
-       "1512 mm"
+       "110 mm",
+       "340 mm",
+       "1740 mm"
+      ],
+      [
+       "80 mm",
+       "340 mm",
+       "1664 mm"
       ]
      ],
      "d": "7 mm",
@@ -453,29 +444,29 @@
     {
      "tube": [
       [
-       "860 mm",
-       "50 mm",
-       "1460 mm"
+       "80 mm",
+       "340 mm",
+       "1610 mm"
       ],
       [
-       "862 mm",
-       "20 mm",
-       "1440 mm"
+       "78 mm",
+       "310 mm",
+       "1590 mm"
       ],
       [
-       "910 mm",
-       "6 mm",
-       "1330 mm"
+       "30 mm",
+       "296 mm",
+       "1480 mm"
       ],
       [
-       "970 mm",
-       "6 mm",
-       "1230 mm"
+       "-30 mm",
+       "296 mm",
+       "1380 mm"
       ],
       [
-       "980 mm",
-       "10 mm",
-       "1160 mm"
+       "-40 mm",
+       "300 mm",
+       "1310 mm"
       ]
      ],
      "d": "5 mm",
@@ -487,9 +478,9 @@
   },
   "band1": {
    "at": [
-    "980 mm",
-    0,
-    "1006 mm"
+    "-40 mm",
+    "290 mm",
+    "1156 mm"
    ],
    "opacity": 0,
    "shapes": [
@@ -524,7 +515,7 @@
        "3 mm"
       ]
      ],
-     "color": "#3a4fc9",
+     "color": "#d12f2f",
      "finish": "matte",
      "ghost": true
     }
@@ -532,9 +523,9 @@
   },
   "band2": {
    "at": [
-    "980 mm",
-    0,
-    "1023 mm"
+    "-40 mm",
+    "290 mm",
+    "1173 mm"
    ],
    "opacity": 0,
    "shapes": [
@@ -561,7 +552,7 @@
        "17 mm"
       ]
      ],
-     "color": "#2b6ad6",
+     "color": "#f07a22",
      "finish": "matte",
      "ghost": true
     }
@@ -569,9 +560,9 @@
   },
   "band3": {
    "at": [
-    "980 mm",
-    0,
-    "1040 mm"
+    "-40 mm",
+    "290 mm",
+    "1190 mm"
    ],
    "opacity": 0,
    "shapes": [
@@ -598,7 +589,7 @@
        "17 mm"
       ]
      ],
-     "color": "#d12f2f",
+     "color": "#f7cf2e",
      "finish": "matte",
      "ghost": true
     }
@@ -606,9 +597,9 @@
   },
   "band4": {
    "at": [
-    "980 mm",
-    0,
-    "1057 mm"
+    "-40 mm",
+    "290 mm",
+    "1207 mm"
    ],
    "opacity": 0,
    "shapes": [
@@ -635,7 +626,7 @@
        "17 mm"
       ]
      ],
-     "color": "#f07a22",
+     "color": "#6cbf43",
      "finish": "matte",
      "ghost": true
     }
@@ -643,9 +634,9 @@
   },
   "band5": {
    "at": [
-    "980 mm",
-    0,
-    "1074 mm"
+    "-40 mm",
+    "290 mm",
+    "1224 mm"
    ],
    "opacity": 0,
    "shapes": [
@@ -672,7 +663,7 @@
        "17 mm"
       ]
      ],
-     "color": "#f7cf2e",
+     "color": "#1fb0c9",
      "finish": "matte",
      "ghost": true
     }
@@ -680,9 +671,9 @@
   },
   "band6": {
    "at": [
-    "980 mm",
-    0,
-    "1091 mm"
+    "-40 mm",
+    "290 mm",
+    "1241 mm"
    ],
    "opacity": 0,
    "shapes": [
@@ -709,7 +700,7 @@
        "17 mm"
       ]
      ],
-     "color": "#6cbf43",
+     "color": "#2b6ad6",
      "finish": "matte",
      "ghost": true
     }
@@ -717,9 +708,9 @@
   },
   "band7": {
    "at": [
-    "980 mm",
-    0,
-    "1108 mm"
+    "-40 mm",
+    "290 mm",
+    "1258 mm"
    ],
    "opacity": 0,
    "shapes": [
@@ -746,7 +737,7 @@
        "17 mm"
       ]
      ],
-     "color": "#1fb0c9",
+     "color": "#7a3fbf",
      "finish": "matte",
      "ghost": true
     }
@@ -759,23 +750,23 @@
    "9 deg"
   ],
   "at": [
-   "330 mm",
+   "250 mm",
    "60 mm",
-   "760 mm"
+   "860 mm"
   ],
-  "span": "2700 mm"
+  "span": "2900 mm"
  },
  "scenes": [
   {
    "title": "Bunt drucken",
    "duration": "14.1 s",
    "expect": [
-    "joint of changer.selector over 350 mm"
+    "joint of changer.selector over 100 mm"
    ],
    "inputs": [
-    "cabinet.width = 930 mm",
-    "cabinet.depth = 400 mm",
-    "cabinet.height = 1000 mm"
+    "top_board.t = 38 mm",
+    "door_left.w = 483 mm",
+    "side_left.t = 19 mm"
    ],
    "steps": [
     {
@@ -787,11 +778,11 @@
        "7 deg"
       ],
       "at": [
-       "480 mm",
-       "60 mm",
+       "20 mm",
+       "150 mm",
        "1050 mm"
       ],
-      "span": "1900 mm"
+      "span": "2100 mm"
      },
      "button": "Druck starten"
     },
@@ -799,20 +790,20 @@
      "t": "1.60 s",
      "for": "0.6 s",
      "drive": "changer.selector",
-     "to": "34 mm",
+     "to": "0 mm",
      "hand": false
     },
     {
      "t": "2.10 s",
      "for": "0.25 s",
      "change": "hose",
-     "color": "#3a4fc9"
+     "color": "#d12f2f"
     },
     {
      "t": "2.20 s",
      "for": "0.25 s",
      "change": "feed",
-     "color": "#3a4fc9"
+     "color": "#d12f2f"
     },
     {
      "t": "2.40 s",
@@ -834,20 +825,20 @@
      "t": "3.05 s",
      "for": "0.6 s",
      "drive": "changer.selector",
-     "to": "0 mm",
+     "to": "17 mm",
      "hand": false
     },
     {
      "t": "3.55 s",
      "for": "0.25 s",
      "change": "hose",
-     "color": "#2b6ad6"
+     "color": "#f07a22"
     },
     {
      "t": "3.65 s",
      "for": "0.25 s",
      "change": "feed",
-     "color": "#2b6ad6"
+     "color": "#f07a22"
     },
     {
      "t": "3.85 s",
@@ -869,20 +860,20 @@
      "t": "4.50 s",
      "for": "0.6 s",
      "drive": "changer.selector",
-     "to": "17 mm",
+     "to": "34 mm",
      "hand": false
     },
     {
      "t": "5.00 s",
      "for": "0.25 s",
      "change": "hose",
-     "color": "#d12f2f"
+     "color": "#f7cf2e"
     },
     {
      "t": "5.10 s",
      "for": "0.25 s",
      "change": "feed",
-     "color": "#d12f2f"
+     "color": "#f7cf2e"
     },
     {
      "t": "5.30 s",
@@ -904,20 +895,20 @@
      "t": "5.95 s",
      "for": "0.6 s",
      "drive": "changer.selector",
-     "to": "85 mm",
+     "to": "51 mm",
      "hand": false
     },
     {
      "t": "6.45 s",
      "for": "0.25 s",
      "change": "hose",
-     "color": "#f07a22"
+     "color": "#6cbf43"
     },
     {
      "t": "6.55 s",
      "for": "0.25 s",
      "change": "feed",
-     "color": "#f07a22"
+     "color": "#6cbf43"
     },
     {
      "t": "6.75 s",
@@ -939,20 +930,20 @@
      "t": "7.40 s",
      "for": "0.6 s",
      "drive": "changer.selector",
-     "to": "153 mm",
+     "to": "85 mm",
      "hand": false
     },
     {
      "t": "7.90 s",
      "for": "0.25 s",
      "change": "hose",
-     "color": "#f7cf2e"
+     "color": "#1fb0c9"
     },
     {
      "t": "8.00 s",
      "for": "0.25 s",
      "change": "feed",
-     "color": "#f7cf2e"
+     "color": "#1fb0c9"
     },
     {
      "t": "8.20 s",
@@ -974,20 +965,20 @@
      "t": "8.85 s",
      "for": "0.6 s",
      "drive": "changer.selector",
-     "to": "221 mm",
+     "to": "102 mm",
      "hand": false
     },
     {
      "t": "9.35 s",
      "for": "0.25 s",
      "change": "hose",
-     "color": "#6cbf43"
+     "color": "#2b6ad6"
     },
     {
      "t": "9.45 s",
      "for": "0.25 s",
      "change": "feed",
-     "color": "#6cbf43"
+     "color": "#2b6ad6"
     },
     {
      "t": "9.65 s",
@@ -1009,20 +1000,20 @@
      "t": "10.30 s",
      "for": "0.6 s",
      "drive": "changer.selector",
-     "to": "357 mm",
+     "to": "119 mm",
      "hand": false
     },
     {
      "t": "10.80 s",
      "for": "0.25 s",
      "change": "hose",
-     "color": "#1fb0c9"
+     "color": "#7a3fbf"
     },
     {
      "t": "10.90 s",
      "for": "0.25 s",
      "change": "feed",
-     "color": "#1fb0c9"
+     "color": "#7a3fbf"
     },
     {
      "t": "11.10 s",
@@ -1059,9 +1050,9 @@
        "10 deg"
       ],
       "at": [
-       "980 mm",
-       "10 mm",
-       "1076 mm"
+       "-40 mm",
+       "300 mm",
+       "1226 mm"
       ],
       "span": "620 mm"
      }
@@ -1072,12 +1063,12 @@
    "title": "Rolle holen",
    "duration": "8 s",
    "expect": [
-    "row_0.p03 on stool"
+    "row_lager.p04 on stool"
    ],
    "inputs": [
-    "cabinet.width = 930 mm",
-    "cabinet.depth = 400 mm",
-    "cabinet.height = 1000 mm"
+    "top_board.t = 38 mm",
+    "door_left.w = 483 mm",
+    "side_left.t = 19 mm"
    ],
    "camera": {
     "from": [
@@ -1095,26 +1086,26 @@
     {
      "t": "0.3 s",
      "for": "1.5 s",
-     "drive": "door_r",
-     "to": "-105 deg",
-     "grip": "handle_right",
-     "button": "Tür öffnen"
-    },
-    {
-     "t": "0.7 s",
-     "for": "2 s",
      "drive": "door_l",
      "to": "105 deg",
+     "grip": "handle_left",
+     "button": "Türen öffnen"
+    },
+    {
+     "t": "1 s",
+     "for": "1.7 s",
+     "drive": "door_r",
+     "to": "-105 deg",
      "hand": false
     },
     {
      "t": "2.8 s",
      "for": "1.6 s",
-     "carry": "row_0.p03",
+     "carry": "row_lager.p04",
      "to": [
-      "256.667 mm",
+      "333.5 mm",
       "-800 mm",
-      "280.43 mm"
+      "282.43 mm"
      ],
      "lift": "11 mm",
      "hold": "0.5 s",
@@ -1123,7 +1114,7 @@
     {
      "t": "4.6 s",
      "for": "1.6 s",
-     "carry": "row_0.p03",
+     "carry": "row_lager.p04",
      "to": [
       "820 mm",
       "-800 mm",
@@ -1143,9 +1134,9 @@
    "duration": "8 s",
    "expect": [],
    "inputs": [
-    "cabinet.width = 930 mm",
-    "cabinet.depth = 400 mm",
-    "cabinet.height = 1000 mm"
+    "top_board.t = 38 mm",
+    "door_left.w = 483 mm",
+    "side_left.t = 19 mm"
    ],
    "joints": {
     "door_l": {
@@ -1267,19 +1258,19 @@
       {
        "tube": [
         [
-         "-400 mm",
+         "-420 mm",
          "320 mm",
-         "290 mm"
+         "292 mm"
         ],
         [
-         "-470 mm",
+         "-500 mm",
          "320 mm",
-         "290 mm"
+         "292 mm"
         ],
         [
-         "-540 mm",
+         "-560 mm",
          "320 mm",
-         "295 mm"
+         "297 mm"
         ],
         [
          "-640 mm",
@@ -1373,14 +1364,15 @@
    "duration": "6 s",
    "expect": [],
    "inputs": [
-    "cabinet.width = 930 mm",
-    "cabinet.depth = 400 mm",
-    "cabinet.height = 1000 mm"
+    "top_board.t = 38 mm",
+    "door_left.w = 483 mm",
+    "side_left.t = 19 mm"
    ],
    "lights": {
     "led": {
      "on": [
       "side_lights",
+      "side_lights_top",
       "top_light"
      ],
      "lm": 2600,

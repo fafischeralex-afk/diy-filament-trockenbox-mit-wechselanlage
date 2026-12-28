@@ -1,83 +1,105 @@
 {
  "title": "Rolle hart abgesetzt",
- "format": "5.160",
+ "format": "5.0",
+ "body": "tubes[4]",
  "target": 1.5,
- "body": "tubes[2].tube",
- "inputs": [
-  "11 * (row_1.p01.mass + 0.45 kg) * gravity / 2",
-  "tubes[2].tube.length",
-  "abs(boards[0].tube_hole - tubes[2].tube.d) < 1 mm"
+ "down": [
+  0,
+  0,
+  -1
  ],
- "partMaterial": "Steel tube S235",
- "madeFor": {
-  "loads": "source=d16tb7yn2166136261;axis=z;parts=0cgsn,1,0 0ja40,1,0 0vdna,2,0 0z1xz,1,0 1uupg,1,0 2g24g,1,0 33wzp,24,0 38f09,1,0 3g2tp,1,0 3wnxy,1,0 4h9r5,1,0 4kovb,1,0 6lulp,1,0 6sp6y,1,0 6y981,1,0 78b6x,1,0 8wgl8,1,0 90c0c,1,0 9h0by,4,0 9olgy,3,0 9qogn,2,0 9segz,1,0 b8rp4,24,12 bkhdk,2,0 c2f7g,1,0 ciyjb,1,0 couje,2,0 cq270,24,0 cx1oa,1,0 ddwz0,2,0 djnjs,1,0 ea07f,3,0 edfj1,1,0 ezb2o,1,0 f3cst,2,0 f4kyg,1,0 fngrv,3,0 fzmsl,1,0 gav3s,2,2 i3u9v,1,0 iveza,2,0 iysfu,1,0 j7njm,3,0 k2w25,1,0 kb2kh,1,0 kqi89,1,0 lr4ft,1,0 lscd7,24,0 mvmav,1,0 nuo88,1,0 oz0iy,1,0 p3zyg,1,0 pb1el,2,0 pnipu,1,1 prw5l,8,0 qo5bz,1,0 r7k1c,1,0 rf9r9,2,0 sf9z6,1,0 swxw8,1,0 tkgqp,1,0 u2kvv,1,0 ue4m6,2,0 uxjgj,2,0 uz6vh,1,0 v93nk,1,0 vf4g4,1,0 w3ezi,8,2 wsxjv,2,0 y91dr,2,0 yloa9,1,0 ymvde,1,1 yzf43,24,12 z538j,2,0 zeajk,1,0;b8rp4:contact=0,906,37.2,440.5,465.5,868.8 -10.6,10.6,-10.6,-10.6,10.6,10.6 -10.4,10.4,-4,-4,10.4,10.4;gav3s:contact=0,906,0,898,8,906 -10.6,10.6,-10.6,-10.6,10.6,10.6 -10.4,10.4,-10.4,-10.4,10.4,10.4;pnipu:contact=0,906,13,443 -10.6,10.6,-10.6,10.6 -10.4,10.4,-10.4,-10.4;w3ezi:contact=0,906,8.4,894.5,11.6,897.7 -10.6,10.6,-10.6,-10.6,10.6,10.6 -10.4,10.4,-1.6,-1.6,1.6,1.6;ymvde:contact=0,906,0,906 -10.6,10.6,-10.6,10.6 -10.4,10.4,-10.4,10.4;yzf43:contact=0,906,13.9,418,488,889.1 -10.6,10.6,-10.6,-10.6,-1.5,-1.5 -10.4,10.4,3.5,3.5,10.4,10.4;ymvde:material=Mild steel;gav3s:material=Birch plywood;11 * (row_1.p01.mass + 0.45 kg) * gravity / 2 @ row_1.p01.mass:g1:1250 @ ((11*(row_1.p01.mass+450)*9806.65/2)/1000000)=91.69218;tubes[2].tube.length @ tubes[2].tube.length:mm1:906 @ tubes[2].tube.length=906;abs(boards[0].tube_hole - tubes[2].tube.d) < 1 mm @ boards[0].tube_hole:mm1:21.8 tubes[2].tube.d:mm1:21.3 @ abs(boards[0].tube_hole-tubes[2].tube.d) < 1=true;ymvde:layout=930000,0,453,106,128,906,21.3,20.8;gav3s:layout=395000,454,453,50.5,158.5,906,21.3,20.8;3g2tp:layout=40000,0,49.7,40.1,126.9,906,21.3,20.8;yzf43:layout=75600,266.6,453,-24,157,906,21.3,20.8;making=iyvxux;weighed=175mcz2,qhhciq;#=rlbo6a",
-  "touches": "0=1;0:ymvde=1;0:gav3s=1;1=1;1:ymvde=1;1:yzf43=1;2=1;2:ymvde=1;2:yzf43=1;3=1;3:ymvde=1;3:yzf43=1;4=1;4:ymvde=1;4:yzf43=1;5=1;5:ymvde=1;5:gav3s=1",
-  "strength": "formed=;settings=1o5yncp;layers=;figures=2751667505;yield=235",
-  "answer": "source=d16tb7yn2166136261;axis=z;solid=1903114670;strength=2506472245;up=[0,0,1];asked=3186303009;seconds=6",
-  "edges": "soqzfz=x 898~906 0~906 middle max:906 max0:897.8|pin_holes hole [0,1,0] from [894.3,-10.65,-1.75] to [897.8,-7.86,1.75] 0t7z-em1k-236-07tf-4be6-@8cgf;ow17yz-=x 453~453 0~906 middle min0:894.3 max1:11.7,y 0~0 -10.65~10.65 median min2:-8.05 max:10.65,z 10.61~10.61 -10.65~10.65 near max:10.65 max2:8.05|pin_holes hole [0,1,0] from [894.3,-10.65,-1.75] to [897.8,-7.86,1.75] 0t7z-em1k-236-07tf-4be6-@8cgf|pin_holes hole [0,1,0] from [8.2,-10.65,-1.75] to [11.7,-7.86,1.75] 0t7z-lbb2-236-4be6-07tf-@ruf2|tube hole [1,0,0] from [0,-8.05,-8.05] to [906,8.05,8.05] 0t7z-lpm3-313-@xhki;rplmrk=x 154~154 0~906 median max0:11.7 min1:894.3,y 0~0 -10.65~10.65 median min2:-8.05 max:10.65,z 10.62~10.62 -10.65~10.65 near max:10.65 max2:8.05|pin_holes hole [0,1,0] from [8.2,-10.65,-1.75] to [11.7,-7.86,1.75] 0t7z-lbb2-236-4be6-07tf-@ruf2|pin_holes hole [0,1,0] from [894.3,-10.65,-1.75] to [897.8,-7.86,1.75] 0t7z-em1k-236-07tf-4be6-@8cgf|tube hole [1,0,0] from [0,-8.05,-8.05] to [906,8.05,8.05] 0t7z-lpm3-313-@xhki;ow17yz+=x 453~453 0~906 middle min0:894.3 max1:11.7,y 0~0 -10.65~10.65 median min2:-8.05 max:10.65,z 10.61~10.61 -10.65~10.65 near max:10.65 max2:8.05|pin_holes hole [0,1,0] from [894.3,-10.65,-1.75] to [897.8,-7.86,1.75] 0t7z-em1k-236-07tf-4be6-@8cgf|pin_holes hole [0,1,0] from [8.2,-10.65,-1.75] to [11.7,-7.86,1.75] 0t7z-lbb2-236-4be6-07tf-@ruf2|tube hole [1,0,0] from [0,-8.05,-8.05] to [906,8.05,8.05] 0t7z-lpm3-313-@xhki;6h9nf8=x 752~752 0~906 median min0:894.3 max1:11.7,y 0~0 -10.65~10.65 median min2:-8.05 max:10.65,z 10.62~10.62 -10.65~10.65 near max:10.65 max2:8.05|pin_holes hole [0,1,0] from [894.3,-10.65,-1.75] to [897.8,-7.86,1.75] 0t7z-em1k-236-07tf-4be6-@8cgf|pin_holes hole [0,1,0] from [8.2,-10.65,-1.75] to [11.7,-7.86,1.75] 0t7z-lbb2-236-4be6-07tf-@ruf2|tube hole [1,0,0] from [0,-8.05,-8.05] to [906,8.05,8.05] 0t7z-lpm3-313-@xhki;a1n3lk=x 4~4 0~906 middle min:0 min0:8.2,y 0~0 -10.65~10.65 median min1:-8.05 max:10.65,z -10.65~-10.65 -10.65~10.65 near min:-10.65 min:-10.65|pin_holes hole [0,1,0] from [8.2,-10.65,-1.75] to [11.7,-7.86,1.75] 0t7z-lbb2-236-4be6-07tf-@ruf2|tube hole [1,0,0] from [0,-8.05,-8.05] to [906,8.05,8.05] 0t7z-lpm3-313-@xhki"
- },
- "partBox": [
-  [0,-10.65,-10.65],
-  [906,10.65,10.65]
- ],
- "partUp": [0,0,1],
- "down": [0,0,-1],
  "clamps": [
   {
-   "name": "Rechte Wange",
+   "name": "Rechte Seite",
    "faces": [
-    "tube convex [1,0,0] from [0,-10.65,-10.65] to [906,10.65,10.65] 0t7z-lpm3-313-@f8kf"
+    [
+     "486 mm",
+     0,
+     "10.65 mm"
+    ]
    ],
    "between": {
-    "x": ["898 mm","906 mm"]
+    "x": [
+     "953 mm",
+     "972 mm"
+    ]
    }
   }
  ],
  "forces": [
   {
    "name": "Rolle fällt auf",
-   "faces": [
-    "tube convex [1,0,0] from [0,-10.65,-10.65] to [906,10.65,10.65] 0t7z-lpm3-313-@f8kf"
+   "spot": [
+    "486 mm",
+    0,
+    "10.65 mm"
    ],
-   "spot": ["453 mm",0,"10.61 mm"],
-   "force": [0,0,"-300 N"],
+   "force": [
+    0,
+    0,
+    "-300 N"
+   ],
    "supports": false
   },
   {
    "name": "Reihe links",
-   "faces": [
-    "tube convex [1,0,0] from [0,-10.65,-10.65] to [906,10.65,10.65] 0t7z-lpm3-313-@f8kf"
+   "spot": [
+    "174.667 mm",
+    0,
+    "10.65 mm"
    ],
-   "spot": ["154 mm",0,"10.62 mm"],
-   "force": [0,0,"-30.7 N"],
+   "force": [
+    0,
+    0,
+    "-30.7 N"
+   ],
    "supports": false
   },
   {
    "name": "Reihe Mitte",
-   "faces": [
-    "tube convex [1,0,0] from [0,-10.65,-10.65] to [906,10.65,10.65] 0t7z-lpm3-313-@f8kf"
+   "spot": [
+    "486 mm",
+    0,
+    "10.65 mm"
    ],
-   "spot": ["453 mm",0,"10.61 mm"],
-   "force": [0,0,"-30.7 N"],
+   "force": [
+    0,
+    0,
+    "-30.7 N"
+   ],
    "supports": false
   },
   {
    "name": "Reihe rechts",
-   "faces": [
-    "tube convex [1,0,0] from [0,-10.65,-10.65] to [906,10.65,10.65] 0t7z-lpm3-313-@f8kf"
+   "spot": [
+    "797.333 mm",
+    0,
+    "10.65 mm"
    ],
-   "spot": ["752 mm",0,"10.62 mm"],
-   "force": [0,0,"-30.7 N"],
+   "force": [
+    0,
+    0,
+    "-30.7 N"
+   ],
    "supports": false
   },
   {
-   "name": "Linke Wange",
-   "faces": [
-    "tube convex [1,0,0] from [0,-10.65,-10.65] to [906,10.65,10.65] 0t7z-lpm3-313-@f8kf"
+   "name": "Linke Seite",
+   "spot": [
+    "9.5 mm",
+    0,
+    "-10.65 mm"
    ],
-   "spot": ["4 mm",0,"-10.65 mm"],
-   "force": [0,0,"196 N"],
+   "force": [
+    0,
+    0,
+    "196 N"
+   ],
    "supports": true
   }
+ ],
+ "inputs": [
+  "11 * (row_geladen.p01.mass + 0.45 kg) * gravity / 2",
+  "tubes[4].length"
  ]
 }

@@ -30,14 +30,14 @@ export async function shoot(cfg) {
   scene.environmentIntensity = cfg.env;
 
   // ---- materials
-  const oak = woodTexture('#b98a54', '#6e4a22'), birch = woodTexture('#cfae7c', '#9a7746');
+  const oak = woodTexture('#b98a54', '#6e4a22');
   const mats = {};
   const material = (file, mat, col) => mats[file + mat + col] ??= (() => {
     const o = { color: col, roughness: .55, metalness: 0 };
-    if (['deckplatte', 'griff'].includes(file)) Object.assign(o, { color: '#ffffff', map: oak, roughness: .5 });
-    else if (file === 'wange') Object.assign(o, { color: '#ffffff', map: birch, roughness: .6 });
-    else if (['schrank', 'tuer', 'klemmrahmen'].includes(file)) Object.assign(o, { color: '#1b1d1f', roughness: .5, metalness: .25 });
-    else if (['rohr', 'zugrohr', 'schiene', 'wagen', 'splint', 'hitzeschild', 'kassette', 'riemenrad', 'heizer'].includes(file)) Object.assign(o, { roughness: .38, metalness: .8 });
+    if (file === 'deckplatte') Object.assign(o, { color: '#ffffff', map: oak, roughness: .5 });
+    else if (['seite_links', 'seite_rechts', 'boden', 'rueckwand', 'querleiste', 'sockel', 'tuer'].includes(file)) Object.assign(o, { color: '#1c1d1f', roughness: .62 });
+    else if (['griff', 'klemmrahmen', 'schlagleiste'].includes(file)) Object.assign(o, { color: '#1b1d1f', roughness: .45, metalness: .3 });
+    else if (['rohr', 'schiene', 'wagen', 'scharniertopf', 'scharnierarm', 'moebelwinkel', 'winkel', 'hitzeschild', 'riemenrad', 'heizer'].includes(file)) Object.assign(o, { roughness: .38, metalness: .8 });
     else if (file === 'trockner') Object.assign(o, { roughness: .45, metalness: .45 });
     else if (file.startsWith('rolle_')) Object.assign(o, { roughness: .38 });
     else if (file === 'lichtleiste') Object.assign(o, { color: '#fff4dc', emissive: '#ffe9c4', emissiveIntensity: cfg.led ? cfg.ledGlow : .25 });
@@ -72,14 +72,11 @@ export async function shoot(cfg) {
   const box = (x0, x1, y0, y1, z0, z1, mat, r = 0) => add(r ? new RoundedBoxGeometry(x1 - x0, z1 - z0, y1 - y0, 4, r) : new THREE.BoxGeometry(x1 - x0, z1 - z0, y1 - y0), mat, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
   const floorTex = woodTexture(cfg.floor ?? '#a58a6b', '#5b442b', true); floorTex.repeat.set(7, 7);
   const floor = add(new THREE.PlaneGeometry(9000, 9000), std('#ffffff', .62, 0, { map: floorTex }), 0, 0, 0, { rx: -Math.PI / 2, cast: false });
-  add(new THREE.PlaneGeometry(9000, 4000), std(cfg.wall ?? '#cfcac1', .95), 0, 420, 2000, { cast: false });
-  box(-4500, 4500, 406, 420, 0, 60, std('#e9e6df', .6));
+  add(new THREE.PlaneGeometry(9000, 4000), std(cfg.wall ?? '#cfcac1', .95), 0, 593, 2000, { cast: false });
+  box(-4500, 4500, 580, 593, 0, 58, std('#e9e6df', .6));
 
-  if (cfg.printer) {        // simple stand-in for any printer on a table, only for scale
-    const dark = std('#202326', .5, .2), alu = std('#2b2f33', .45, .4), wood = std('#ffffff', .55, 0, { map: oak }), or = std('#e8622a', .45);
-    const X = 600, T = 760; { const m = box(X, X + 860, -190, 395, T - 28, T, wood, 3); }
-    for (const x of [X + 30, X + 800]) for (const y of [-165, 345]) box(x, x + 30, y, y + 30, 0, T - 28, dark);
-    const px = X + 430, py = 110;
+  if (cfg.printer) {        // simple stand-in for any printer, only for scale
+    const dark = std('#202326', .5, .2), alu = std('#2b2f33', .45, .4), or = std('#e8622a', .45), T = 1050, px = -40, py = 300;
     box(px - 205, px + 205, py - 200, py + 200, T + 8, T + 78, dark, 12); box(px + 60, px + 165, py - 203, py - 198, T + 22, T + 64, std('#0c1a22', .2, 0, { emissive: '#2f94e0', emissiveIntensity: .55 }));
     for (const s of [-1, 1]) box(px + s * 190 - 18, px + s * 190 + 18, py + 20, py + 60, T + 70, T + 560, alu, 3);
     box(px - 208, px + 208, py + 20, py + 60, T + 540, T + 576, alu, 3); box(px - 195, px + 195, py + 0, py + 20, T + 205, T + 235, alu, 2);
@@ -89,11 +86,11 @@ export async function shoot(cfg) {
     const lg = new THREE.LatheGeometry(sp, 64).toNonIndexed(), pos = lg.attributes.position, col = new Float32Array(pos.count * 3), pal = ['#2b6ad6', '#3aa655', '#f7cf2e', '#f07a22', '#d12f2f', '#9c3fb5'].map(c => new THREE.Color(c));
     for (let i = 0; i < pos.count; i += 3) { const y = (pos.getY(i) + pos.getY(i + 1) + pos.getY(i + 2)) / 3, c = pal[Math.min(5, Math.floor(y / 58.01 * 6))]; for (let k = 0; k < 3; k++) c.toArray(col, (i + k) * 3); }
     lg.setAttribute('color', new THREE.BufferAttribute(col, 3)); add(lg, std('#ffffff', .4, 0, { vertexColors: true }), px, py - 28, T + 113);
-    const path = new THREE.CatmullRomCurve3([[466, 100, 946], [500, 100, 948], [600, 80, 1010], [720, 40, 1240], [860, 40, 1430], [980, 60, 1390], [px, py - 24, T + 262]].map(p => V(...p)), false, 'centripetal');
+    const path = new THREE.CatmullRomCurve3([[370, 110, T], [372, 111, T + 60], [380, 130, T + 260], [340, 190, T + 520], [200, 240, T + 660], [60, 262, T + 600], [px, py - 24, T + 262]].map(p => V(...p)), false, 'centripetal');
     add(new THREE.TubeGeometry(path, 160, 3.2, 12), std('#f3f4f2', .35, 0, { emissive: '#777777', emissiveIntensity: .15 }), 0, 0, 0);
   }
   if (cfg.plant) {
-    const px = -760, py = 150; add(new THREE.CylinderGeometry(105, 82, 210, 48), std('#d9d2c4', .8), px, py, 105); add(new THREE.CylinderGeometry(97, 97, 4, 48), std('#3a2c20', 1), px, py, 205);
+    const px = -790, py = 330; add(new THREE.CylinderGeometry(105, 82, 210, 48), std('#d9d2c4', .8), px, py, 105); add(new THREE.CylinderGeometry(97, 97, 4, 48), std('#3a2c20', 1), px, py, 205);
     const leaf = new THREE.SphereGeometry(1, 20, 14), greens = ['#2f6b3a', '#3a7c45', '#285c33', '#4a8d52'];
     for (let i = 0; i < 46; i++) { const a = i * 2.39996, h = 235 + i * 11.5 + rnd() * 20, r = 40 + 105 * Math.sin(Math.PI * Math.min(1, (i + 8) / 58)); const m = add(leaf, std(greens[i % 4], .6), px + Math.cos(a) * r, py + Math.sin(a) * r * .8, h); m.scale.set(66, 9, 26); m.rotation.set(0, a, .55 + rnd() * .3); }
     add(new THREE.CylinderGeometry(7, 9, 560, 12), std('#5a4430', .9), px, py, 470);
@@ -101,7 +98,7 @@ export async function shoot(cfg) {
 
   // ---- lights, sampled anew for every frame
   const mk = (size, far) => { const l = new THREE.DirectionalLight('#fff', 1); l.castShadow = true; l.shadow.mapSize.set(2048, 2048); Object.assign(l.shadow.camera, { left: -size, right: size, top: size, bottom: -size, near: 100, far }); l.shadow.bias = -.0004; l.shadow.normalBias = 1.2; l.shadow.radius = 1.5; scene.add(l, l.target); return l; };
-  const sky = mk(1700, 9000), key = mk(1700, 9000); const mid = V(200, 100, 600); sky.target.position.copy(mid); key.target.position.copy(mid);
+  const sky = mk(1700, 9000), key = mk(1700, 9000); const mid = V(200, 100, 760); sky.target.position.copy(mid); key.target.position.copy(mid);
   const led = []; if (cfg.led) for (let k = 0; k < 3; k++) { const l = new THREE.SpotLight('#ffdfb0', 1, 0, 1.35, 1, 2); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -.001; l.shadow.normalBias = 1; l.shadow.camera.near = 8; l.shadow.camera.far = 2500; scene.add(l, l.target); led.push(l); }
   const lamp = new THREE.PointLight(cfg.lampColor ?? '#ffb469', cfg.lamp ?? 0, 0, 2); if (cfg.lamp) { lamp.position.copy(V(...(cfg.lampAt ?? [-1900, -700, 1700]))); lamp.castShadow = false; scene.add(lamp); }
 
@@ -121,7 +118,7 @@ export async function shoot(cfg) {
     const a = 2 * Math.PI * halton(i + 1, 2), u = halton(i + 1, 3), z = .12 + .88 * u, r = Math.sqrt(1 - z * z); let y = -Math.abs(Math.sin(a) * r);   // half dome on the room's side of the wall
     sky.position.copy(mid).add(V(Math.cos(a) * r, y, z).multiplyScalar(4500)); sky.intensity = cfg.sky * (.45 + .55 * z); sky.color.set(cfg.skyColor ?? '#eef3fa');
     const s = cfg.keySoft ?? 260; key.position.copy(V(...cfg.keyFrom)).add(new THREE.Vector3((halton(i + 1, 5) - .5) * s, (halton(i + 1, 7) - .5) * s, (halton(i + 1, 11) - .5) * s)); key.intensity = cfg.key; key.color.set(cfg.keyColor ?? '#fff1dd');
-    led.forEach((l, k) => { const t = halton(i + 1 + k * 13, 5 + 2 * k); if (k < 2) { const x = k ? 436 : -436; l.position.copy(V(x, 24, 130 + 800 * t)); l.target.position.copy(V(x * -.35, 230, 130 + 800 * t)); } else { l.position.copy(V(-400 + 800 * t, 24, 970)); l.target.position.copy(V(-400 + 800 * t, 170, 420)); } l.intensity = cfg.led * (k < 2 ? 1 : 1.15); });
+    led.forEach((l, k) => { const t = halton(i + 1 + k * 13, 5 + 2 * k); if (k < 2) { const x = k ? 455 : -455; l.position.copy(V(x, 32, 190 + 710 * t)); l.target.position.copy(V(x * -.35, 200, 190 + 710 * t)); } else { l.position.copy(V(-400 + 800 * t, 51, 1000)); l.target.position.copy(V(-400 + 800 * t, 150, 520)); } l.intensity = cfg.led * (k < 2 ? 1 : 1.15); });
     cam.setViewOffset(W, H, halton(i + 1, 2) - .5, halton(i + 1, 3) - .5, W, H);
     renderer.setRenderTarget(frame); renderer.render(scene, cam);
     mix.material.uniforms.a.value = acc.texture; mix.material.uniforms.b.value = frame.texture; mix.material.uniforms.k.value = 1 / (i + 1);

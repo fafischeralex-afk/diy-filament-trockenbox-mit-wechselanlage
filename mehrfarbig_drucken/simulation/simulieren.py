@@ -7,7 +7,7 @@
   ... simulieren.py DATEI.gcode --schlauch 2000 --laden 100 --entladen 80 --beschleunigung 100      Wechselzeit mit langem Schlauch
 """
 import argparse, os, sys, tempfile
-a = argparse.ArgumentParser(); a.add_argument('datei'); a.add_argument('--faecher', type=int, default=24); a.add_argument('--strategie', default='closest_color')
+a = argparse.ArgumentParser(); a.add_argument('datei'); a.add_argument('--faecher', type=int, default=12); a.add_argument('--strategie', default='closest_color')
 a.add_argument('--schlauch', type=float, help='Weg vom Wechsler bis zum Extruder in mm')
 a.add_argument('--laden', type=float, default=100); a.add_argument('--entladen', type=float, default=80); a.add_argument('--beschleunigung', type=float, default=100)
 a = a.parse_args()
@@ -22,10 +22,10 @@ if a.schlauch:
                  'PARAM_GEAR_LOAD_ACCEL': a.beschleunigung, 'PARAM_GEAR_UNLOAD_ACCEL': a.beschleunigung})
     extra['filament_layout'] = {'extruder_entry': L, 'extruder': L, 'toolhead': L + 40, 'filament_compression': L}
 profiles.PROFILES['schrank'] = profiles.TRADRACK.derive('schrank', syms=syms, max_gates=a.faecher, description='TradRack %d' % a.faecher, **extra)
-# 24 verschiedene Rollen, absichtlich NICHT in der Reihenfolge der Datei
-rollen = [('8B5A2B','PLA'),('111111','PETG'),('FFFFFF','ASA'),('F28C28','PLA'),('2F6FDE','PETG'),('E6261F','PETG'),('9B59B6','PLA'),('1F5FD0','PLA'),
-          ('C0C0C0','PLA'),('34BB3F','TPU'),('FF69B4','PLA'),('FAFAFA','PLA'),('E02820','PLA'),('0F0F0F','PLA'),('00CED1','PLA'),('FFFFFF','PETG'),
-          ('F5D030','PLA'),('30B840','PLA'),('111111','ASA'),('556B2F','PLA'),('808000','PLA'),('FFD700','PETG'),('4682B4','PLA'),('B22222','ASA')][:a.faecher]
+# lauter verschiedene Rollen, absichtlich NICHT in der Reihenfolge der Datei; manche Farben gibt es auch in einem anderen Material
+rollen = [('111111','PETG'),('1F5FD0','PLA'),('FFFFFF','ASA'),('E02820','PLA'),('2F6FDE','PETG'),('30B840','PLA'),('0F0F0F','PLA'),('F28C28','PLA'),
+          ('FAFAFA','PLA'),('E6261F','PETG'),('F5D030','PLA'),('34BB3F','TPU'),('8B5A2B','PLA'),('9B59B6','PLA'),('C0C0C0','PLA'),('FF69B4','PLA'),
+          ('00CED1','PLA'),('FFFFFF','PETG'),('111111','ASA'),('556B2F','PLA'),('808000','PLA'),('FFD700','PETG'),('4682B4','PLA'),('B22222','ASA')][:a.faecher]
 zeilen = ['MMU_GATE_MAP GATE=%d COLOR=%s MATERIAL=%s TEMP=210 AVAILABLE=2 QUIET=1' % (g, f, m) for g, (f, m) in enumerate(rollen)]
 zeilen += ['MMU_TTG_MAP RESET=1 QUIET=1', '/print job ' + JOB, 'MMU_TTG_MAP', 'MMU_STATS']
 start = C.Console.boot

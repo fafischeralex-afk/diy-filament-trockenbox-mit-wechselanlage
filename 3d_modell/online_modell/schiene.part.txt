@@ -5,7 +5,7 @@ part "Linearschiene" {
   color "#c9ced2"
   bought
   designation "MGN9 Schiene {length:mm} mm mit Wagen MGN9C"
-  param length = 424 mm in 300..700 mm "Länge"
+  param length = 424 mm in 200..700 mm "Länge"
   sketch profile on yz { rail = polygon([[-4.5 mm, 0], [4.5 mm, 0], [4.5 mm, 3 mm], [3.7 mm, 4 mm], [4.5 mm, 5 mm], [4.5 mm, 6.5 mm], [-4.5 mm, 6.5 mm], [-4.5 mm, 5 mm], [-3.7 mm, 4 mm], [-4.5 mm, 3 mm]]) }
   rail = extrude(profile, length)
   screws = hole(rail.top, at: row(from: [12 mm, 0], to: [412 mm, 0], count: 21), d: 3.5 mm, counterbore_d: 6 mm, counterbore_depth: 3.5 mm)

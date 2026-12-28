@@ -1,42 +1,77 @@
-| Etappe 1: Schrank, Lager, Licht, trockene Luft | € | Quelle |
+| Etappe 1: Schrank, Lager, Licht, trockene Luft | € | Shop |
 |---|---|---|
-| Stahlschrank ca. 100 × 93 × 40 cm, gebraucht oder neu | 50–155 | gebraucht: [Kleinanzeigen](https://www.kleinanzeigen.de/s-haus-garten/fl%C3%BCgelt%C3%BCrenschrank/k0c80), Untergrenze geschätzt; neu in Schwarz, aber nur 90 cm breit (dann 11 statt 12 Rollen je Reihe): [OTTO 155 €](https://www.otto.de/p/vidaxl-aktenschrank-industrial-aktenschrank-anthrazit-90x40x100-cm-stahl-CS010P01H/); neu mit 93,5 cm: [Contorion 332 €](https://www.contorion.de/p/c-p-fluegeltuerenschrank-serie-13-h1000xb935xt400mm-7035-7035-58373574), nicht eingerechnet |
-| Lack mattschwarz (entfällt, wenn der Schrank schon schwarz ist) | 0–25 | Schätzung |
-| Eiche-Leimholz 2000 × 400 × 18 mm für Platte und Griffe (weglassbar) | 55 | [Hornbach](https://www.hornbach.de/shop/Leimholzplatte-Eiche-B-C-2000x400x18-mm/8203385/artikel.html) |
-| Polycarbonat klar 4 mm, zwei Scheiben je 403 × 610 mm | 30–66 | [eBay](https://www.ebay.de/b/Polycarbonat-4mm/bn_7005721106), [Bauhaus](https://www.bauhaus.at/kunststoffplatten/kunstglas/p/29619304) |
-| Kantenprofil für die Fenster, 4 m | 11–20 | [Kaufland, 2,64 € je m](https://www.kaufland.de/product/533124439/) |
-| Klemmleisten Alu 20 × 2 mm, drei Stück je 2 m | 14 | [Bauhaus](https://www.bauhaus.info/stangen/kantoflex-flachprofil/p/10507936) |
-| Multiplex 18 mm für zwei Seitenwangen 217 × 909 mm | 18–25 | [Hornbach, 45 € je m²](https://www.hornbach.at/conf/multiplexplatte-platte-unbehandelt-holz-2500-x-1220-x-18-mm/10578443/) |
-| 6 Stahlrohre 21,3 × 2,65 mm, je 1 m, mit Versand | 25–40 | [stahl-shop24, 2,88 € je m](https://www.stahl-shop24.de/Stahl-Rundrohr-21-3x2-65mm-1000mm) |
-| Splinte, Schrauben, Wandwinkel, Endplatten, Magnete | 25–40 | Schätzung |
-| LED-Band COB 24 V, 4000 K, 5 m | 29–40 | [ledgrosshandel](https://www.ledgrosshandel.de/cob-led-streifen-512-leds-4000k-24v.html), [styronics](https://styronics.at/5m-cob-led-streifen-24v-neutralweiss-4000k-4w-480-leds-m-ip20/) |
-| Tischnetzteil 24 V, 221 W (Mean Well GST220A24) | 74–80 | [Reichelt](https://www.reichelt.com/de/en/shop/product/desktop_power_supply_220_w_24_v_9_2_a-171079) |
-| Sicherungskasten, Kabel, Verschraubung | 15–25 | Schätzung |
-| Silikagel, Lüfter, Türdichtung, Hygrometer | 30–50 | [eBay, 5 kg ca. 36 €](https://www.ebay.de/i/114002517879?chn=ps), Rest Schätzung |
-| **Summe** | **ca. 380–640** | |
+| [2 Spanplatten schwarz, 19 mm, 2650 × 1032 mm](https://www.hornbach.de/conf/spanplatte-schwarz-190pe-2650x1032x19-mm-zuschnitt-online-reservierbar/5691782/) | 131,00 | Baumarkt |
+| [Küchenarbeitsplatte Eiche, 38 mm, 60 cm tief, 1 m](https://www.obi.de/p/2474989/kaindl-arbeitsplatte-chalet-eiche-60-cm-x-3-8-cm-meterware) | 44,99 | Baumarkt |
+| Kante passend zur Arbeitsplatte, 2 × 60 cm | ca. 10,00 | Baumarkt |
+| [2 Bügelgriffe schwarz, 160 mm Lochabstand](https://www.hornbach.de/p/moebelgriff-schrankgriff-buegelgriff-923-schwarz-160-mm/12805378/) | 6,98 | Baumarkt |
+| [Spanplattenschrauben, Sortiment](https://www.hornbach.de/p/spanplattenschrauben-sortiment-jd79-galv-gelb-verzinkt-1145-tlg/3843321/) | 13,95 | Baumarkt |
+| [Möbelwinkel 30 × 30 mm, 20 Stück](https://www.hornbach.de/p/stuhlwinkel-verzinkt-30x30x15-mm/6827593/) | 4,40 | Baumarkt |
+| [2 Winkelverbinder 60 × 60 × 60 mm](https://www.obi.de/p/6426316/winkelverbinder-verzinkt-60-mm-x-60-mm-x-60-mm) | 2,98 | Baumarkt |
+| Dübel und Schrauben für deine Wand | ca. 5,00 | Baumarkt |
+| [4 Magnetschnäpper](https://www.obi.de/moebelausstattung/hettich-magnetschnaepper-4-kg-platte-starr-braun-4-stueck/p/3789906) | 4,29 | Baumarkt |
+| [Kunststoffgleiter mit Nagel, 20 mm, 16 Stück](https://www.hornbach.at/p/tarrox-kunststoffgleiter-mit-nagel-o-20-mm-16-stueck/6163622/) | 3,30 | Baumarkt |
+| [Topfscharniere 35 mm, gedämpft, 8 Stück](https://www.amazon.de/dp/B07RQNGGCY) | 19,84 | Amazon |
+| [Konfirmatschrauben 7 × 50, 100 Stück](https://www.amazon.de/dp/B0CNXRQ52Y) | 3,59 | Amazon |
+| [Kante schwarz zum Aufbügeln, 22 mm, 2 × 10 m](https://www.amazon.de/dp/B01M5IRG4D) | 27,36 | Amazon |
+| [Dichtband EPDM 10 × 4 mm, 10 m](https://www.amazon.de/dp/B00L68K1OK) | 6,15 | Amazon |
+| [Aluminium flach 40 × 2 mm, 1 m](https://www.amazon.de/dp/B07M78ZPY7) | 7,34 | Amazon |
+| [LED-Band COB, 24 V, 4000 K, 5 m](https://www.amazon.de/dp/B09KS4XV35) | 19,99 | Amazon |
+| [Dimmer mit Schraubklemmen, 6 A](https://www.amazon.de/dp/B0DF6QQWR5) | 7,29 | Amazon |
+| [Sicherungskasten, 6-fach, mit Minusschiene](https://www.amazon.de/dp/B08PXS9D25) | 12,89 | Amazon |
+| [Kabel 2 × 2,5 mm², Kupfer, 10 m](https://www.amazon.de/dp/B01LFA7MHM) | 19,99 | Amazon |
+| Kabel 2 × 0,75 mm², Kupfer, 10 m | ca. 8,00 | Amazon |
+| [Klemmen WAGO 221-413, 12 Stück](https://preisvergleich.heise.de/wago-compact-verbindungsklemme-3-leiter-221-413-a2517028.html?hloc=at) | 12,26 | Amazon |
+| [Silikagel orange, 2 kg](https://www.amazon.de/dp/B0DJQWWPMM) | 23,99 | Amazon |
+| [Hygrometer, 4 Stück](https://www.amazon.de/dp/B0D56LD4L6) | 7,99 | Amazon |
+| PETG schwarz, 1 kg | ca. 18,00 | Amazon |
+| Kaltgerätekabel | ca. 5,00 | Amazon |
+| [Netzteil Mean Well GST220A24-R7B, 24 V, 221 W](https://www.reichelt.com/de/en/shop/product/desktop_power_supply_220_w_24_v_9_2_a-171079) | 73,80 | Reichelt |
+| [Lüfter Sunon 80 × 80 × 25 mm, 24 V](https://www.reichelt.de/de/de/shop/produkt/luefter_24_vdc_80x80x25mm_serie_me_ee-397610) | 4,99 | Reichelt |
+| Versand | ca. 5,95 | Reichelt |
+| [6 Stahlrohre 21,3 × 2,65 mm, je 1 m](https://www.stahl-shop24.de/Stahl-Rundrohr-21-3x2-65mm-1000mm) | 17,28 | stahl-shop24 |
+| Versand | ca. 15,00 | stahl-shop24 |
+| [2 Scheiben Polycarbonat klar, 4 mm, 373 × 573 mm](https://www.ws-onlineshop.de/polycarbonatplatte-4mm-farblos-klar.html) | 20,84 | ws-onlineshop |
+| Versand | ca. 8,00 | ws-onlineshop |
+| **Summe** | **ca. 570** | |
 
-| Etappe 2: Farbwechsler und Aufwickler für 24 Rollen | € | Quelle |
+| Etappe 2: Farbwechsler und 12 Aufwickler | € | Shop |
 |---|---|---|
-| Kugellager 608, 100 Stück | 22–38 | [eBay](https://www.ebay.de/itm/197918487424) |
-| Freilauflager HF081412, 30 Stück | 22–35 | [eBay, 10 Stück ca. 10 € mit Versand](https://www.ebay.de/itm/183717789040) |
-| Welle 8 mm, O-Ringe, Federn, Schrauben für 24 Aufwickler | 45–65 | Schätzung |
-| Kugellager 623ZZ, 100 Stück | 9 | [eBay](https://www.ebay.de/p/24006832452) |
-| ca. 55 Steckanschlüsse für 4-mm-Schlauch | 40–65 | [eBay](https://www.ebay.de/itm/306366239017) |
-| PTFE-Schlauch 2,5 × 4 mm, 20 m | 30–32 | [nozzlenerds, 10 m 15,99 €](https://www.nozzlenerds.de/ptfe-schlauch-mehr-als-nur-ein-roehrchen) |
-| 2 Motoren NEMA17 | 18–40 | [eBay 3er-Pack](https://www.ebay.de/itm/205394219304), [5er-Pack 48 mm](https://www.ebay.de/itm/204638353437) |
-| BMG-Zahnradsatz | 20 | [Roboter-Bausatz](https://www.roboter-bausatz.de/p/bmg-extruder-teile-kit-mit-zahnraeder-aus-gehaertetem-stahl) |
-| Linearschiene MGN9, 500 mm | 20–24 | [eBay](https://www.ebay.de/itm/275657839796) |
-| Aluprofil 2020, Riemen, Umlenkung, Servo | 22–30 | [Kaufland](https://www.kaufland.de/product/401042528/), [eBay](https://www.ebay.de/itm/335585728092), Rest Schätzung |
-| Steuerplatine BTT SKR Pico | 28–37 | [TinyTronics](https://www.tinytronics.nl/en/development-boards/3d-printing/bigtreetech-skr-pico-v1.0-3d-printer-motherboard), [Amazon](https://www.amazon.de/-/en/BIGTREETECH-PICO-V1-0-Control-Board/dp/B09MYKL9MP) |
-| Schalter, Gewindeeinsätze, Schleppkette, Kleinteile | 25–35 | Schätzung |
-| kleine Anzeige (weglassbar, ein altes Handy geht auch) | 0–40 | Schätzung |
-| Filament für alle Druckteile, ca. 5,5 kg | 80–110 | Schätzung |
-| **Summe** | **ca. 380–580** | |
+| [Steuerplatine BTT SKR Pico](https://www.amazon.de/dp/B09LC34SCK) | 36,99 | Amazon |
+| [Kugellager 608ZZ, 50 Stück](https://www.amazon.de/dp/B0D9JWYDJW) | 8,99 | Amazon |
+| [Freilauflager HF081412, 2 × 10 Stück](https://www.amazon.de/dp/B0C3CN4QGX) | 18,66 | Amazon |
+| [PTFE-Schlauch 2,5 × 4 mm, 10 m, mit Schneider](https://www.amazon.de/dp/B0FNVYXMJ9) | 10,48 | Amazon |
+| [Steckanschlüsse PC4-M6, 2 × 20 Stück](https://www.amazon.de/dp/B0DYJVDNGG) | 19,98 | Amazon |
+| [3 Schrittmotoren NEMA17](https://www.ebay.de/itm/334697346050) | ca. 20,00 | eBay und Fachhandel |
+| [BMG-Zahnradsatz](https://www.roboter-bausatz.de/p/bmg-extruder-teile-kit-mit-zahnraeder-aus-gehaertetem-stahl) | 20,00 | eBay und Fachhandel |
+| [Linearschiene MGN9 mit Wagen H, 450 mm](https://www.ebay.de/itm/134341758290) | ca. 16,00 | eBay und Fachhandel |
+| [Aluprofil 20 × 20, Nut 6, 1 m](https://alu-verkauf.de/en/products/aluminium-profile-profil-8s106b2020) | ca. 8,00 | eBay und Fachhandel |
+| [Zahnriemen GT2, 6 mm, 2 m, mit 2 Rädern](https://www.ebay.de/itm/291854013883) | ca. 8,00 | eBay und Fachhandel |
+| [Kugellager 623ZZ, 100 Stück](https://www.ebay.de/p/24006832452) | 9,00 | eBay und Fachhandel |
+| Servo FT1117M oder PS-1171MG | ca. 16,00 | eBay und Fachhandel |
+| Wellen 8 mm, O-Ringe, Federn für 12 Aufwickler | ca. 30,00 | eBay und Fachhandel |
+| Schrauben M3 und M5, Nutensteine, Gewindeeinsätze, Schalter | ca. 25,00 | eBay und Fachhandel |
+| Filament für alle Druckteile, 3 kg ASA oder PETG | ca. 55,00 | eBay und Fachhandel |
+| Versand | ca. 12,00 | eBay und Fachhandel |
+| **Summe** | **ca. 310** | |
 
-| Etappe 3: Trockner für 5 Rollen | € | Quelle |
+| Etappe 3: Trockner für 5 Rollen | € | Shop |
 |---|---|---|
-| Dämmplatten PIR | 20–25 | [Hornbach](https://www.hornbach.at/p/bachl-mehrzweckdaemmplatte-pur-pir-beidseitig-aluminium-kaschiert-stumpfe-kante-wlg-024-1250-mm-x-625-mm-x-30-mm-pack-10-94-m/8847801/) |
-| Heizelement 24 V, 100 W | 9–16 | [eBay](https://www.ebay.de/itm/256326531622), [Amazon](https://www.amazon.de/PTC-Heizelement-Thermostatische-Temperaturbest%C3%A4ndiger-PTC-Lufterhitzer-Elektronisches/dp/B0BX2F4LGM) |
-| 2 Lüfter, Fühler, zwei Abschalter, Hitzeschild, Dichtung | 30–40 | Schätzung |
-| **Summe** | **ca. 60–80** | |
+| [Dämmplatte PIR 20 mm, 1200 × 600 mm](https://www.obi.de/p/1861574/iko-fussbodendaemmplatte-enertherm-pir-alu-1-200-mm-x-600-mm-x-20-mm) | ca. 8,00 | Baumarkt und Reste |
+| Blech verzinkt, 0,8 mm, 350 × 300 mm, und Alu-Klebeband | ca. 12,00 | Baumarkt und Reste |
+| [Keramikheizer 24 V, 100 W](https://www.amazon.de/dp/B0BX2F4LGM) | 16,31 | Amazon und eBay |
+| [Bimetallschalter KSD301, 70 °C, öffnend](https://www.amazon.de/dp/B09BD7WYJ9) | 5,25 | Amazon und eBay |
+| [Thermosicherungen, 5 Stück](https://www.ebay.de/itm/306412962574) | ca. 6,00 | Amazon und eBay |
+| 2 Lüfter 60 mm, 24 V | ca. 12,00 | Amazon und eBay |
+| Temperaturfühler NTC 100k und Schalter für den Deckel | ca. 6,00 | Amazon und eBay |
+| Versand | ca. 4,00 | Amazon und eBay |
+| **Summe** | **ca. 70** | |
+
+| Später: Spuren 13 bis 24 nachrüsten | € | |
+|---|---|---|
+| Kugellager 608, Freilauflager, Wellen, O-Ringe, Federn | 49–77 | geschätzt |
+| 24 Steckanschlüsse für 4-mm-Schlauch | 18–30 | geschätzt |
+| PTFE-Schlauch 2,5 × 4 mm, 10 m | 16 | geschätzt |
+| Schrauben, Gewindeeinsätze, Kleinteile | 6–12 | geschätzt |
+| Filament für 12 Aufwickler und 12 Spuren, ca. 2,5 kg | 35–50 | geschätzt |
+| **Summe** | **ca. 120–190** | |
 

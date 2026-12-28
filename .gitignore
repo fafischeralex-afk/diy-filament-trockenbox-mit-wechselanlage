@@ -25,6 +25,7 @@ Happy-Hare/
 werkstatt/modell/.online.json
 werkstatt/modell/look.png
 werkstatt/bericht/bericht.html
+werkstatt/bericht/zuschnitt.html
 werkstatt/bericht/*.png
 werkstatt/bericht/*.pts.json
 werkstatt/bericht/*.scene.json

@@ -1,0 +1,10 @@
+partdown 3
+part "Sockelleiste" {
+  // Zuschnitt 932 × 58 mm, mit zwei Magnetschnäppern gehalten; dahinter kommt man an das Netzteil
+  material "Particle board, coated" (density: 680 kg/m3, modulus: 2.5 GPa, yield: 11 MPa)
+  color "#202225"
+  made by saw then drill
+  sketch plan on xy(1 mm) { plan = rect(932 mm, 19 mm, center: [0 mm, 73.5 mm]) }
+  board = extrude(plan, 58 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

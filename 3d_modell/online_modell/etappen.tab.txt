@@ -12,48 +12,65 @@
  ],
  "hide": [
   "door_left",
-  "door_right",
   "pane_left",
-  "pane_right",
   "clamp_left",
-  "clamp_right",
-  "edge_left",
-  "edge_right",
-  "magnets_left",
-  "magnets_right",
   "handle_left",
-  "handle_right"
+  "hinge_cups_left",
+  "door_right",
+  "pane_right",
+  "clamp_right",
+  "handle_right",
+  "hinge_cups_right",
+  "strip"
  ],
  "faint": [
-  "cabinet"
+  "side_right",
+  "back",
+  "top_board"
  ],
  "rows": [
   {
    "name": "1. Schrank und Lager",
    "parts": [
-    "boards",
-    "board_bolts_left",
-    "board_bolts_right",
-    "tubes",
-    "tie_tubes",
-    "row_0",
-    "row_1",
-    "row_2",
+    "side_left",
+    "side_right",
+    "floor",
+    "back",
+    "rail",
+    "plinth",
     "top_board",
+    "body_screws_left",
+    "body_screws_right",
+    "back_screws",
+    "rail_screws",
+    "top_brackets_left",
+    "top_brackets_right",
+    "top_brackets_back",
+    "wall_brackets",
+    "hinge_arms_left",
+    "hinge_arms_right",
+    "seal",
+    "tubes",
+    "tube_caps_left",
+    "tube_caps_right",
+    "row_lager",
+    "row_geladen",
+    "row_mitte",
     "side_lights",
+    "side_lights_top",
     "top_light",
     "desiccant",
+    "desiccant_lid",
     "fan",
     "supply",
     "supply_straps",
     "fuses",
     "cable",
-    "gland",
-    "wall_brackets"
+    "gland"
    ],
    "color": "#8b939a",
-   "value": "380–640 €",
-   "note": "Schrank mit Fenstern, Licht und trockener Luft. Danach lagern schon alle Rollen trocken."
+   "value": "570 €",
+   "note": "Schrank mit Fenstern, Licht und trockener Luft, der Drucker kann schon darauf stehen. Danach lagern alle Rollen trocken."
   },
   {
    "name": "2. Farbwechsler und Aufwickler",
@@ -73,23 +90,11 @@
     "hose_9",
     "hose_10",
     "hose_11",
-    "hose_12",
-    "hose_13",
-    "hose_14",
-    "hose_15",
-    "hose_16",
-    "hose_17",
-    "hose_18",
-    "hose_19",
-    "hose_20",
-    "hose_21",
-    "hose_22",
-    "hose_23",
-    "hose_24"
+    "hose_12"
    ],
    "color": "blue",
-   "value": "380–580 €",
-   "note": "Erst eine einzelne Spur bauen und testen, dann alle 24."
+   "value": "310 €",
+   "note": "Erst eine einzelne Spur bauen und testen, dann alle zwölf."
   },
   {
    "name": "3. Trockner",
@@ -106,13 +111,19 @@
     "drying_5"
    ],
    "color": "orange",
-   "value": "60–80 €",
-   "note": "Für fünf Rollen, die feucht geworden sind."
+   "value": "70 €",
+   "note": "Für fünf Rollen, die feucht geworden sind. Zum Einbauen die zwei unteren Rohre kurz herausziehen."
   },
   {
-   "name": "Zusammen",
-   "value": "820–1300 €",
-   "note": "Die Spanne hängt vor allem am Preis für den gebrauchten Schrank. Ohne Eiche, mit Filamentresten und Motoren aus einem defekten Drucker geht es ab etwa 660 €."
+   "name": "Später: Spuren 13 bis 24",
+   "color": "#7a5cc0",
+   "value": "120–190 €",
+   "note": "Die mittlere Reihe bekommt dann auch Aufwickler. Löcher, Rohre, Schiene und Riemen sind schon da, am Schrank ändert sich nichts."
+  },
+  {
+   "name": "Etappe 1 bis 3 zusammen",
+   "value": "950 €",
+   "note": "Mit Versand, ohne Werkzeug und ohne den Rechner für Klipper."
   }
  ]
 }

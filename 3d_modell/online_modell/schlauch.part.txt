@@ -7,12 +7,11 @@ part "Zuführschlauch" {
   color "#eceff0"
   bought
   designation "PTFE-Schlauch 2,5 × 4 mm"
-  param xs = 0 mm in -450..450 mm "Rolle, seitlich"
-  param zs = 675 mm in 300..900 mm "Rolle, Höhe"
+  param xs = 0 mm in -480..480 mm "Rolle, seitlich"
   param xl = 100 mm in -450..450 mm "Spur, seitlich"
-  param yp = 326 mm in 300..380 mm "Tiefe hinter den Rollen"
-  param za = 746 mm in 400..900 mm "Beginn der Schräge"
+  param yp = 345 mm in 330..420 mm "Tiefe hinter den Rollen"
+  param zs = 687.1 mm in 300..900 mm "Rolle, Höhe"
   sketch start_plan on xz(-282.1 mm) { ring = circle(d: 4 mm, center: [xs, zs]) - circle(d: 2.5 mm, center: [xs, zs]) }
-  tube = sweep(start_plan, along: [[xs, 282.1 mm, zs], [xs, yp, zs], [xs, yp, za], [xl, yp, 846 mm], [xl, yp, 918 mm], [xl, 222.1 mm, 918 mm]], bend: 40 mm)
+  tube = sweep(start_plan, along: [[xs, 282.1 mm, zs], [xs, yp, zs], [xs, yp, zs + 82 mm], [xl, yp, 848 mm], [xl, yp, 930 mm], [xl, 222.1 mm, 930 mm]], bend: 45 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

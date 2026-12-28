@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Large-deflection (von Karman) Ritz estimate: 4 mm polycarbonate window, 500 N on a 100x100 mm patch in the middle.
 Edges simply supported out of plane; in plane either free to slide out of the frame (worst for popping out) or held.
-fenster.py [thickness mm] [modulus MPa] [free|held] [long side] [short side]; without values: 4 2300 free 590 383"""
+fenster.py [thickness mm] [modulus MPa] [free|held] [long side] [short side]; without values: 4 2300 free 353 553"""
 import numpy as np, sys
 from scipy.optimize import minimize
 E,nu,t=2300.,0.37,float(sys.argv[1]) if len(sys.argv)>1 else 4.
 if len(sys.argv)>2: E=float(sys.argv[2])
-a,b=(float(sys.argv[4]),float(sys.argv[5])) if len(sys.argv)>5 else (590.,383.)  # free opening, long and short side
+a,b=(float(sys.argv[4]),float(sys.argv[5])) if len(sys.argv)>5 else (353.,553.)  # free opening, long and short side
 F,p=500.,100.
 D=E*t**3/12/(1-nu**2); C=E*t/(1-nu**2)
 # quarter symmetry: use odd sine terms, quadrature on the quarter plate

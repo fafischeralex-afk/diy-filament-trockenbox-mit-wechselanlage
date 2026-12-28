@@ -23,7 +23,7 @@ if __name__ == '__main__':
             for px in (-HALF, HALF):
                 if abs(px-yy) < R + PIPE: need = max(need, zz + math.sqrt((R+PIPE)**2 - (px-yy)**2))
         print('d %3d centre y %6.2f z %6.2f top %6.1f gap to pipes %5.1f  rows must be %.1f apart' % (dia, y, z, z+R, gap, need))
-    print('gap below 0: the spool touches the pipes. Drums are 3.6 mm wider than the spool, 880 mm per row: 12 spools of at most %.1f mm on average, 11 of at most %.1f mm' % (880/12-3.6, 880/11-3.6))
+    print('gap below 0: the spool touches the pipes. Drums are 3.6 mm wider than the spool, 924 mm per row: 12 spools of at most %.1f mm on average, 11 of at most %.1f mm' % (924/12-3.6, 924/11-3.6))
     # tipping: pull F along the filament from the winding (radius r) to the drive roller
     print('pull needed to tip a 200 mm spool:')
     y, z = centre(100); P = (D[0], D[1] + CDR)

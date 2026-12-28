@@ -1,6 +1,6 @@
 partdown 3
 part "Netzteilbügel" {
-  // Hält das Netzteil außen an der linken Schrankseite, damit es nicht herunterfallen kann
+  // Hält das Netzteil unter dem Boden, außerhalb des trockenen Schranks
   material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 235 MPa)
   color "#2b2e31"
   made by cut then drill then bend

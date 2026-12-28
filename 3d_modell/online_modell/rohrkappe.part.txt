@@ -1,0 +1,15 @@
+partdown 3
+part "Rohrkappe" {
+  // Verschließt das Rohr außen, dichtet das Loch ab und hält das Rohr fest; zwei Schrauben 3 × 16
+  // why: Kerbe im Zapfen für die Schweißnaht, die innen im Rohr sitzt
+  material "PETG"
+  color "#1d1f21"
+  made by print(walls: 3, infill: 30)
+  sketch flange_plan on xy(0.06 mm) { flange = circle(d: 40 mm) }
+  flange = extrude(flange_plan, 3 mm)
+  sketch plug_plan on xy(-15 mm) { plug = circle(d: 15.7 mm) - circle(d: 11 mm) - rect(10 mm, 5 mm, center: [0, 7 mm]) }
+  plug = extrude(plug_plan, 15.5 mm)
+  soft = fillet(edges(flange.top, flange.sides), 1.2 mm)
+  screws = hole(flange.top, at: [[-16 mm, 0], [16 mm, 0]], d: 3.4 mm, counterbore_d: 6 mm, counterbore_depth: 1.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

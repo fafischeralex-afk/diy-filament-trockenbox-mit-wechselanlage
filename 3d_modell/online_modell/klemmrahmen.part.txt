@@ -1,13 +1,16 @@
 partdown 3
-part "Klemmrahmen" {
-  // Hält die Scheibe von innen auf ganzer Länge gegen das Kantenprofil
-  // rough: als ein Ring gezeichnet, gebaut werden vier Leisten
+part "Klemmleisten" {
+  // Gestufte Leisten: außen auf der Tür verschraubt, innen drücken sie auf die Scheibe. So geht keine Schraube durch die Scheibe
+  // rough: als ein Ring gezeichnet, gedruckt werden acht Stücke je Tür
   use door = part("tuer.part")
-  material "6061-T6"
-  color "#2b2e31"
-  made by saw then drill
+  material "PETG"
+  color "#232527"
+  made by print
   let wide = 20 mm
-  sketch ring_plan on xz(10 mm) { ring = rect(door.win_w + 2 * wide, door.win_h + 2 * wide, center: [door.w / 2, door.sill + door.win_h / 2]) - rect(door.win_w, door.win_h, center: [door.w / 2, door.sill + door.win_h / 2]) }
-  ring = extrude(ring_plan, 3 mm)
+  let gap = 11 mm
+  sketch foot_plan on xz(-0.06 mm) { foot = rect(door.win_w + 2 * wide, door.win_h + 2 * wide, center: [door.w / 2, door.sill + door.win_h / 2]) - rect(door.win_w + 2 * gap, door.win_h + 2 * gap, center: [door.w / 2, door.sill + door.win_h / 2]) }
+  foot = extrude(foot_plan, 5.04 mm, down: true)
+  sketch ring_plan on xz(-5.06 mm) { ring = rect(door.win_w + 2 * wide, door.win_h + 2 * wide, center: [door.w / 2, door.sill + door.win_h / 2]) - rect(door.win_w, door.win_h, center: [door.w / 2, door.sill + door.win_h / 2]) }
+  ring = extrude(ring_plan, 2.5 mm, down: true)
   frame inside = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

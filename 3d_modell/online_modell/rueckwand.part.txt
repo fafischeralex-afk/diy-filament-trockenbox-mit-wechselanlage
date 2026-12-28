@@ -1,0 +1,12 @@
+partdown 3
+part "Rückwand" {
+  // Zuschnitt 972 × 952 mm, hinten aufgeschraubt; steift den Schrank aus
+  material "Particle board, coated" (density: 680 kg/m3, modulus: 2.5 GPa, yield: 11 MPa)
+  color "#202225"
+  made by saw then drill
+  sketch plan on xy(60 mm) { plan = rect(972 mm, 19 mm, center: [0 mm, 563.5 mm]) }
+  board = extrude(plan, 951.94 mm)
+  screw_holes = hole(board.back, at: [[476.5 mm, 100 mm], [476.5 mm, 274 mm], [476.5 mm, 449 mm], [476.5 mm, 623 mm], [476.5 mm, 798 mm], [476.5 mm, 972 mm], [-476.5 mm, 100 mm], [-476.5 mm, 274 mm], [-476.5 mm, 449 mm], [-476.5 mm, 623 mm], [-476.5 mm, 798 mm], [-476.5 mm, 972 mm], [370 mm, 69.5 mm], [185 mm, 69.5 mm], [0 mm, 69.5 mm], [-185 mm, 69.5 mm], [-370 mm, 69.5 mm]], d: 4.5 mm)
+  frame screws = axis(screw_holes, at: board.back)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

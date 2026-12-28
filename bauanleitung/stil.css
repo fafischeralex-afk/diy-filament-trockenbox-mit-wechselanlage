@@ -1,0 +1,86 @@
+/* Farben kommen vom Schrank selbst: helle Wand, schwarze Platte, Eiche. Blau gehört nur den Schrauben. */
+:root{color-scheme:light dark;
+  --wand:light-dark(#e8ecea,#23292a);--flaeche:light-dark(#f6f8f7,#2d3435);--tinte:light-dark(#1f2325,#edf0ee);--leise:light-dark(#566063,#a9b4b3);--linie:light-dark(#c5cdca,#465052);
+  --platte:light-dark(#26282b,#e9ece9);--aufplatte:light-dark(#f4f6f5,#1f2325);--eiche:light-dark(#8a5a24,#dcb07a);--schraube:light-dark(#1f56b0,#8fb8ff);--warn:light-dark(#fbe3d3,#4d3022);--warnrand:light-dark(#d9561a,#f08a53)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wand);color:var(--tinte);font:400 17px/1.55 "Atkinson Hyperlegible Next",system-ui,sans-serif;overflow-wrap:break-word}
+h1,h2,h3,h4,.rolle b,.nr{font-family:Gabarito,"Atkinson Hyperlegible Next",system-ui,sans-serif;font-weight:700;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(1.9rem,1.4rem + 2vw,2.7rem);margin:0 0 .7rem}h3{font-size:1.4rem;margin:2.2rem 0 .5rem}h4{font-size:1.25rem;margin:0 0 .4rem}
+p,ul,ol{max-width:68ch;margin:0 0 1rem}ul,ol{padding-left:1.2rem}li{margin:.3rem 0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--schraube);outline-offset:3px;border-radius:4px}
+img,svg{max-width:100%}.nur{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.klein{font-size:.92rem;color:var(--leise)}
+
+.titel{position:relative;background:#cfccc5}.titel img{display:block;width:100%;height:auto}.nacht{display:none}
+.ueber{position:absolute;left:max(1.25rem,calc(50vw - 580px));top:50%;translate:0 -58%;width:min(36vw,30rem);color:#1f2325}
+h1{font-size:clamp(2.3rem,4.6vw,4.4rem);margin:0 0 1rem;letter-spacing:-.015em;line-height:1;hyphens:manual}.ueber p{font-size:clamp(1.05rem,1.45vw,1.35rem);line-height:1.4;margin:0}
+:root[data-theme=dark] .tag{display:none}:root[data-theme=dark] .nacht{display:block}:root[data-theme=dark] .ueber{color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{display:none}:root:not([data-theme=light]) .nacht{display:block}:root:not([data-theme=light]) .ueber{color:#fff}}
+
+.leiste{position:sticky;top:0;z-index:5;background:var(--platte);color:var(--aufplatte)}
+.leiste div{max-width:1200px;margin:auto;display:flex;overflow-x:auto;padding:0 .6rem;scrollbar-width:none}.leiste div::-webkit-scrollbar{display:none}
+.leiste a{padding:.75rem .65rem;min-height:44px;white-space:nowrap;text-decoration:none;font-size:.98rem}.leiste a:hover,.leiste a[aria-current]{box-shadow:inset 0 -4px #c1935c}
+main{max-width:1200px;margin:auto;padding:0 1.25rem 4rem}
+main>section{padding-top:3.6rem}main>.auftakt{padding-top:2.4rem}
+.gross{font-size:clamp(1.2rem,1.05rem + .7vw,1.5rem);line-height:1.45;max-width:46ch}
+.daten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:0 2.5rem;margin:1.6rem 0}
+.daten div{display:flex;gap:1rem;padding:.55rem 0;border-top:1px solid var(--linie)}.daten dt{flex:0 0 5.4rem;color:var(--leise)}dd{margin:0}.daten dd{font-weight:600}
+.achtung{background:var(--warn);border-left:5px solid var(--warnrand);padding:.7rem 1rem;border-radius:0 6px 6px 0}
+
+.buehne{position:relative;aspect-ratio:16/10;background:var(--flaeche);border-radius:10px;overflow:hidden}
+.buehne img,.buehne canvas,.platz canvas{position:absolute;inset:0;width:100%;height:100%}.buehne img{object-fit:contain}.buehne canvas{opacity:0;touch-action:none;cursor:grab}.buehne.da canvas{opacity:1}.buehne.da img{opacity:0}
+.lade{position:absolute;left:1rem;bottom:.6rem;margin:0;font-size:.95rem;color:var(--leise)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:center;margin:.9rem 0 .5rem}
+button,.knopf{font:inherit;color:inherit;cursor:pointer}
+.wahl{display:flex;border:2px solid var(--platte);border-radius:8px;overflow:hidden}.wahl button{border:0;background:none;padding:.5rem .85rem;min-height:44px}.wahl button+button{border-left:1px solid var(--linie)}.wahl [aria-pressed=true]{background:var(--platte);color:var(--aufplatte)}
+.zug{display:flex;gap:.7rem;align-items:center;min-height:44px;flex:1 1 17rem}input[type=range]{flex:1;min-width:7rem;height:44px;accent-color:#c1935c}
+.knopf{background:var(--platte);color:var(--aufplatte);border:2px solid var(--platte);border-radius:8px;padding:.55rem 1.1rem;min-height:44px}.knopf.hell{background:none;color:inherit}.knopf:disabled{opacity:.35;cursor:default}
+.leise{background:none;border:0;padding:.5rem .3rem;min-height:44px;text-decoration:underline;text-underline-offset:.2em}
+
+.marken{position:relative}.marken img{display:block;width:100%;height:auto;border-radius:10px}
+.nr{display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:#fff;color:#1f2325;border:2px solid #1f2325;font-size:1rem;line-height:1}.marken .nr{position:absolute;translate:-50% -50%}
+.drin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1.1rem 2.5rem;margin:1.4rem 0 0}.drin dt{font-weight:700;display:flex;gap:.6rem;align-items:center}.drin dd{padding-left:2.5rem}
+
+.rollt{overflow-x:auto;margin:0 0 1.2rem}figure.rollt{margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:1rem;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:.55rem .9rem .55rem 0;border-bottom:1px solid var(--linie);vertical-align:top}thead th{font-weight:400;color:var(--leise);font-size:.92rem}tbody th{font-weight:700}tbody th span{display:block;font-weight:400;color:var(--leise);font-size:.94rem}
+.fest{font-weight:700;white-space:nowrap}.kosten td:last-child{white-space:nowrap;font-weight:700}.summe>*{border-bottom:2px solid var(--platte)}.dicht th,.dicht td{padding-top:.35rem;padding-bottom:.35rem}
+.druck td{white-space:nowrap}.balken{display:block;height:.55rem;border-radius:3px;background:#c1935c;margin:.35rem 0 .3rem;min-width:3px}.zeit{width:34%;min-width:7rem}
+.folge li{margin:.6rem 0}
+
+.korb{border-top:2px solid var(--platte)}.korb:last-of-type{border-bottom:2px solid var(--platte)}
+.korb summary{display:flex;gap:1rem;align-items:baseline;justify-content:space-between;padding:.8rem 0;min-height:44px;cursor:pointer;list-style:none}.korb summary::-webkit-details-marker{display:none}.korb summary h3{margin:0}.korb summary h3::before{content:"";display:inline-block;width:.5em;height:.5em;border:solid;border-width:0 3px 3px 0;rotate:-45deg;margin-right:.6em;translate:0 -.1em}.korb[open] summary h3::before{rotate:45deg;translate:0 -.2em}
+.noch{font-weight:700;white-space:nowrap}.laden{margin:0 0 1.8rem}.laden h4{margin-top:.6rem}.laden>.klein{margin:0 0 .3rem}
+.liste{list-style:none;padding:0;margin:0;max-width:none}.liste li{display:grid;grid-template-columns:44px 1fr auto;gap:0 .7rem;margin:0;padding:.45rem 0;border-top:1px solid var(--linie)}.liste b{display:block;font-weight:600;padding-top:.5rem}.liste span:not(.nur){color:var(--leise);font-size:.95rem}.liste output{padding-top:.5rem;white-space:nowrap;font-variant-numeric:tabular-nums}.liste li.hat b,.liste li.hat output{opacity:.5;text-decoration:line-through}
+.haken{align-self:start;display:grid;place-items:center;min-width:44px;min-height:44px;cursor:pointer}.haken input{width:1.45rem;height:1.45rem;margin:0;accent-color:#8a5a24}.haken.text{display:flex;gap:.6rem;align-items:center;justify-content:flex-start}
+
+.plan text{font:400 14px "Atkinson Hyperlegible Next",system-ui,sans-serif;fill:currentColor;text-anchor:middle}.plan .name{font-weight:700;font-size:15px}.plan .wort,.plan .links{text-anchor:start}.plan .mitte{text-anchor:middle}.plan .wort,.plan .mass{fill:var(--leise)}
+.plan .brett{fill:light-dark(#e9c79c,#6b5233);stroke:currentColor;stroke-width:1.2}.plan .rest{fill:none;stroke:var(--leise);stroke-dasharray:6 5}
+.plan .innen{fill:var(--flaeche);stroke:var(--linie);stroke-width:1.5}.plan .teil{fill:var(--wand);stroke:currentColor;stroke-width:1.6}.plan .leer{stroke-dasharray:5 4}.plan .e2,.zeichen .e2{fill:light-dark(#cfe6d8,#2f5a45);background:light-dark(#cfe6d8,#2f5a45)}.plan .e3,.zeichen .e3{fill:light-dark(#f7d2bb,#6b3f27);background:light-dark(#f7d2bb,#6b3f27)}
+.plan path{fill:none;stroke:currentColor}.plan path.dick{stroke-width:6;stroke-linejoin:round}.plan path.duenn{stroke-width:2.2}.plan path.mittel{stroke-width:4}.plan path.daten{stroke-width:2;stroke-dasharray:5 4}
+.papier{background:#fff;border-radius:8px;height:auto;max-height:none}.planpaar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,27rem),1fr));gap:0 3rem;align-items:start;margin-top:1rem}.planpaar h3{margin-top:1.6rem}
+.zeichen{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;max-width:none}.zeichen li{display:flex;gap:.6rem;align-items:center}.zeichen i{width:2.2rem;border-top:2.2px solid}.zeichen .dick{border-top-width:6px}.zeichen .mittel{border-top-width:4px}.zeichen .daten{border-top-style:dashed}.zeichen .feld{height:1.1rem;border:1.5px solid;border-radius:4px}
+
+.kopfzeile{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem 1rem}.kopfzeile h2{margin:0}
+/* Fortschritt: 24 Rollen in zwei Reihen wie im Schrank. Ein fertiger Schritt wickelt seine Rolle voll. */
+.regal{background:#26282b;border-radius:10px;padding:1rem .8rem .7rem;margin:1rem 0 .6rem;color:#f4f6f5}
+.regal div{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(3px,.6vw,9px);border-bottom:5px solid #aeb6b9;margin-bottom:.8rem}.regal div:last-child{margin:0}
+.rolle{display:grid;grid-template-rows:clamp(58px,8vw,96px) auto;text-decoration:none;color:inherit;text-align:center}
+.rolle i{grid-row:1;position:relative;border:solid #7d868a;border-width:0 clamp(3px,.45vw,6px);border-radius:4px;background:linear-gradient(#555c60,#555c60) center/100% 38% no-repeat}
+.rolle i::before{content:"";position:absolute;inset:50% 0;background:var(--f);transition:inset .7s cubic-bezier(.3,.9,.4,1)}.rolle.voll i::before{inset:6% 0}
+.rolle b{grid-row:2;font-size:clamp(.82rem,1.3vw,1.05rem);padding:.3rem 0}.rolle:hover i{border-color:#fff}
+.etappe{padding-top:2.4rem}.etappe>h3{font-size:clamp(1.6rem,1.3rem + 1.2vw,2.1rem);margin:0 0 .5rem}
+.schritte{list-style:none;padding:0;margin:0;max-width:none}.schritt{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.6rem 2.4rem;align-items:center;margin:0;padding:1.4rem 0;border-top:1px solid var(--linie);scroll-margin-top:3.6rem}
+.bild{display:block;padding:0;border:0;background:none;border-radius:10px}.bild img{display:block;width:100%;height:auto;border-radius:10px}.schritt h4{font-size:1.45rem;display:flex;gap:.55rem;align-items:baseline}.schritt h4 span{color:var(--eiche)}
+.schrauben{color:var(--schraube);font-weight:700;margin:0 0 .6rem}.fuss{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;align-items:center}
+.einrichten{padding-left:1.3rem}.einrichten>li{margin-bottom:1.6rem}.einrichten>li::marker{font-weight:700;color:var(--eiche)}.einrichten h3{margin:0 0 .3rem;font-size:1.25rem}
+pre{position:relative;background:#26282b;color:#f0f2f1;border-radius:8px;padding:.9rem 1rem;overflow-x:auto;font-size:.94rem;line-height:1.5}pre button{position:absolute;right:.4rem;top:.4rem;background:#3d4347;color:#fff;border:0;border-radius:6px;padding:.3rem .7rem;min-height:36px;font:600 .88rem "Atkinson Hyperlegible Next",sans-serif}code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.neben{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:1.5rem 2.5rem;align-items:center}.neben img{width:100%;height:auto}.zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:0 3rem}.zwei h3{margin-top:1rem}
+
+dialog{width:min(1060px,100vw);max-width:none;max-height:100dvh;border:0;border-radius:12px;padding:0;background:var(--wand);color:var(--tinte)}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgb(15 20 20/.7)}
+.dkopf{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.6rem 1.1rem}.dkopf h2{font-size:1.4rem;margin:0}.platz{position:relative;flex:1 1 auto;height:56dvh;min-height:220px}.platz canvas{touch-action:none;cursor:grab}
+.dfuss{display:flex;justify-content:center;gap:.7rem;padding:.7rem}.dworte{padding:0 1.2rem 1rem;overflow-y:auto;max-height:24dvh;flex:0 1 auto}.dworte ul{margin:0}
+@media(max-width:760px){.marken .nr{width:1.5rem;height:1.5rem;font-size:.85rem;border-width:1.5px}.titel{display:flex;flex-direction:column;background:var(--wand)}.ueber{position:static;translate:none;width:auto;padding:1.6rem 1.25rem 1.2rem;order:-1;color:inherit!important}.schritt{grid-template-columns:1fr;gap:.6rem}.schritt h4{font-size:1.3rem}.buehne{aspect-ratio:1/1}.regal{padding:.8rem .5rem .5rem}.knopf{padding:.55rem .8rem}dialog{height:100dvh;border-radius:0}.druck th span{font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rolle i::before{transition:none}}

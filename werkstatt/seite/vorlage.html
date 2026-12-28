@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Filamentschrank zum Selberbauen</title>
+<meta name="claude:search" content="Bauanleitung für einen trockenen Filamentschrank mit automatischem Farbwechsler: 100 × 60 × 105 cm, Platz für 34 Rollen, zwölf Spuren, vorbereitet für 24. Mit drehbarem 3D-Modell, Einkaufsliste mit Shops und Preisen, Säge- und Bohrplänen, Druckteilen, Verdrahtung und 24 bebilderten Bauschritten.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Gabarito:wght@500;700&display=swap">
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="titel">
+  <picture class="tag"><source media="(max-width: 760px)" srcset="bilder/titel_hoch.webp"><img src="bilder/titel.webp" width="1920" height="940" alt="Schwarzer Schrank mit Eichenplatte, darin zwei Reihen bunter Filamentrollen, obendrauf ein 3D-Drucker"></picture>
+  <picture class="nacht"><source media="(max-width: 760px)" srcset="bilder/titel_abend_hoch.webp"><img src="bilder/titel_abend.webp" width="1920" height="940" loading="lazy" alt="Der Schrank am Abend, innen beleuchtet"></picture>
+  <div class="ueber"><h1>Filament&shy;schrank zum Selberbauen</h1><p>Er lagert 34 Rollen trocken, und dein Drucker wechselt daraus selbst zwischen zwölf Farben.</p></div>
+</header>
+<nav class="leiste" aria-label="Abschnitte"><div><a href="#ansehen">Ansehen</a><a href="#innen">Innen</a><a href="#kosten">Kosten</a><a href="#einkaufen">Einkaufen</a><a href="#zuschneiden">Zuschneiden</a><a href="#drucken">Drucken</a><a href="#strom">Strom</a><a href="#zusammenbauen">Zusammenbauen</a><a href="#einrichten">Einrichten</a><a href="#spaeter">Mehr Spuren</a><a href="#offen">Geprüft und offen</a></div></nav>
+<main>
+<section class="auftakt">
+  <p class="gross">Du baust ihn in drei Etappen, und nach jeder ist er benutzbar. Die erste ist ein Möbelstück aus dem Baumarkt für rund {{S1}}. Wechsler und Trockner kommen später dazu, ohne neue Bretter.</p>
+  <dl class="daten">
+    <div><dt>Größe</dt><dd>{{TOPW}} × {{TOPD}} × {{H}} cm</dd></div>
+    <div><dt>Platz</dt><dd>34 Rollen, 12 davon am Wechsler</dd></div>
+    <div><dt>Rollen</dt><dd>bis 205 mm Durchmesser und 73 mm Breite</dd></div>
+    <div><dt>Gewicht</dt><dd>voll etwa 123 kg, ohne Drucker</dd></div>
+    <div><dt>Drucker</dt><dd>jeder mit Klipper, der auf 60 cm Tiefe passt</dd></div>
+    <div><dt>Material</dt><dd>zusammen rund {{SG}}</dd></div>
+  </dl>
+  <p class="achtung"><b>Das ist ein Entwurf.</b> Alles ist gezeichnet und gerechnet, gebaut hat ihn noch niemand. Meine Prüfungen können etwas übersehen. Lass jemanden vom Fach auf Schrank und Elektrik schauen, bevor du ihn benutzt.</p>
+</section>
+
+<section id="ansehen">
+  <h2>Ansehen</h2>
+  <div class="buehne" id="buehne"><img src="bilder/gesamt.webp" width="960" height="720" alt="Der offene Schrank mit allen Teilen"><canvas aria-label="Drehbares Modell vom Schrank"></canvas><p class="lade" role="status"></p></div>
+  <div class="knoepfe">
+    <div class="wahl" role="group" aria-label="Ansicht"><button type="button" data-a="zu">Geschlossen</button><button type="button" data-a="offen" aria-pressed="true">Offen</button><button type="button" data-a="schnitt">Aufgeschnitten</button></div>
+    <div class="wahl" role="group" aria-label="Ausbau"><button type="button" data-e="1">Etappe 1</button><button type="button" data-e="2">Etappe 2</button><button type="button" data-e="3" aria-pressed="true">Etappe 3</button></div>
+    <label class="zug">Auseinanderziehen <input type="range" id="zug" min="0" max="100" value="0"></label>
+  </div>
+  <p class="klein">Mit dem Finger oder der Maus drehen, mit zwei Fingern oder dem Mausrad näher heran. Der Drucker ist nur ein Platzhalter.</p>
+</section>
+
+<section id="innen">
+  <h2>Das steckt drin</h2>
+  <div class="marken"><img src="bilder/offen.webp" width="1500" height="1100" loading="lazy" alt="Der offene Schrank mit zehn nummerierten Stellen">{{MARKEN}}</div>
+  <dl class="drin">{{DRIN}}</dl>
+</section>
+
+<section id="kosten">
+  <h2>Das kostet er</h2>
+  <div class="rollt"><table class="kosten"><thead><tr><th>Etappe</th><th>Danach hast du</th><th>Material</th></tr></thead><tbody>
+    <tr><th scope="row">1. Schrank</th><td>trockenes Lager mit Licht, Drucker obendrauf</td><td>{{S1}}</td></tr>
+    <tr><th scope="row">2. Farbwechsler</th><td>zwölf Farben oder Materialien in einem Druck</td><td>{{S2}}</td></tr>
+    <tr><th scope="row">3. Trockner</th><td>fünf Rollen auf einmal trocknen</td><td>{{S3}}</td></tr>
+    <tr class="summe"><th scope="row">Zusammen</th><td></td><td>{{SG}}</td></tr>
+    <tr><th scope="row">Später</th><td>die Spuren 13 bis 24</td><td>{{SPAET}}</td></tr>
+  </tbody></table></div>
+  <p>Versand ist drin, Werkzeug nicht. Hast du Schrauben, Filament, Klemmen und ein Kaltgerätekabel schon da, kostet Etappe 1 etwa {{E1SPAR}}. Preise vom {{PREISE}}, aus Suchergebnissen abgelesen. Wo „ca.“ steht, habe ich geschätzt.</p>
+  <h3>So bestellst du</h3>
+  <ol class="folge">
+    <li><b>Drucker messen.</b> Schieb das Bett ganz nach hinten und ganz nach vorn. Von der hintersten bis zur vordersten Stelle, mit Kabeln, müssen es unter 600 mm sein.</li>
+    <li><b>Platten ansehen.</b> Alle Maße gelten für genau 19 mm. Hat dein Markt nur 18, sag mir Bescheid, dann rechne ich um.</li>
+    <li><b>Nur Etappe 1 bestellen.</b> Von Etappe 2 kaufst du zuerst, was du für eine einzige Testspur brauchst.</li>
+  </ol>
+</section>
+
+<section id="einkaufen">
+  <h2>Einkaufsliste</h2>
+  <p>Hak ab, was du hast. Die Summe zeigt, was noch fehlt. Die Haken bleiben auf diesem Gerät gespeichert.</p>
+  <details class="korb" open><summary><h3>Etappe 1: Schrank</h3><output class="noch" data-korb></output></summary>{{L1}}</details>
+  <details class="korb"><summary><h3>Etappe 2: Farbwechsler</h3><output class="noch" data-korb></output></summary><p>Die Kleinteile für den Wechsler stehen einzeln in der <a href="https://docs.google.com/spreadsheets/d/1SKBtkgSVPqqGEjftI6v6i6T5Bh3Phx-4YXsJYH17ggs/edit?usp=sharing" target="_blank" rel="noopener">Teileliste von TradRack</a>. Einen Raspberry Pi oder Mini-PC hast du schon.</p>{{L2}}</details>
+  <details class="korb"><summary><h3>Etappe 3: Trockner</h3><output class="noch" data-korb></output></summary><p>Noch nicht bestellen. Schaltplan und Programm für die Heizung fehlen noch.</p>{{L3}}</details>
+  <h3>Werkzeug</h3>
+  <p>Kapp- oder Metallsäge für die Rohre, Stichsäge oder Oberfräse für die Fenster, Akkuschrauber, Forstnerbohrer 22 und 35 mm, Bohrer 2, 3, 4,5, 5 und 7 mm, Kegelsenker, Bügeleisen, vier Zwingen, Winkel, Kantbank, Multimeter, Seitenschneider.</p>
+</section>
+
+<section id="zuschneiden">
+  <h2>Zuschneiden und bohren</h2>
+  <p>Alles in Millimetern. Diese Maße gibst du im Baumarkt ab, der Streifen und die Fenster sind deine Arbeit.</p>
+  <div class="rollt"><table><thead><tr><th>Teil</th><th>Stück</th><th>Maß</th><th>Dicke</th><th>Kante aufbügeln</th></tr></thead><tbody>{{SCHNITT}}</tbody></table></div>
+  <figure class="rollt">{{SAEGE}}</figure>
+  <h3>Selbst zusägen</h3>
+  <div class="rollt"><table><thead><tr><th>Teil</th><th>Stück</th><th>Maß</th><th>Woraus</th></tr></thead><tbody>
+    <tr><th scope="row">Querleiste</th><td>1</td><td class="fest">934 × 50</td><td>aus dem Streifen</td></tr>
+    <tr><th scope="row">Sockelleiste</th><td>1</td><td class="fest">932 × 58</td><td>aus dem Streifen, etwas kürzer, damit sie sich abnehmen lässt</td></tr>
+    <tr><th scope="row">Tragrohr</th><td>6</td><td class="fest">{{ROHR}} lang</td><td>Stahlrohr 21,3 × 2,65</td></tr>
+    <tr><th scope="row">Schlagleiste</th><td>1</td><td class="fest">{{STANGE}} × 38</td><td>Aluminium 40 × 2</td></tr>
+    <tr><th scope="row">Scheibe</th><td>2</td><td class="fest">{{PANE}}</td><td>Polycarbonat 4 mm, kommt fertig geschnitten</td></tr>
+  </tbody></table></div>
+  <div class="planpaar">
+    <div><h3>Seiten</h3><p>Gezeichnet ist die linke Seite von innen, das ist auch die rechte von außen. Beide zusammen durchbohren.</p><figure class="rollt">{{SEITE}}</figure></div>
+    <div class="rollt"><table class="dicht"><thead><tr><th>Loch</th><th>Bohrer</th><th>von vorn</th><th>von unten</th><th>wofür</th></tr></thead><tbody>{{LOECHER}}</tbody></table></div>
+    <div><h3>Türen</h3><p>Die linke Tür von vorn, die rechte ist gespiegelt. Blau sind die Scharniertöpfe, 35 mm und innen 12,5 tief.</p><figure class="rollt">{{TUER}}</figure></div>
+    <div><h3>Arbeitsplatte</h3><p>Ein Loch mit 35 mm für Schlauch und USB-Kabel, erst in Etappe 2. Sitzt der Filamenteingang deines Druckers links, bohrst du es dort.</p><figure class="rollt">{{PLATTE}}</figure>
+    <h3>Rückwand</h3><p>Seitlich zwölf Schrauben auf {{BACKS}} mm über der Unterkante. Unten fünf in den Boden: in der Mitte und je 185 und 370 mm daneben. Alle 9,5 mm vom Rand.</p></div>
+  </div>
+</section>
+
+<section id="drucken">
+  <h2>Drucken</h2>
+  <p>Für Etappe 1 druckst du etwa {{HGES}} Stunden und {{GGES}} g PETG. Alles passt auf ein Bett von 220 × 220 mm und braucht keine Stützen: 0,2 mm Schichten, drei Wände, 20 % Füllung. Die Dateien liegen im Projektordner unter <a href="{{DATEIEN}}/3d_modell/druckteile" target="_blank" rel="noopener">3d_modell/druckteile</a>.</p>
+  <h3>Zuerst die Proben</h3>
+  <div class="rollt"><table class="druck"><thead><tr><th>Teil</th><th>Stück</th><th>Zeit zusammen</th><th>Filament</th></tr></thead><tbody>{{PROBEN}}</tbody></table></div>
+  <h3>Dann der Rest</h3>
+  <div class="rollt"><table class="druck"><thead><tr><th>Teil</th><th>Stück</th><th>Zeit zusammen</th><th>Filament</th></tr></thead><tbody>{{DRUCK}}</tbody></table></div>
+  <h3>Für den Wechsler</h3>
+  <p>Den Wechsler druckst du aus den <a href="https://github.com/Annex-Engineering/TradRack/tree/main/STLs" target="_blank" rel="noopener">Originaldateien von TradRack</a> in ASA mit vier Wänden und 40 % Füllung. Für zwölf Aufwickler kommen grob 60 bis 150 Stunden und 1,6 bis 2,3 kg dazu. Ihre Dateien bekommst du nach der Testspur.</p>
+</section>
+
+<section id="strom">
+  <h2>Strom und Kabel</h2>
+  <p>230 Volt bleiben im geschlossenen Netzteil unter dem Schrank. Drinnen gibt es nur 24 Volt, und jeder Zweig hat seine eigene Sicherung. Läuft alles gleichzeitig, sind es rechnerisch 156 von 221 Watt.</p>
+  <figure class="rollt">{{STROM}}</figure>
+  <ul class="zeichen"><li><i class="dick"></i>2,5 mm²</li><li><i class="mittel"></i>1,5 mm²</li><li><i class="duenn"></i>0,75 mm²</li><li><i class="daten"></i>Steuerleitung</li><li><i class="feld e2"></i>ab Etappe 2</li><li><i class="feld e3"></i>ab Etappe 3</li></ul>
+  <div class="rollt"><table><thead><tr><th>Stecker vom Netzteil</th><th>Stift</th><th>gemessen</th></tr></thead><tbody><tr><th scope="row">Plus</th><td>1 und 4</td><td>24 V gegen Minus</td></tr><tr><th scope="row">Minus</th><td>2 und 3</td><td>0 V</td></tr></tbody></table></div>
+  <p class="achtung"><b>Achtung.</b> Miss selbst nach, bevor du den Stecker abschneidest. Verlass dich nicht auf Aderfarben. Lass die Verdrahtung ansehen, wenn du damit unsicher bist.</p>
+</section>
+
+<section id="zusammenbauen">
+  <div class="kopfzeile"><h2>Zusammenbauen</h2><button type="button" class="knopf" data-dreh="1">Alle Schritte in 3D</button></div>
+  <p>Schrauben sind auf allen Bildern blau, neue Teile farbig, schon Montiertes ist blass. Jeder fertige Schritt füllt eine Rolle.</p>
+  <div class="regal" aria-label="Fortschritt"><div>{{REGAL1}}</div><div>{{REGAL2}}</div></div>
+  <p class="klein stand" role="status"></p>
+  {{BAU}}
+</section>
+
+<section id="einrichten">
+  <h2>Einrichten</h2>
+  <p>Das gehört zu Etappe 2. Der Wechsler hat eine eigene Steuerung, deshalb ist ihm egal, welcher Drucker darüber steht. Der Drucker muss nur mit Klipper laufen.</p>
+  <ol class="einrichten">
+    <li><h3>Klipper auf den Drucker</h3><p>Klipper läuft auf einem Raspberry Pi oder Mini-PC. Für den Vyper gibt es eine <a href="https://github.com/Klipper3d/klipper/blob/master/config/printer-anycubic-vyper-2021.cfg" target="_blank" rel="noopener">fertige Vorlage</a>. Getestet ist sie mit Platine v0.0.6, mit v0.0.5 soll sie laut Autor auch gehen. Das Display bleibt dunkel. Zurück kommst du über die SD-Karte mit der Anycubic-Firmware. Diese Werte wählst du in <code>make menuconfig</code>:</p>
+      <pre><code>Micro-controller: STM32
+Processor model: STM32F103
+Bootloader offset: 32KiB
+Communication interface: Serial (on USART1 PA10/PA9)</code></pre><p>Bei einem anderen Drucker nimmst du dessen Vorlage aus dem <a href="https://github.com/Klipper3d/klipper/tree/master/config" target="_blank" rel="noopener">gleichen Ordner</a>.</p></li>
+    <li><h3>Klipper auf die Platine vom Wechsler</h3><p>Die SKR Pico baust du als RP2040 mit USB. Halt beim Einstecken die Boot-Taste und kopiere <code>klipper.uf2</code> auf das Laufwerk, das erscheint.</p></li>
+    <li><h3>Happy Hare installieren</h3><p>Das ist die Software für den Farbwechsel. Im Menü wählst du Tradrack, SKR Pico und zwölf Spuren.</p>
+      <pre><code>cd ~
+git clone https://github.com/moggieuk/Happy-Hare.git
+cd Happy-Hare
+./install.sh -i</code></pre></li>
+    <li><h3>Einmessen</h3><p>In dieser Reihenfolge, die <a href="https://moggieuk.github.io/Happy-Hare-Doc/" target="_blank" rel="noopener">Anleitung von Happy Hare</a> erklärt jeden Befehl.</p>
+      <pre><code>MMU_SERVO
+MMU_CALIBRATE_SELECTOR
+MMU_CALIBRATE_GEAR
+MMU_CALIBRATE_BOWDEN</code></pre></li>
+    <li><h3>Testspur laufen lassen</h3><p>Erst Spitzen formen und nachmessen, dann laden und entladen, bis es zuverlässig klappt.</p>
+      <pre><code>MMU_TEST_FORM_TIP
+MMU_SOAKTEST_LOAD_SEQUENCE LOOP=10</code></pre></li>
+    <li><h3>Rollen eintragen</h3><p>Sag dem Wechsler, was auf welcher Spur liegt. Danach sucht er zu jeder Farbe der Datei die ähnlichste Rolle aus dem gleichen Material.</p>
+      <pre><code>MMU_GATE_MAP</code></pre></li>
+    <li><h3>Mehrfarbige Datei drucken</h3><p>Gib mir die Datei im Chat. Ich lese die Farben aus, slice sie und zeige dir, welche Farbe von welcher Rolle kommt. Du siehst dir das an, bevor gedruckt wird. Von Hand geht es so:</p>
+      <pre><code>python3 drucke_datei.py modell.3mf profil.ini druck.gcode</code></pre>
+      <p>Das Programm liegt unter <a href="{{DATEIEN}}/mehrfarbig_drucken" target="_blank" rel="noopener">mehrfarbig_drucken</a>. Es kennt Dateien aus PrusaSlicer, Bambu Studio und OrcaSlicer, mit echten Dateien probiert ist nur PrusaSlicer. Das Profil für deinen Drucker und das Senden an ihn fehlen noch.</p></li>
+  </ol>
+  <h3>Ein anderer Drucker</h3>
+  <p>Steck den Schlauch um, bau einen Filamentsensor an den Druckkopf und leg ein neues Profil an. Je halber Meter Schlauch mehr dauert ein Farbwechsel rechnerisch etwa 11 Sekunden länger.</p>
+</section>
+
+<section id="spaeter">
+  <h2>Später auf 24 Spuren</h2>
+  <div class="neben"><img src="bilder/voll24.webp" width="960" height="720" loading="lazy" alt="Schrank mit zwei Reihen Aufwicklern und 24 Schläuchen zum Wechsler"><div>
+  <p>Schrank, Träger, Schiene und Riemen sind schon lang und hoch genug. Du brauchst kein neues Brett und bohrst kein neues Loch.</p>
+  <ul><li>Zwölf Spuren rechts an den Träger setzen.</li><li>Zwölf Aufwickler auf die mittleren Rohre klemmen.</li><li>Zwölf Schläuche verlegen und in Happy Hare 24 Spuren einstellen.</li></ul>
+  <p>Material {{SPAET}}. Ich habe den vollen Ausbau im Modell geprüft: Mit offenen und geschlossenen Türen stößt nichts zusammen.</p></div></div>
+</section>
+
+<section id="offen">
+  <h2>Geprüft und offen</h2>
+  <div class="zwei"><div><h3>Schon gerechnet</h3><ul>
+    <li>Im Modell überschneidet sich kein Teil, mit offenen und mit geschlossenen Türen, mit 12 und mit 24 Spuren.</li>
+    <li>Ein volles Rohr trägt auch dann, wenn du eine Rolle hart absetzt. Reserve 1,5- bis 1,8-fach, je nach Stahl.</li>
+    <li>Die Arbeitsplatte trägt 80 kg, die sich auf die Kante setzen. Reserve 2,1-fach.</li>
+    <li>Ohne Wandwinkel kippt der leere Schrank, wenn 32 kg außen an einer offenen Tür hängen. Deshalb kommt er an die Wand.</li>
+    <li>Zwei Drucke mit 81 und 356 Farbwechseln liefen in der Simulation ohne Halt, jede Farbe kam von der richtigen Rolle.</li>
+  </ul></div><div><h3>Zeigt sich erst am echten Gerät</h3><ul>
+    <li>Ob dein Drucker saubere Filamentspitzen formt. Daran hängt der ganze Wechsler.</li>
+    <li>Ob die Aufwickler jede Rolle sauber aufwickeln.</li>
+    <li>Ob Scharniere, Kappen und Klemmleisten passen. Dafür sind die Proben da.</li>
+    <li>Wie trocken es im Schrank wird und wie laut er ist.</li>
+    <li>Wie gut die Wandwinkel in deiner Wand und in der Spanplatte halten.</li>
+    <li>Welche Temperatur die Heizung bei stehendem Lüfter erreicht.</li>
+  </ul></div></div>
+  <p class="klein">Wechsler nach TradRack von Annex Engineering, CC BY-NC-SA 4.0. Aufwickler nach dem Prinzip Filamentalist vom Enraged Rabbit Project, GPL v3. Software Happy Hare, GPL v3.</p>
+</section>
+</main>
+<dialog id="bau3d" aria-labelledby="bau3d-titel">
+  <div class="dkopf"><h2 id="bau3d-titel"></h2><button type="button" class="leise" data-zu>Schließen</button></div>
+  <div class="platz"><canvas aria-label="Drehbares Bild vom Bauschritt"></canvas><p class="lade" role="status"></p></div>
+  <div class="dfuss"><button type="button" class="knopf" data-geh="-1">Zurück</button><button type="button" class="knopf hell" data-zusammen>Zusammensetzen</button><button type="button" class="knopf" data-geh="1">Weiter</button></div>
+  <div class="dworte"></div>
+</dialog>
+<script type="module" src="seite.js"></script>
+</body>
+</html>

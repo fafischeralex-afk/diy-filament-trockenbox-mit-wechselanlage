@@ -1,9 +1,0 @@
-partdown 3
-assembly "Tragrohr mit Splinten" {
-  use tube = part("rohr.part")
-  use pins = part("splint.part", copies: 2)
-  frame place_tube = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
-  joint tube_joint = fixed(place_tube, tube.seat, same_way: true)
-  joint pin_joint_a = fixed(tube.pin_left, pins[0].seat, same_way: true)
-  joint pin_joint_b = fixed(tube.pin_right, pins[1].seat, same_way: true)
-}

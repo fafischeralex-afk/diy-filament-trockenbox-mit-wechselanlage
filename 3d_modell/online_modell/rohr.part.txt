@@ -1,20 +1,14 @@
 partdown 3
 part "Tragrohr" {
-  // Liegt links und rechts in den Wangen; für große Rollen einen Splint ziehen, Rohr verschieben und herausnehmen
+  // Geht durch beide Seiten und lässt sich seitlich herausziehen, zum Beispiel um den Trockner später einzubauen
   material "Steel tube S235" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
   color "#c3c8cc"
   made by saw
-  param length = 906 mm in 500..950 mm "Länge"
+  param length = 972 mm in 500..1000 mm "Länge"
   // why: Halbzoll-Rohr mit 2,6 mm Wand gibt es überall als Meterstück, 20 × 2 mm wäre zu knapp
   param d = 21.3 mm in 20..25 mm "Durchmesser"
   param wall = 2.6 mm in 2..4 mm "Wandstärke"
-  let in_board = 8 mm
   sketch ring_plan on yz { ring = circle(d: d) - circle(d: d - 2 * wall) }
   tube = extrude(ring_plan, length)
-  // why: Je ein Splint dicht an jeder Wange, sonst könnte das Rohr seitlich wandern und herausfallen
-  sketch pin_plan on xz(15 mm) { holes = circle(d: 3.5 mm, center: [in_board + 1.95 mm, 0]) + circle(d: 3.5 mm, center: [length - in_board - 1.95 mm, 0]) }
-  pin_holes = cut(pin_plan, depth: 30 mm)
-  frame seat = place(origin: [in_board, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
-  frame pin_left = place(origin: [in_board + 1.95 mm, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
-  frame pin_right = place(origin: [length - in_board - 1.95 mm, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

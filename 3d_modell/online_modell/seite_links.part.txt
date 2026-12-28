@@ -1,0 +1,22 @@
+partdown 3
+part "Seite links" {
+  // Zuschnitt 1012 × 530 mm, steht auf dem Boden und trägt die Rohre; beide Seiten aufeinanderlegen und gemeinsam bohren
+  material "Particle board, coated" (density: 680 kg/m3, modulus: 2.5 GPa, yield: 11 MPa)
+  color "#202225"
+  made by saw then drill
+  param t = 19 mm in 16..22 mm "Dicke"
+  sketch side_plan on yz { side = rect(530 mm, 1012 mm, center: [289 mm, 506 mm]) }
+  board = extrude(side_plan, t)
+  // Drei Rohrpaare übereinander, Abstand im Paar 84 mm: unten Lager und Trockner, in der Mitte Lager oder später die Spuren 13 bis 24, oben die Spuren 1 bis 12
+  tube_holes = hole(board.left, at: [[-104 mm, 120 mm], [-188 mm, 120 mm], [-104 mm, 374 mm], [-188 mm, 374 mm], [-104 mm, 646 mm], [-188 mm, 646 mm]], d: 22 mm)
+  // Konfirmatschrauben in Boden und Querleiste
+  screw_holes = hole(board.left, at: [[-74 mm, 69.5 mm], [-204 mm, 69.5 mm], [-334 mm, 69.5 mm], [-454 mm, 69.5 mm], [-33.5 mm, 987 mm]], d: 7 mm)
+  // Der Trockner atmet nur mit dem Raum: unten Zuluft, oben Abluft, nichts davon geht in den trockenen Schrank
+  vent_holes = hole(board.left, at: [[-320 mm, 152 mm], [-320 mm, 292 mm]], d: 35 mm)
+  frame vents = axis(vent_holes, at: board.left)
+  frame tubes = axis(tube_holes, at: board.left)
+  // Vorgebohrt für die Rückwand
+  back_holes = hole(board.back, at: [[-t / 2, 100 mm], [-t / 2, 274 mm], [-t / 2, 449 mm], [-t / 2, 623 mm], [-t / 2, 798 mm], [-t / 2, 972 mm]], d: 3 mm, depth: 32 mm)
+  frame screws = axis(screw_holes, at: board.left)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

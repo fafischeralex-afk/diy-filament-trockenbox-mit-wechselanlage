@@ -1,5 +1,5 @@
 # ---------- changer (sizes measured from the TradRack CAD, simplified shapes) ----------
-SPAN = (LANES - 1) * LP
+SPAN = (PLACES - 1) * LP                       # rail, belt and beam are long enough for all places from the start
 BEAM_X0 = -BAY / 2 - XL0                       # beam starts at the left board, in changer axes
 w('traeger.part', f'''
 partdown 3
@@ -9,7 +9,7 @@ part "Querträger" {{
   color "#2f3337"
   bought
   designation "Aluprofil 2020 Nut 6, schwarz, {{length:mm}} mm"
-  param length = {BAY} mm in 500..950 mm "Länge"
+  param length = {BAY} mm in 500..1000 mm "Länge"
   sketch profile on yz {{
     body = rect(20 mm, 20 mm, corner: 1 mm)
     slot_top = rect(6 mm, 6 mm, center: [0, 8 mm]) + rect(6 mm, 6 mm, center: [0, -8 mm])
@@ -42,7 +42,7 @@ part "Linearschiene" {{
   color "#c9ced2"
   bought
   designation "MGN9 Schiene {{length:mm}} mm mit Wagen MGN9C"
-  param length = {SPAN + 33:g} mm in 300..700 mm "Länge"
+  param length = {SPAN + 33:g} mm in 200..700 mm "Länge"
   sketch profile on yz {{ rail = polygon([[-4.5 mm, 0], [4.5 mm, 0], [4.5 mm, 3 mm], [3.7 mm, 4 mm], [4.5 mm, 5 mm], [4.5 mm, 6.5 mm], [-4.5 mm, 6.5 mm], [-4.5 mm, 5 mm], [-3.7 mm, 4 mm], [-4.5 mm, 3 mm]]) }}
   rail = extrude(profile, length)
   screws = hole(rail.top, at: row(from: [12 mm, 0], to: [{12 + 20 * int((SPAN + 33 - 20) // 20)} mm, 0], count: {int((SPAN + 33 - 20) // 20) + 1}), d: 3.5 mm, counterbore_d: 6 mm, counterbore_depth: 3.5 mm)
@@ -212,11 +212,10 @@ part "Zahnriemen" {{
   loop = extrude(loop_plan, 9 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }}''')
-def lane_key(i):                               # lanes alternate between the two loaded rows
-    c, r = i // 2, 1 + i % 2
-    return colours(r)[c]
-nums = '\n'.join(f'    n{i+1} = text("{i+1}", height: 6 mm, font: bold, at: [{i * LP} mm, -33.5 mm], align: center)' for i in range(LANES))
-leds = '\n'.join(f'  sketch led_plan_{i+1} on plate.front {{ led_{i+1} = rect(6 mm, 5 mm, center: [{i * LP} mm, -20 mm], corner: 1 mm) }}\n  led_{i+1} = extrude(led_plan_{i+1}, 1.2 mm)\n  color led_{i+1}.end "{SPOOL[lane_key(i)][1]}"' for i in range(LANES))
+def lane_key(i): return (SETS['geladen'] + SETS['mitte'])[i]
+def lane_led(i): return SPOOL[lane_key(i)][1] if i < LANES else '#4a4f54'
+nums = '\n'.join(f'    n{i+1} = text("{i+1}", height: 6 mm, font: bold, at: [{i * LP} mm, -33.5 mm], align: center)' for i in range(PLACES))
+leds = '\n'.join(f'  sketch led_plan_{i+1} on plate.front {{ led_{i+1} = rect(6 mm, 5 mm, center: [{i * LP} mm, -20 mm], corner: 1 mm) }}\n  led_{i+1} = extrude(led_plan_{i+1}, 1.2 mm)\n  color led_{i+1}.end "{lane_led(i)}"' for i in range(PLACES))
 w('nummernleiste.part', f'''
 partdown 3
 part "Spuranzeige" {{
@@ -239,7 +238,7 @@ part "Spuranzeige" {{
 
 # changer assembly, axes: lane 1 at the origin
 C = ['partdown 3', 'assembly "Farbwechsler" {',
- '  // 24 Spuren, ein Antrieb: Der Schlitten fährt zur Spur und schiebt deren Filament zum Drucker',
+ f'  // {LANES} Spuren, Platz für {PLACES}, ein Antrieb: Der Schlitten fährt zur Spur und schiebt deren Filament zum Drucker',
  '  use beam = part("traeger.part")', '  use rail = part("schiene.part")', '  use block = part("wagen.part")',
  '  use carriage = part("schlitten.part")', '  use drive_motor = part("schrittmotor.part", length: 48 mm)', '  use servo = part("servo.part")',
  '  use left_end = part("motorhalter.part")', '  use right_end = part("umlenkhalter.part")', '  use travel_motor = part("schrittmotor.part", length: 40 mm)',
@@ -259,7 +258,7 @@ C = ['partdown 3', 'assembly "Farbwechsler" {',
  '  frame belt_place = place(origin: [-30.5 mm, -30 mm, 20.65 mm], z: [0, 0, 1], x: [1, 0, 0])', '  joint belt_joint = fixed(belt_place, belt.seat, same_way: true)',
  f'  frame bracket_l = place(origin: [{-BAY / 2 - XL0:g} mm, -11.5 mm, -25 mm], z: [0, 0, 1], x: [1, 0, 0])', '  joint bracket_l_joint = fixed(bracket_l, bracket_left.seat, same_way: true)',
  f'  frame bracket_r = place(origin: [{BAY / 2 - XL0:g} mm, -11.5 mm, -25 mm], z: [0, 0, 1], x: [-1, 0, 0])', '  joint bracket_r_joint = fixed(bracket_r, bracket_right.seat, same_way: true)',
- '  // Fahrweg über alle Spuren', f'  joint selector = prismatic(travel_axis, carriage.travel, same_way: true, limit: 0..{SPAN} mm, at: {LP * 9} mm)',
+ '  // Fahrweg über alle Spuren', f'  joint selector = prismatic(travel_axis, carriage.travel, same_way: true, limit: 0..{SPAN} mm, at: {LP * 6} mm)',
  '  joint block_joint = fixed(carriage.block, block.seat, same_way: true)', '  joint drive_joint = fixed(carriage.motor_face, drive_motor.face, same_way: true)',
  '  joint servo_joint = fixed(carriage.servo_seat, servo.seat, same_way: true)']
 for i in range(LANES):

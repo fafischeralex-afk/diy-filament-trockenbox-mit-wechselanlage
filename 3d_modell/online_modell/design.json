@@ -12,13 +12,19 @@
  ],
  "suggest": [
   {
-   "title": "Schmaler bauen",
-   "about": "80 cm breiter Schrank, 20 statt 24 geladene Rollen"
+   "title": "Für 18-mm-Platten",
+   "about": "Alle Maße für 18 statt 19 mm Spanplatte umrechnen"
   },
   {
    "title": "Build it",
    "about": "Bauanleitung mit Einkaufsliste"
   }
  ],
- "safetyCheck": {"risks":["injury"],"outcome":"done","at":"2026-12-27T21:07:45.349Z"}
+ "safetyCheck": {
+  "risks": [
+   "injury"
+  ],
+  "outcome": "done",
+  "at": "2026-12-27T21:07:45.349Z"
+ }
 }

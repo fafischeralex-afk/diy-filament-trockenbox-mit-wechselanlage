@@ -1,11 +1,11 @@
 partdown 3
 part "Lichtleiste" {
-  // LED-Band auf der umgebogenen Schrankkante, von vorn unsichtbar
+  // LED-Band innen dicht hinter der Tür, von vorn kaum zu sehen
   material "Acrylic"
   color "#fff1cf"
   bought
   designation "COB-LED-Band 24 V, 4000 K, {length:mm} mm"
-  param length = 840 mm in 300..1850 mm "Länge"
+  param length = 440 mm in 150..950 mm "Länge"
   sketch strip_plan on xy { strip = rect(3 mm, 10 mm, center: [1.5 mm, 5 mm]) }
   strip = extrude(strip_plan, length)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

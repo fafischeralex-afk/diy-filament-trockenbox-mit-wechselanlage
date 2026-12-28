@@ -1,8 +1,15 @@
-# Arbeitsstand vom 27. Dezember 2026
+# Arbeitsstand vom 28. Dezember 2026
 
-Zum Weiterarbeiten, auch in einer neuen Claude-Sitzung. Der verständliche Überblick steht in [zwischenstand.md](../zwischenstand.md).
+Zum Weiterarbeiten, auch in einer neuen Claude-Sitzung. Der verständliche Überblick steht in [zwischenstand.md](../zwischenstand.md), die Sägemaße in [zuschnittliste.md](../zuschnittliste.md), die Schritt-für-Schritt-Anleitung als Webseite in [bauanleitung](../bauanleitung).
 
-**Stand:** Der Entwurf mit 3D-Modell ist fertig, die vier Fragen am Ende des Berichts sind noch offen. Gebaut, gekauft oder an echten Teilen getestet ist nichts.
+**Stand:** Der Schrank ist jetzt 105 cm hoch, damit später zwölf weitere Spuren hineinpassen. Zuschnittliste, Bohrplan, Einkaufsliste und Bauanleitung sind fertig, dazu die Druckdateien für Etappe 1. Gebaut, gekauft oder an echten Teilen getestet ist nichts.
+
+| Etappe | Anleitung | Es fehlt noch |
+|---|---|---|
+| 1 Schrank | vollständig | nichts, Passproben zuerst drucken |
+| 2 Farbwechsler | Einbau vollständig, für den Wechsler selbst gilt die Anleitung von TradRack | Druckdateien der Aufwickler (nach der Testspur), Einstellungen für Klipper und Happy Hare, Senden an den Drucker |
+| 3 Trockner | Einbau vollständig | Schaltplan und Programm für die Heizung, Wert der Thermosicherung |
+| später 24 Spuren | im Modell geprüft | Schritte und Einkauf erst, wenn die zwölf laufen |
 
 ## Auftrag
 
@@ -11,28 +18,32 @@ Zum Weiterarbeiten, auch in einer neuen Claude-Sitzung. Der verständliche Über
 - Eine mehrfarbige Datei geht an Claude, und Claude soll sie so drucken können: slicen, Farben zuordnen, drucken.
 - Nicht an einen Drucker gebunden. Jetzt ist es ein Anycubic Vyper, später vielleicht ein anderer. Dann soll ein kleiner Umbau oder ein längerer Schlauch reichen.
 - Werkzeug: 3D-Drucker, Holz- und Metallwerkstatt, keine CNC-Fräse.
-- Am Ende: komplettes 3D-Modell, Bauanleitung, Materialliste mit Shops und Links. Reihenfolge: erst der Zwischenstand, dann entscheiden, dann die Anleitung.
+- **Entschieden am 28. Dezember:** Korpus aus Baumarkt-Zuschnitten, den Bau übernimmt der Auftraggeber und braucht dafür die Maße. Klipper auf dem Vyper ist in Ordnung, andere Drucker müssen aber auch gehen, und die Platine bleibt unbekannt. Der Drucker steht auf dem Schrank. Nur 12 Spuren, der Schrank soll aber so hoch sein, dass sich die anderen 12 einfach nachrüsten lassen. Material und Bauanleitung kommen als Webseite mit drehbarem 3D-Modell.
+- Am Ende: komplettes 3D-Modell, Bauanleitung, Materialliste mit Shops und Links.
 
 ## Warum der Entwurf so aussieht
 
 | Entscheidung | Grund |
 |---|---|
-| Stahlschrank 100 × 93 × 40 cm | trägt das Gewicht, ist gebraucht billig und wirkt mit Fenstern, Licht und Eiche wie ein Möbel. Die erste Version mit 1,95 m und 100 Plätzen war größer als nötig |
+| Schrank 100 × 60 × 105 cm aus 19-mm-Platten | so breit, dass 12 Rollen in eine Reihe passen; so tief, dass ein Drucker darauf steht; so hoch, dass zwei Reihen mit Aufwicklern und der Trockner übereinander passen. Der frühere Stahlschrank mit 24 Spuren steht noch im Git-Verlauf (`e71c5b9`) |
+| Rohre stecken in Löchern durch beide Seiten | nichts zu schweißen, und zum Einbau des Trockners lassen sie sich herausziehen |
 | Wechsler nach TradRack | ein Antrieb für alle Spuren. Jede weitere Spur kostet nur ein Druckteil, ein Lager, Schrauben und Steckanschlüsse |
 | Aufwickler je Rolle statt eines gemeinsamen Speichers | einfach einzufädeln, kein Motor, passt sich der Rollenbreite an |
-| Nur ein kleiner Kasten wird geheizt | den ganzen Stahlschrank ohne Dämmung auf 45 °C zu halten bräuchte grob 500 W |
-| Netzteil außen | in den Schrank gehen nur 24 V |
-| Klipper mit Happy Hare | unterstützt TradRack mit 24 Fächern, Farbzuordnung und Spoolman |
+| Nur ein kleiner Kasten wird geheizt | den ganzen Schrank warm zu halten braucht viel mehr Leistung, und Spanplatte brennt |
+| Netzteil außen unter dem Boden | in den Schrank gehen nur 24 V |
+| Klipper mit Happy Hare, eigene Steuerung im Wechsler | unterstützt TradRack, Farbzuordnung und Spoolman. Ein anderer Klipper-Drucker braucht nur Schlauch, USB und ein Profil |
 
 ## Maße und Grenzen
 
-- 231 Teile, voll etwa 106 kg. Reihen auf 118, 372 und 634 mm, Wechsler auf 918 mm Höhe, Spurabstand 17 mm.
-- Geladene Rollen 110 bis 205 mm Durchmesser und bis 73 mm breit. Kleinere stoßen auf dem Aufwickler an die Rohre, im Lager gehen sie ab 90 mm. Zwölf je Reihe passen, wenn sie im Schnitt höchstens 69 mm breit sind (die Walzen sind 3,6 mm breiter als die Rolle), sonst elf.
+- Alle Maße stehen nur in `modell/masse.py`. Modell, Tests, Rechnungen und Zuschnittliste lesen sie dort.
+- 216 Teile, voll etwa 123 kg ohne Drucker. Mit 24 Spuren 276 Teile und 127 kg.
+- 34 Rollen: 12 geladen, 12 in der Mitte, 5 unten und 5 im Trockner.
+- Geladene Rollen 110 bis 205 mm Durchmesser und bis 73 mm breit. Kleinere stoßen auf dem Aufwickler an die Rohre, im Lager gehen sie ab 90 mm.
 - Größere Rollen und Rollen mit 2 bis 3 kg passen nicht. TPU nur lagern und trocknen.
-- Strom etwa 160 W von 221 W, wenn alles gleichzeitig läuft (`rechnungen/kippen_und_strom.py`, die Werte der Verbraucher sind geschätzt).
-- 24 Aufwickler drucken: grob 120 bis 300 Stunden und 3,2 bis 4,5 kg Filament (`rechnungen/druckzeit.py`).
-- Ein 90 cm breiter Schrank ergibt 22 geladene Rollen, 4 im Lager und 5 im Trockner, ein 80 cm breiter etwa 20 geladene.
-- Vor dem Zuschneiden den echten Schrank ausmessen. Passteile nur nach echten Maßen, zuerst ein Probestück drucken.
+- Strom etwa 156 W von 221 W, wenn alles gleichzeitig läuft (`rechnungen/kippen_und_strom.py`, die Werte der Verbraucher sind geschätzt).
+- 12 Aufwickler drucken: grob 60 bis 150 Stunden und 1,6 bis 2,3 kg Filament (`rechnungen/druckzeit.py`).
+- Der Vyper ist 457 mm tief, wie weit sein Bett vorn und hinten übersteht, ist nicht bekannt. Vor dem Bestellen messen, es müssen unter 600 mm sein.
+- Passteile nur nach echten Maßen, zuerst ein Probestück drucken.
 
 ## Geprüft
 
@@ -40,40 +51,48 @@ Gerechnet oder simuliert, nichts davon an echten Teilen.
 
 | Was | Ergebnis | Womit |
 |---|---|---|
-| Überschneidungen | keine | 3D Builds, `--check 'no_collisions(sweep: [])'` |
+| Überschneidungen, Türen offen und zu, mit 12 und mit 24 Spuren | keine | 3D Builds, `--check 'no_collisions(sweep: [])'` |
 | Türen und Schlitten | stoßen in den geprüften Stellungen nicht an, dazwischen nicht geprüft | 3D Builds, `--move` |
-| Tragrohr, volle Reihe und eine Rolle mit 300 N abgesetzt | Reserve 1,9 (Ziel 1,5) | 3D Builds, `--test all` |
-| Wandwinkel, 400 N an der offenen Tür | Reserve 2,8 (Ziel 2), ohne Dübel und Wand | 3D Builds, `--test all` |
-| Zugrohr | Reserve 7,3 (Ziel 2) | 3D Builds, `--test all` |
-| Kippen, Schrank leer, Türen offen, 400 N an der Türkante | kippt ohne Wandwinkel; mit ihnen etwa 113 N Zug auf beide zusammen | `rechnungen/kippen_und_strom.py` |
-| Rolle herausnehmen | mindestens 7,1 mm Luft bei 200 mm, 2,1 mm bei 205 mm | `rechnungen/entnahme.py` |
+| Tragrohr, volle Reihe und eine Rolle mit 300 N abgesetzt | Reserve 1,8 (Ziel 1,5), bei weicherem Rohrstahl nur etwa 1,5 | 3D Builds, `--test tragrohr` |
+| Arbeitsplatte, 80 kg setzen sich hart auf die Vorderkante (1600 N) | Reserve 2,06 (Ziel 1,5), biegt sich etwa 3 mm | 3D Builds, `--test arbeitsplatte` |
+| Wandwinkel, 250 N auf einen Winkel | Reserve 2,2 (Ziel 2), ohne Dübel und Wand | 3D Builds, `--test winkel` |
+| Kippen, Türen offen, Last an der Türkante | leer ab 32 kg, voll mit Drucker ab 47 kg. Bei 400 N am leeren Schrank ziehen etwa 41 N an beiden Winkeln zusammen. Die Möbelwinkel zwischen Platte und Korpus sind nicht gerechnet | `rechnungen/kippen_und_strom.py` |
+| Rolle herausnehmen | mindestens 10,5 mm Luft bei 200 mm, 5,5 mm bei 205 mm (mittlere Reihe mit Aufwicklern) | `rechnungen/entnahme.py` |
 | Aufwickler | Rollen von 110 bis 205 mm Durchmesser liegen frei von den Rohren. Eine volle Rolle kippt ab etwa 43 N Zug am Filament, normal sind 1 bis 3 N | `rechnungen/aufwickler.py` |
-| Fenster, 500 N in der Mitte | biegt sich 10 bis 20 mm, Rand wandert 1,2 mm bei 12 mm Auflage, etwa 13 MPa. Die Rechnung endet am Schrittlimit, also nur eine Schätzung | `rechnungen/fenster.py`, auch mit `4 2300 held` |
-| STEP-Datei | öffnet in einem zweiten CAD-Kern, alle 231 Körper gültig | `rechnungen/step_pruefen.py` |
-| Farbkette | 81 und 356 Wechsel ohne Halt, richtige Rollen | [simulation](../mehrfarbig_drucken/simulation/ERGEBNISSE.md) |
+| Fenster, 500 N in der Mitte | biegt sich etwa 19 mm, Rand wandert etwa 0,5 mm bei 10 mm Auflage. Die Rechnung endet am Schrittlimit, also nur eine Schätzung | `rechnungen/fenster.py`, auch mit `4 2300 held` |
+| STEP-Datei | öffnet in einem zweiten CAD-Kern, alle 216 Körper gültig | `rechnungen/step_pruefen.py` |
+| Farbkette mit 12 Fächern | 81 und 356 Wechsel ohne Halt, richtige Rollen | [simulation](../mehrfarbig_drucken/simulation/ERGEBNISSE.md) |
 
-**Nicht geprüft:** saubere Filamentspitzen am Vyper (größtes Risiko), echte Mechanik und Elektronik, Schrauben, Schweißnähte, Dübel, Luftfeuchte, Lautstärke, bemalte Dateien aus Bambu Studio und OrcaSlicer, OBJ mit Farben, das Senden an den Drucker.
+| Druckteile | geschlossen, passen auf 220 × 220 mm, zusammen etwa 38 h und 586 g | `modell/druckteile.py`, PrusaSlicer |
+
+**Nicht geprüft:** saubere Filamentspitzen am Vyper (größtes Risiko), echte Mechanik und Elektronik, Schrauben in der Spanplatte, Dübel, Schwingungen vom Drucker, Luftfeuchte, Lautstärke, bemalte Dateien aus Bambu Studio und OrcaSlicer, OBJ mit Farben, das Senden an den Drucker.
 
 ## Vorgaben für Bauanleitung und Elektrik
 
-- **Kippen:** zuerst an die Wand schrauben, dann von unten nach oben beladen. Der Winkel überbrückt 0 bis 40 mm Fußleiste.
-- **Rahmen:** die zwei Zugrohre sind an Endplatten geschweißt, je vier Schrauben halten sie in den Seitenwangen. Splinte umbiegen, sonst wandern die losen Rohre.
+- **Reihenfolge:** Drucker und Plattendicke messen, erst dann bestellen. Beide Seiten zusammen durchbohren.
+- **Kippen:** zuerst an die Wand schrauben, dann von unten nach oben beladen. Die Winkel sitzen hinter dem Drucker auf der Arbeitsplatte.
+- **Rohre:** außen gedruckte Kappen mit Schraube, sonst wandern sie.
+- **Klipper auf dem Vyper:** Der Weg ist für beide Platinen gleich, deshalb muss man sie nicht kennen. Meldet sich der Drucker nicht, zuerst bei der Firmware „Disable SWD at startup“ versuchen, sonst die Anycubic-Firmware zurückspielen.
 - **Heizung:** höchstens 100 W am Bett-Ausgang der SKR Pico. Bimetallschalter bei etwa 75 °C und eine Thermosicherung, beide unabhängig von der Steuerung. Ein Schalter am Deckel stoppt die Heizung. PIR-Platten halten dauerhaft nur etwa 90 °C aus, deshalb das Hitzeschild aus Blech.
 - **Erstes Trocknen:** Abschalter mit ausgestecktem Lüfter testen, dabeibleiben, Rauchmelder darüber.
 - **Bewegung:** Türkontakte stoppen den Schlitten.
 - **Klemmendes Filament:** der Antrieb kann bis etwa 80 N ziehen und damit eine volle Rolle aus dem Aufwickler heben. Den Motorstrom begrenzen und das im Test mit der einzelnen Spur ausprobieren.
-- **Strom:** das geschlossene Netzteil außen festschnallen, weg von der Abluft des Trockners. Kabel mit Verschraubung durch die Seitenwand, dahinter vier Sicherungen. Keine Flüssigkeiten auf den Schrank stellen.
-- **Fenster:** Scheibe von innen auf ein Gummiprofil legen und klemmen. Blechkanten sind scharf: Handschuhe und Brille.
-- **Alter Schrank:** keinen Feuerschutzschrank nehmen (Asbest), alten Lack nicht trocken schleifen (Blei).
+- **Strom:** das geschlossene Netzteil außen festschnallen, weg von der Abluft des Trockners. Kabel mit gedruckter Tülle durch den Boden, dahinter der Sicherungskasten: 3 A für Licht und Lüfter, 5 A für den Wechsler, 7,5 A für die Heizung. Der Stecker am Netzteil wird abgeschnitten, vorher messen. Keine Flüssigkeiten auf den Schrank stellen.
+- **Thermosicherung:** Eine mit 84 °C hält auf Dauer nur 59 °C aus. Den Wert deshalb erst nach dem beaufsichtigten Probelauf festlegen.
+- **Drucker als Brandquelle:** nicht unbeaufsichtigt drucken, Rauchmelder darüber.
+- **Gleiter:** höchstens 10 mm hinter der Vorderkante, sonst kippt der Schrank leichter.
+- **Fenster:** Scheibe von innen auf Dichtband legen und mit den gedruckten Leisten klemmen.
+- **Spanplatte:** beim Sägen und Bohren absaugen, Staubmaske. Sie brennt, deshalb zählen die Abschalter am Trockner doppelt.
 - **Trockenmittel:** oranges Silikagel ohne Kobalt, die Kassette vor dem Anfassen abkühlen lassen.
-- **Feuchte:** erst eine Woche mit dem Hygrometer messen, dann die Türen aussägen.
+- **Feuchte:** eine Woche mit dem Hygrometer messen, bevor empfindliches Filament hineinkommt.
 
 ## Lastannahmen
 
 | Fall | Annahme |
 |---|---|
-| Voll beladen, über Jahre | 34 Rollen zu 1,25 bis 1,3 kg, dazu 24 Aufwickler |
-| Jemand hängt an der offenen Tür | 400 N nach unten, 45 cm vor der Front; oder 250 N Zug an der Oberkante |
+| Voll beladen, über Jahre | 34 Rollen zu 1,25 bis 1,3 kg, dazu 12 Aufwickler und ein Drucker mit 10 kg |
+| Jemand hängt an der offenen Tür | 400 N nach unten an der Außenkante; oder 250 N Zug an der Oberkante |
+| Jemand setzt sich auf die Arbeitsplatte | 80 kg, doppelt gerechnet: 1600 N |
 | Stoß gegen ein Fenster | 500 N auf 100 × 100 mm |
 | Tür zugeschlagen | 600 N kurz an der Außenkante, etwa 10 000-mal |
 | Rolle hart abgesetzt | 300 N auf einen Rand, dazu 150 N von der Hand |
@@ -84,15 +103,17 @@ Gerechnet oder simuliert, nichts davon an echten Teilen.
 
 ## Bekannte Abweichungen
 
-- Klemmleisten der Fenster: im Modell 3 mm dick, in der Kostentabelle 2 mm. Beim Modell mit allen Einzelteilen festlegen.
+- Klemmleisten der Fenster sind als ein Ring gezeichnet, gebaut werden vier Leisten.
+- Die kleinen Schrauben an Scharnieren, Klemmleisten, Kappen und Griffen sind nicht gezeichnet.
+- Scharniere sind vereinfacht gezeichnet. Bohrmaße mit dem Blatt der gekauften Scharniere vergleichen.
 - Wellen und Kugellager der Aufwickler sind im Modell mit den Druckteilen verschmolzen gezeichnet.
 
 ## Nächste Schritte
 
-1. Antworten auf die vier Fragen im Bericht.
+1. Drucker messen (Bett ganz vorn und ganz hinten), dann Bretter bestellen und den Korpus bauen.
 2. Test am Vyper: je Material 50-mal Spitze formen, 40 cm zurückziehen, neu laden. Die Spitze muss unter 1,85 mm bleiben.
 3. Eine einzelne Spur bauen und 500 Wechsel laufen lassen.
-4. Danach: Modell mit allen Einzelteilen, Bauanleitung, Zuschnittliste, Einkaufsliste mit aktuellen Preisen, Einstellungen für Klipper und Happy Hare, Druckskript mit Bestätigung der Farbzuordnung.
+4. Danach: Druckdateien der Aufwickler, Einstellungen für Klipper und Happy Hare, Druckskript mit Bestätigung der Farbzuordnung, Schaltplan und Programm für die Heizung.
 
 ## Neu erzeugen
 
@@ -105,15 +126,31 @@ python3 -m venv venv && venv/bin/pip install -r werkstatt/requirements.txt
 npm ci --prefix werkstatt/bericht
 (cd werkstatt/bericht && npx playwright install chromium)
 
-# Kostentabelle, danach Bericht als Markdown und PDF
+# Kostentabelle aus der Einkaufsliste (werkstatt/seite/einkauf.py), danach Bericht als Markdown und PDF
 venv/bin/python3 werkstatt/rechnungen/kosten.py
 venv/bin/python3 werkstatt/bericht/bericht.py
 node werkstatt/bericht/pdf.mjs werkstatt/bericht/bericht.html zwischenstand.pdf
 
-# Dateien des Online-Modells aus dem Generator, die Maße stehen oben in werkstatt/modell/gen.py
+# Zuschnittliste und Bohrplan
+venv/bin/python3 werkstatt/bericht/zuschnitt.py
+node werkstatt/bericht/pdf.mjs werkstatt/bericht/zuschnitt.html zuschnittliste.pdf 'Filamentschrank, Zuschnitt und Bohrplan'
+
+# Dateien des Online-Modells aus dem Generator, die Maße stehen in werkstatt/modell/masse.py
 venv/bin/python3 werkstatt/modell/erzeugen.py
+
+# Druckteile als STL, mit Zeiten aus PrusaSlicer
+venv/bin/python3 werkstatt/modell/druckteile.py --zeit
+
+# Bauanleitung: gepacktes 3D-Modell, Bilder der Schritte, Seite, danach im Browser prüfen
+cd werkstatt/seite
+../../venv/bin/python3 modell.py ../bericht/zu.json ../../bauanleitung/modell.json
+node bilder.mjs ../../bauanleitung/bilder
+../../venv/bin/python3 seite.py
+node ansehen.mjs /tmp 1280:light 390:light
 ```
 
 - **Online-Modell:** Es ist ein privates Artefakt vom Typ „3D Builds“ mit dem Titel „Filamentschrank mit Farbwechsler“. Dessen Kommandozeilen-Werkzeug gehört nicht hierher. `erzeugen.py --bauen` nutzt es, wenn die Variable `CAD` darauf zeigt. Es schreibt auch die STEP-Datei (`--step`).
+- **24 Spuren:** `AUSBAU=24` vor `gen.py` setzen, dann entsteht der volle Ausbau.
+- **Bauanleitung:** Worte der Schritte in `seite/anleitung.py`, Preise und Links in `seite/einkauf.py`, Teile und Blickwinkel je Schritt in `../bauanleitung/schritte.js`. Die Seite ist als privates Artefakt „Filamentschrank zum Selberbauen“ online. Ihre Links auf die Druckdateien zeigen auf den Arbeitszweig (`DATEIEN` in `seite.py`), nach dem Übernehmen in `main` umstellen.
 - **Bilder:** mit dem gleichen Werkzeug `offen.json` und `zu.json` nach `werkstatt/bericht/` schreiben (`--built`, für `zu.json` zusätzlich `--pose door_l=0deg,door_r=0deg`). Dann dort `../../venv/bin/python3 daten.py`, `node rendern.mjs abend 1.3 40` (ebenso `tag` und `offen`) und `../../venv/bin/python3 nummern.py`.
 - **Schrift:** Bericht und Nummern nutzen Inter. Ohne diese Schrift sieht das PDF etwas anders aus.

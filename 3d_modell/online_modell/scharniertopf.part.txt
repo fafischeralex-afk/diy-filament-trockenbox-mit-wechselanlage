@@ -1,0 +1,10 @@
+partdown 3
+part "Scharnier, Topf" {
+  material "Mild steel" (density: 3000 kg/m3, modulus: 200 GPa, yield: 235 MPa)
+  color "#c9ced2"
+  bought
+  designation "Topfscharnier 35 mm, 110 Grad, Eckanschlag, mit Dämpfung und Kreuzplatte"
+  sketch cup_plan on xy(-12.4 mm) { cup = circle(d: 34.9 mm) }
+  cup = extrude(cup_plan, 12.3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
