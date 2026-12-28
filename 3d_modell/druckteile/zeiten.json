@@ -33,5 +33,15 @@
   "stueck": 2,
   "stunden": 0.64,
   "gramm": 9
+ },
+ "probe_schlauch": {
+  "stueck": 1,
+  "stunden": 0.48,
+  "gramm": 8
+ },
+ "schlauchstutzen": {
+  "stueck": 4,
+  "stunden": 3.41,
+  "gramm": 55
  }
 }

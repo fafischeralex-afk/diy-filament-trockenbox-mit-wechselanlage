@@ -20,9 +20,9 @@
 <nav class="leiste" aria-label="Abschnitte"><div><a href="#ansehen">Ansehen</a><a href="#innen">Innen</a><a href="#kosten">Kosten</a><a href="#einkaufen">Einkaufen</a><a href="#zuschneiden">Zuschneiden</a><a href="#drucken">Drucken</a><a href="#strom">Strom</a><a href="#zusammenbauen">Zusammenbauen</a><a href="#einrichten">Einrichten</a><a href="#offen">Geprüft und offen</a></div></nav>
 <main>
 <section class="auftakt">
-  <p class="gross">Du baust ihn in drei Etappen, und nach jeder ist er benutzbar. Die erste ist ein Möbelstück aus dem Baumarkt für rund {{S1}}. Wechsler und Trockner kommen später dazu, ohne neue Bretter.</p>
+  <p class="gross">Du baust ihn in drei Etappen, und nach jeder ist er benutzbar. Die erste ist der Schrank aus Baumarkt-Brettern samt Trockengerät für rund {{S1}}. Wechsler und Heizkasten kommen später dazu, ohne neue Bretter.</p>
   <dl class="daten">
-    <div><dt>Größe</dt><dd>{{TOPW}} × {{TOPD}} × {{H}} cm</dd></div>
+    <div><dt>Größe</dt><dd>{{TOPW}} × {{TOPD}} × {{H}} cm, rechts daneben 60 cm für das Trockengerät</dd></div>
     <div><dt>Platz</dt><dd>34 Rollen, 24 davon am Wechsler</dd></div>
     <div><dt>Rollen</dt><dd>bis 205 mm Durchmesser und 73 mm Breite</dd></div>
     <div><dt>Gewicht</dt><dd>voll etwa 125 kg, ohne Drucker</dd></div>
@@ -52,17 +52,17 @@
 <section id="kosten">
   <h2>Das kostet er</h2>
   <div class="rollt"><table class="kosten"><thead><tr><th>Etappe</th><th>Danach hast du</th><th>Material</th></tr></thead><tbody>
-    <tr><th scope="row">1. Schrank</th><td>dichtes Lager mit Licht, Drucker obendrauf</td><td>{{S1}}</td></tr>
+    <tr><th scope="row">1. Schrank</th><td>trockenes Lager mit Licht, Drucker obendrauf</td><td>{{S1}}</td></tr>
     <tr><th scope="row">2. Farbwechsler</th><td>bis zu 24 Farben oder Materialien, ohne eine Rolle anzufassen</td><td>{{S2}}</td></tr>
     <tr><th scope="row">3. Trockner</th><td>fünf Rollen auf einmal trocknen</td><td>{{S3}}</td></tr>
     <tr class="summe"><th scope="row">Zusammen</th><td></td><td>{{SG}}</td></tr>
-    <tr><th scope="row">Noch offen</th><td>trockene Luft im ganzen Schrank, ohne Silikagel</td><td>kommt dazu</td></tr>
   </tbody></table></div>
   <p>Versand ist drin, Werkzeug nicht. Hast du Schrauben, Filament, Klemmen, Kabelschuhe, Rauchmelder und ein Kaltgerätekabel schon da, kostet Etappe 1 etwa {{E1SPAR}}. Preise vom {{PREISE}}, aus Suchergebnissen abgelesen. Wo „ca.“ steht, habe ich geschätzt.</p>
   <h3>So bestellst du</h3>
   <ol class="folge">
     <li><b>Drucker messen.</b> Schieb das Bett ganz nach hinten und ganz nach vorn. Von der hintersten bis zur vordersten Stelle, mit Kabeln, müssen es unter 600 mm sein.</li>
     <li><b>Platten ansehen.</b> Alle Maße gelten für genau 19 mm. Hat dein Markt nur 18, sag mir Bescheid, dann rechne ich um.</li>
+    <li><b>Trockengerät gleich mitbestellen.</b> Es hat eine lange Lieferzeit. Ob es den großen Schrank trocken hält, zeigt der Versuch in Schritt 11, bis dahin bleibt es unverändert.</li>
     <li><b>Nur Etappe 1 bestellen.</b> Von Etappe 2 kaufst du zuerst, was du für eine einzige Testspur brauchst.</li>
   </ol>
 </section>
@@ -112,7 +112,7 @@
 
 <section id="strom">
   <h2>Strom und Kabel</h2>
-  <p>230 Volt bleiben im geschlossenen Netzteil unter dem Schrank. Drinnen gibt es nur 24 Volt, und jeder Zweig hat seine eigene Sicherung. Läuft alles gleichzeitig, sind es rechnerisch 154 von 221 Watt.</p>
+  <p>230 Volt bleiben im geschlossenen Netzteil unter dem Schrank und im Trockengerät daneben. Drinnen gibt es nur 24 Volt, und jeder Zweig hat seine eigene Sicherung. Läuft alles gleichzeitig, sind es rechnerisch 156 von 221 Watt.</p>
   <figure class="rollt">{{STROM}}</figure>
   <ul class="zeichen"><li><i class="dick"></i>2,5 mm²</li><li><i class="mittel"></i>1,5 mm²</li><li><i class="duenn"></i>0,75 mm²</li><li><i class="daten"></i>Steuerleitung</li><li><i class="feld e2"></i>ab Etappe 2</li><li><i class="feld e3"></i>ab Etappe 3</li></ul>
   <div class="rollt"><table><thead><tr><th>Stecker vom Netzteil</th><th>Stift</th><th>gemessen</th></tr></thead><tbody><tr><th scope="row">Plus</th><td>1 und 4</td><td>24 V gegen Minus</td></tr><tr><th scope="row">Minus</th><td>2 und 3</td><td>0 V</td></tr></tbody></table></div>
@@ -174,7 +174,7 @@ MMU_SOAKTEST_LOAD_SEQUENCE LOOP=10</code></pre></li>
     <li>Ob Scharniere, Kappen und Klemmleisten passen. Dafür sind die Proben da.</li>
     <li>Ob Scharniere und Magnete die Dichtung rundum andrücken.</li>
     <li>Wie viel die sechs kleinen Winkel unter der Arbeitsplatte halten. Gerechnet habe ich sie nicht, und über sie hängt der Schrank an der Wand.</li>
-    <li>Womit die Luft im Schrank trocken bleibt. Silikagel ist gestrichen, der Ersatz steht noch nicht fest.</li>
+    <li>Ob das Trockengerät den Schrank trocken hält. Gebaut ist es für etwa 50 Liter, der Schrank hat rund 450. Dafür ist der Versuch in Schritt 11 da.</li>
     <li>Wie dicht und wie laut der Schrank ist.</li>
     <li>Wie gut die Wandwinkel in deiner Wand und in der Spanplatte halten.</li>
     <li>Welche Temperatur die Heizung bei stehendem Lüfter erreicht.</li>

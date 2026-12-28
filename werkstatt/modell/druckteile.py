@@ -43,9 +43,16 @@ lehre = box(-30, 30, 0, PLATE_Y + 12, 0, 4) + box(-30, 30, -4, 0, 0, 14)
 for x in (-16, 16): lehre -= cyl(x, PLATE_Y, -1, 9, 3)
 lehre -= Pos(0, PLATE_Y + 12, 2) * Rot(0, 0, 45) * Box(5, 5, 6)                              # notch: middle of the hinge
 
+# ---------- hose port, and a test piece for the inside of the bought hose ----------
+stutzen = cyl(0, 0, 0, 4, 60) + cyl(0, 0, 4, 4 + PORT_L, PORT_D) - cyl(0, 0, -1, 40, PORT_BORE)
+for x, y in ((25, 0), (0, 25), (-25, 0), (0, -25)): stutzen -= cyl(x, y, -1, 9, 3.5) + cone(x, y, 2.3, 4.01, 3.5, 6.9)
+PROBE = (32.6, 31.8, 31)                         # three steps, thickest one at the bottom
+probe_schlauch = cyl(0, 0, 0, 10, PROBE[0]) + cyl(0, 0, 10, 20, PROBE[1]) + cyl(0, 0, 20, 30, PROBE[2]) - cyl(0, 0, -1, 40, PORT_BORE)
+
 PARTS = {  # file: shape, pieces
  'probe_klemmleiste': (strip(40, (20,)), 1), 'bohrlehre_scharnierplatte': (lehre, 1), 'rohrkappe': (kappe, 12), 'klemmleiste_quer_a': (quer, 4), 'klemmleiste_quer_b': (mirror(quer, Plane.YZ), 4),
- 'klemmleiste_hoch': (strip(UP, (25, UP - 25)), 12), 'kabeltuelle_haelfte': (grommet(), 2)}
+ 'klemmleiste_hoch': (strip(UP, (25, UP - 25)), 12), 'kabeltuelle_haelfte': (grommet(), 2),
+ 'probe_schlauch': (probe_schlauch, 1), 'schlauchstutzen': (stutzen, 4)}
 
 BASE = {'nozzle-diameter': .4, 'filament-diameter': 1.75, 'filament-density': 1.27, 'bed-shape': '0x0,220x0,220x220,0x220', 'gcode-flavor': 'klipper', 'layer-height': .2, 'first-layer-height': .25, 'extrusion-width': .45,
         'external-perimeter-speed': 40, 'small-perimeter-speed': 40, 'top-solid-infill-speed': 40, 'gap-fill-speed': 40, 'perimeter-speed': 60, 'solid-infill-speed': 60, 'infill-speed': 60, 'travel-speed': 150, 'bridge-speed': 40,

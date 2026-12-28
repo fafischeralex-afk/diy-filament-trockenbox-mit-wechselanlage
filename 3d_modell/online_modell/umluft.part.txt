@@ -1,0 +1,13 @@
+partdown 3
+part "Umluftlüfter" {
+  // Drückt Schrankluft durch den oberen Schlauch in das Trockengerät, durch den unteren kommt sie zurück
+  material "ABS"
+  color "#1d1f21"
+  bought
+  designation "Lüfter 40 × 40 × 10 mm, 24 V, leise"
+  sketch frame_plan on xy(0.06 mm) { ring = rect(40 mm, 40 mm, corner: 3 mm) - circle(d: 38 mm) }
+  ring = extrude(frame_plan, 10 mm)
+  sketch hub_plan on xy(2 mm) { hub = circle(d: 22 mm) + rect(39 mm, 3 mm) + rect(3 mm, 39 mm) }
+  hub = extrude(hub_plan, 7 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

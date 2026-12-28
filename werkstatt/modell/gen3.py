@@ -277,6 +277,74 @@ part "Durchführung" {
   cable_hole = hole(flange.top, at: [0, -5 mm], d: 7 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }''')
+# ---------- drying unit beside the cabinet ----------
+w('stutzen.part', f'''
+partdown 3
+part "Schlauchstutzen" {{
+  // Vier gleiche: zwei außen am Schrank, zwei am Trockengerät; der Schlauch wird aufgesteckt und mit einem Kabelbinder gehalten
+  material "PETG"
+  color "#e8622a"
+  made by print(walls: 3, infill: 20)
+  sketch flange_plan on xy(0.06 mm) {{ flange = circle(d: 60 mm) - circle(d: {PORT_BORE} mm) }}
+  flange = extrude(flange_plan, 4 mm)
+  sketch neck_plan on xy(4.06 mm) {{ neck = circle(d: {PORT_D} mm) - circle(d: {PORT_BORE} mm) }}
+  neck = extrude(neck_plan, {PORT_L} mm)
+  screws = hole(flange.top, at: [[25 mm, 0], [0, 25 mm], [-25 mm, 0], [0, -25 mm]], d: 3.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}}''')
+w('luftschlauch.part', f'''
+partdown 3
+part "Luftschlauch" {{
+  // Kurz und gerade, damit er nicht knickt
+  // rough: ohne Spirale gezeichnet
+  material "PVC" (density: 1300 kg/m3)
+  color "#9aa1a6"
+  bought
+  designation "Absaugschlauch 32 mm innen, leicht"
+  sketch ring_plan on xy(4.2 mm) {{ ring = circle(d: {HOSE_OD} mm) - circle(d: {HOSE_ID} mm) }}
+  tube = extrude(ring_plan, {AIR_GAP - 8.4:g} mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}}''')
+w('umluft.part', '''
+partdown 3
+part "Umluftlüfter" {
+  // Drückt Schrankluft durch den oberen Schlauch in das Trockengerät, durch den unteren kommt sie zurück
+  material "ABS"
+  color "#1d1f21"
+  bought
+  designation "Lüfter 40 × 40 × 10 mm, 24 V, leise"
+  sketch frame_plan on xy(0.06 mm) { ring = rect(40 mm, 40 mm, corner: 3 mm) - circle(d: 38 mm) }
+  ring = extrude(frame_plan, 10 mm)
+  sketch hub_plan on xy(2 mm) { hub = circle(d: 22 mm) + rect(39 mm, 3 mm) + rect(3 mm, 39 mm) }
+  hub = extrude(hub_plan, 7 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}''')
+uw, ud, uh = UNIT
+w('trockengeraet.part', f'''
+partdown 3
+part "Trockengerät" {{
+  // Platzhalter mit den Außenmaßen des SUNLU FilaDC i10; bindet Feuchte in einem fest eingebauten Molekularsieb und bläst den Dampf ins Zimmer
+  // rough: Aussehen, Gewicht und Lage der zwei Löcher sind angenommen, die Löcher erst nach einem Foto vom echten Gerät festlegen
+  material "ABS"
+  color "#d9dcdd"
+  mass 9 kg
+  bought
+  designation "SUNLU FilaDC i10"
+  sketch body_plan on xy(8 mm) {{ body = rect({uw} mm, {ud - 12} mm, center: [{uw / 2} mm, {12 + (ud - 12) / 2} mm], corner: 14 mm) }}
+  body = extrude(body_plan, {uh - 8} mm)
+  sketch feet_plan on xy {{ feet = circle(d: 26 mm, center: [40 mm, 50 mm]) + circle(d: 26 mm, center: [{uw - 40} mm, 50 mm]) + circle(d: 26 mm, center: [40 mm, {ud - 40} mm]) + circle(d: 26 mm, center: [{uw - 40} mm, {ud - 40} mm]) }}
+  feet = extrude(feet_plan, 9 mm)
+  // Glastür vorn
+  sketch door_plan on xz(-13 mm) {{ door = rect({uw - 26} mm, {uh - 96} mm, center: [{uw / 2} mm, {(uh - 96) / 2 + 22} mm], corner: 10 mm) }}
+  door = extrude(door_plan, 13 mm)
+  sketch panel_plan on xz(-13 mm) {{ panel = rect(120 mm, 34 mm, center: [{uw / 2} mm, {uh - 40} mm], corner: 5 mm) }}
+  panel = extrude(panel_plan, 5 mm)
+  color door "#23282c"
+  color panel "#23282c"
+  color feet "#23282c"
+  air_holes = hole(body.left, at: [{', '.join(f'[{-(AIR_Y - UNIT_Y)} mm, {z} mm]' for z in AIR_Z)}], d: 35 mm, depth: 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}}''')
 # ---------- main assembly ----------
 def fr(name, x, y, z, zx='[0, 0, 1]', xx='[1, 0, 0]'): return f'  frame {name} = place(origin: [{x:g} mm, {y:g} mm, {z:g} mm], z: {zx}, x: {xx})'
 def fix(n, a, b): return f'  joint {n} = fixed({a}, {b}, same_way: true)'
@@ -336,5 +404,9 @@ put('dryer', 'trockner.part', DRYER); put('dryer_lid', 'trocknerdeckel.part', (d
 put('shield', 'hitzeschild.part', (dx + 215, dy + 212, dz + 30)); put('heater', 'heizer.part', (dx + 152, dy + 220, dz + 31.06)); put('vents', 'abluft.part', 'side_left.vents[0]', 'side_left.vents[1]')
 zl = ROWS['lager'][1]
 for i, k in enumerate(["natur", "tuerkis", "schwarz", "bernstein", "weiss"]): put(f'drying_{i+1}', f'rolle_{k}.part', (dx + 20 + 78 * (i + .5), Y0, zl + rise(100, R_TUBE), '[1, 0, 0]', '[0, 0, 1]'), port='axle')
+group('Trockengerät rechts daneben')
+ux = W / 2 + AIR_GAP; TO_R, TO_L = ('[1, 0, 0]', '[0, 1, 0]'), ('[-1, 0, 0]', '[0, 1, 0]')
+put('air_unit', 'trockengeraet.part', (ux, UNIT_Y, 0)); put('air_ports', 'stutzen.part', 'side_right.air[0]', 'side_right.air[1]', *[(ux, AIR_Y, z, *TO_L) for z in AIR_Z])
+put('air_hoses', 'luftschlauch.part', *[(W / 2, AIR_Y, z, *TO_R) for z in AIR_Z]); put('air_fan', 'umluft.part', (BAY / 2, AIR_Y, AIR_Z[1], *TO_L))
 M_ = ['partdown 3', 'assembly "Filamentschrank mit Farbwechsler" {'] + uses + [''] + joints + ['  pose geschlossen = [door_l: 0 deg, door_r: 0 deg]', '}']
 w('main.asm', '\n'.join(M_))

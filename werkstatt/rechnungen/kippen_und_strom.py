@@ -27,5 +27,5 @@ for name, items in (('empty', parts), ('empty with printer', parts + printer), (
         line += f'; {force} N: ' + (f'needs {turn / m(M.H):.0f} N from the wall brackets' if turn > 0 else 'stands')
     line += f'; push at the front edge of the worktop tips from {hold(items) / m(M.H):.0f} N pulled forward (doors closed)'
     print(line)
-load = {'heater': 100, 'LED strip, 2.2 m at 10 W/m': 22, 'two motors': 20, 'fans of the dryer': 6, 'board and sensors': 6}
+load = {'heater': 100, 'LED strip, 2.2 m at 10 W/m': 22, 'two motors': 20, 'fans of the dryer': 6, 'fan to the drying unit': 2, 'board and sensors': 6}
 print(f'24 V load, everything on at once: {sum(load.values()):.0f} W of 221 W (' + ', '.join(f'{k} {v:g}' for k, v in load.items()) + ')')

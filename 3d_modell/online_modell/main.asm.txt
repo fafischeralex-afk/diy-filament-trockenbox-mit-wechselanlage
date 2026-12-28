@@ -92,6 +92,11 @@ assembly "Filamentschrank mit Farbwechsler" {
   use drying_3 = part("rolle_schwarz.part")
   use drying_4 = part("rolle_bernstein.part")
   use drying_5 = part("rolle_weiss.part")
+  // Trockengerät rechts daneben
+  use air_unit = part("trockengeraet.part")
+  use air_ports = part("stutzen.part", copies: 4)
+  use air_hoses = part("luftschlauch.part", copies: 2)
+  use air_fan = part("umluft.part")
 
   frame side_left_at_1 = place(origin: [-486 mm, 0 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0])
   joint side_left_joint_1 = fixed(side_left_at_1, side_left.seat, same_way: true)
@@ -300,5 +305,19 @@ assembly "Filamentschrank mit Farbwechsler" {
   joint drying_4_joint_1 = fixed(drying_4_at_1, drying_4.axle, same_way: true)
   frame drying_5_at_1 = place(origin: [-74 mm, 146 mm, 222.429 mm], z: [1, 0, 0], x: [0, 0, 1])
   joint drying_5_joint_1 = fixed(drying_5_at_1, drying_5.axle, same_way: true)
+  frame air_unit_at_1 = place(origin: [636 mm, 232 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint air_unit_joint_1 = fixed(air_unit_at_1, air_unit.seat, same_way: true)
+  joint air_ports_joint_1 = fixed(side_right.air[0], air_ports[0].seat, same_way: true)
+  joint air_ports_joint_2 = fixed(side_right.air[1], air_ports[1].seat, same_way: true)
+  frame air_ports_at_3 = place(origin: [636 mm, 400 mm, 150 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint air_ports_joint_3 = fixed(air_ports_at_3, air_ports[2].seat, same_way: true)
+  frame air_ports_at_4 = place(origin: [636 mm, 400 mm, 420 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint air_ports_joint_4 = fixed(air_ports_at_4, air_ports[3].seat, same_way: true)
+  frame air_hoses_at_1 = place(origin: [486 mm, 400 mm, 150 mm], z: [1, 0, 0], x: [0, 1, 0])
+  joint air_hoses_joint_1 = fixed(air_hoses_at_1, air_hoses[0].seat, same_way: true)
+  frame air_hoses_at_2 = place(origin: [486 mm, 400 mm, 420 mm], z: [1, 0, 0], x: [0, 1, 0])
+  joint air_hoses_joint_2 = fixed(air_hoses_at_2, air_hoses[1].seat, same_way: true)
+  frame air_fan_at_1 = place(origin: [467 mm, 400 mm, 420 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint air_fan_joint_1 = fixed(air_fan_at_1, air_fan.seat, same_way: true)
   pose geschlossen = [door_l: 0 deg, door_r: 0 deg]
 }

@@ -6,7 +6,7 @@ Alles in Millimetern. Fertig ist der Schrank 1000 breit, 600 tief und 1050 hoch,
 
 - **Drucker messen:** Bett ganz nach hinten und ganz nach vorn schieben. Von der hintersten bis zur vordersten Stelle, mit Kabeln, müssen es unter 600 sein.
 - **Plattendicke:** Die Maße gelten nur für 19 mm. Bei 18 mm sag mir Bescheid, dann rechne ich um.
-- **Standort:** links 100 Luft lassen, dort atmet der Trockner. Die Rohre schiebst du von der Seite ein, dafür brauchst du einmal gut 1 m Platz.
+- **Standort:** links 100 Luft lassen, dort atmet der Trockner. Rechts etwa 600 für das Trockengerät. Die Rohre schiebst du von der Seite ein, dafür brauchst du einmal gut 1 m Platz.
 
 ## Für die Säge im Baumarkt
 
@@ -39,7 +39,7 @@ Die Klemmleisten für die Scheiben kommen aus dem 3D-Drucker, die Dateien liegen
 
 ![Bohrplan der Seiten](bilder/bohrplan_seite.svg)
 
-Gezeichnet ist die linke Seite von innen, das ist zugleich die rechte von außen. Beide Seiten mit den Innenflächen aufeinanderlegen, Vorder- und Unterkanten bündig, festklemmen und zusammen durchbohren, dann fluchten die Rohre. Ein Restbrett darunter verhindert Ausrisse. L1 und L2 kommen nur in die linke Seite, und erst dann, wenn du den Trockner einbaust: Vorher wären es zwei offene Löcher. Miss vorher den Außendurchmesser deiner Rohre: Sie müssen sich durch 22 schieben lassen.
+Gezeichnet ist die linke Seite von innen, das ist zugleich die rechte von außen. Beide Seiten mit den Innenflächen aufeinanderlegen, Vorder- und Unterkanten bündig, festklemmen und zusammen durchbohren, dann fluchten die Rohre. Ein Restbrett darunter verhindert Ausrisse. L1 und L2 kommen nur in die linke Seite, und erst dann, wenn du den Trockner einbaust: Vorher wären es zwei offene Löcher. H1 und H2 kommen nur in die rechte Seite, wenn das Trockengerät da ist. Miss vorher den Außendurchmesser deiner Rohre: Sie müssen sich durch 22 schieben lassen.
 
 | Loch | Durchmesser | von der Vorderkante | von unten | wo | wofür |
 |---|---|---|---|---|---|
@@ -56,6 +56,8 @@ Gezeichnet ist die linke Seite von innen, das ist zugleich die rechte von außen
 | S5 | 7 | 9,5 | 987 | beide Seiten | Schraube in die Querleiste |
 | L1 | 35 | 296 | 152 | nur links | Luft für den Trockner |
 | L2 | 35 | 296 | 292 | nur links | Luft für den Trockner |
+| H1 | 35 | 376 | 150 | nur rechts | Schlauch zum Trockengerät |
+| H2 | 35 | 376 | 420 | nur rechts | Schlauch zum Trockengerät |
 
 ## Türen
 

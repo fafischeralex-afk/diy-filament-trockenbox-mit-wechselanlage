@@ -56,6 +56,10 @@ LANES = PLACES if FULL else 12             # lanes 1 to 12 belong to the top row
 XL0, YC = -104, 178                        # lane 1 axis
 OUTLET = (370, 110)                        # hole in the worktop: x, y
 VENTS_Y, VENTS_Z = 320, (152, 292)         # dryer air through the left side board
+AIR_Y, AIR_Z = 400, (150, 420)             # two hoses to the drying unit beside the cabinet, through the right side board: dry air in below, cabinet air out above
+AIR_GAP, UNIT = 150, (395, 300, 508)       # free length of the hoses; drying unit: width, depth, height as stated by the maker
+UNIT_Y = 232                               # its front edge, 60 mm stay free behind it
+HOSE_ID, HOSE_OD, PORT_D, PORT_BORE, PORT_L = 32, 38, 31.8, 27, 26      # hose and the printed port it is pushed on
 DRYER = (-445, 44, 80)                     # lower left front corner of the dryer box
 GLAND = (-440, 489)                        # 24 V cable through the floor board; the straps of the power supply need 11 mm to the back edge of that board
 

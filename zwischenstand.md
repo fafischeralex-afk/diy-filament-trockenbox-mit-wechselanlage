@@ -8,11 +8,11 @@
 
 | | |
 |---|---|
-| Maße | 100 cm breit, 60 cm tief, 105 cm hoch, der Drucker kommt obendrauf |
+| Maße | 100 cm breit, 60 cm tief, 105 cm hoch, der Drucker kommt obendrauf, rechts daneben 60 cm für das Trockengerät |
 | Plätze | 34 Rollen: 24 geladen, 5 im Trockner, 5 im Lager |
 | Rollengröße | geladen 110 bis 205 mm Durchmesser und bis 73 mm breit |
-| Gewicht | voll etwa 125 kg, dazu der Drucker |
-| Kosten | etwa 1110 € in drei Etappen, dazu das Trocknen der Schrankluft (noch offen) |
+| Gewicht | voll etwa 125 kg, dazu Drucker und Trockengerät |
+| Kosten | etwa 1340 € in drei Etappen, das Trockengerät ist dabei |
 | 3D-Modell | `3d_modell/filamentschrank.step`, öffnet zum Beispiel in Fusion oder FreeCAD |
 
 ## So funktioniert es
@@ -28,18 +28,25 @@
 7. **Mittlere Reihe:** Spuren 13 bis 24, genauso eingefädelt.
 8. **Licht** an beiden Seiten und oben.
 9. **Wandwinkel** gegen Kippen.
+10. **Trockengerät:** hält die Luft im ganzen Schrank trocken, über zwei kurze Schläuche in der rechten Seite.
 
-Das Netzteil sitzt außen unter dem Boden, in den Schrank gehen nur 24 Volt.
+Netzteil und Trockengerät sitzen außen, in den Schrank gehen nur 24 Volt.
 
 Die Technik ist nicht neu erfunden. Es gibt Baupläne, die du privat nachbauen darfst: Wechsler nach [TradRack](https://github.com/Annex-Engineering/TradRack), Aufwickler nach [Filamentalist](https://github.com/Enraged-Rabbit-Community/ERCF_v2/tree/master/Recommended_Options/Filamentalist_Rewinder), Steuerung mit [Happy Hare](https://github.com/moggieuk/Happy-Hare).
 
 ## Trockene Luft
 
-Silikagel ist gestrichen, es soll nichts in den Schrank, was Wasser sammelt oder auslaufen kann. Der Ersatz steht noch nicht fest. Diese Wege habe ich verglichen:
+Silikagel ist gestrichen, es soll nichts in den Schrank, was Wasser sammelt oder auslaufen kann. Dafür steht rechts neben dem Schrank ein Gerät, das sich selbst trocknet: der [SUNLU FilaDC i10](https://www.welectron.com/sunlu-filadc-i10-filament-dehumidifying-cabinet). Er bindet Feuchte in einem fest eingebauten Molekularsieb, heizt es regelmäßig aus und bläst den Dampf ins Zimmer. Einen Wassertank hat er nicht.
+
+- **Anschluss:** zwei gerade Schläuche mit 32 mm, je 15 cm lang, und ein kleiner 24-V-Lüfter. Wasserdampf verteilt sich im Schrank gerechnet in ein bis zwei Stunden von selbst, deshalb reicht das.
+- **Unsicher:** Gebaut ist er für 10 Rollen und etwa 50 Liter, der Schrank hat rund 450. Durch Undichtigkeiten kommen geschätzt 1 bis 8 g Wasser am Tag herein. Mehr steckt in den Platten: Sie wiegen etwa 45 kg, und jedes Prozent Feuchte, das sie abgeben, ist knapp ein halber Liter. Das kann Wochen dauern.
+- **Deshalb zuerst ein Versuch:** Das Gerät bleibt ganz, die Schläuche stecken in einer Pappe vor der offenen Gerätetür. Erst wenn der Schrank unter 30 % kommt, wird es angebohrt.
+- **Bestellen:** Die Lieferzeit liegt bei etwa drei Monaten.
+
+Verworfen habe ich:
 
 - **Trockner kurz vor dem Drucker:** reicht nicht. Das Wasser steckt im Filament und braucht gerechnet etwa 1,5 bis 15 Stunden nach draußen. Bei normalem Tempo müssten grob 10 bis 100 m Filament im Trockner liegen, ein Meter holt nur 10 bis 30 % heraus.
-- **Membran, die Feuchte elektrisch nach außen bringt:** ohne Wasser und ohne Kugeln, aber schwach. Das passende Modell [Rosahl M-3J1R](https://www.chip45.com/prod/rosahl-m-3j1r-mikro-entfeuchtungsmembran?lang=de) kostet 164,95 € und schafft laut Anbieter 500 Liter bis 50 % Luftfeuchte oder 250 Liter bis 35 %. Der Schrank hat rund 480 Liter.
-- **Gerät, das sich selbst trocknet:** Der [SUNLU FilaDC i10](https://de.store.sunlu.com/en/products/filament-entfeuchtungsschrank-filadc-i10) bindet Feuchte in einem fest eingebauten Molekularsieb, heizt es regelmäßig aus und bläst den Dampf ins Zimmer. Er hat keinen Wassertank. Gebaut ist er für 10 Rollen und etwa 50 Liter. Ob er über zwei Schläuche auch den Schrank trocken hält, müsste ein Versuch zeigen.
+- **Membran, die Feuchte elektrisch nach außen bringt:** ohne Wasser und ohne Kugeln, aber schwach. Das passende Modell [Rosahl M-3J1R](https://www.chip45.com/prod/rosahl-m-3j1r-mikro-entfeuchtungsmembran?lang=de) kostet 164,95 € und schafft laut Anbieter 500 Liter bis 50 % Luftfeuchte oder 250 Liter bis 35 %. Der Schrank hat rund 450 Liter.
 
 ## Drucker
 
@@ -91,6 +98,7 @@ Preise vom 28. Dezember 2026 aus Suchergebnissen. Wo „ca.“ steht, habe ich g
 | Flachsicherungen 3, 5 und 7,5 A | ca. 5,00 | Amazon |
 | [Kabel 2 × 2,5 mm², Kupfer, 10 m](https://www.amazon.de/dp/B01LFA7MHM) | 19,99 | Amazon |
 | Kabel 2 × 0,75 mm², Kupfer, 10 m | ca. 8,00 | Amazon |
+| Lüfter 40 × 40 × 10 mm, 24 V, leise | ca. 6,00 | Amazon |
 | [Klemmen WAGO 221-413, 12 Stück](https://preisvergleich.heise.de/wago-compact-verbindungsklemme-3-leiter-221-413-a2517028.html?hloc=at) | 12,26 | Amazon |
 | [Hygrometer, 4 Stück](https://www.amazon.de/dp/B0D56LD4L6) | 7,99 | Amazon |
 | PETG schwarz, 1 kg | ca. 18,00 | Amazon |
@@ -101,7 +109,9 @@ Preise vom 28. Dezember 2026 aus Suchergebnissen. Wo „ca.“ steht, habe ich g
 | Versand | ca. 15,00 | stahl-shop24 |
 | [2 Scheiben Polycarbonat klar, 4 mm, 373 × 563 mm](https://www.ws-onlineshop.de/polycarbonatplatte-4mm-farblos-klar.html) | 20,48 | ws-onlineshop |
 | Versand | ca. 8,00 | ws-onlineshop |
-| **Summe** | **ca. 600** | |
+| [SUNLU FilaDC i10](https://www.welectron.com/sunlu-filadc-i10-filament-dehumidifying-cabinet) | 199,00 | Trockengerät |
+| [Absaugschlauch 32 mm innen, leicht, 2 m](https://www.kaufland.de/product/459516568/) | 17,56 | Trockengerät |
+| **Summe** | **ca. 830** | |
 
 | Etappe 2: Farbwechsler und 24 Aufwickler | € | Shop |
 |---|---|---|
@@ -135,13 +145,13 @@ Preise vom 28. Dezember 2026 aus Suchergebnissen. Wo „ca.“ steht, habe ich g
 | Versand | ca. 4,00 | Amazon und eBay |
 | **Summe** | **ca. 70** | |
 
-**Etappe 1 bis 3 zusammen: etwa 1110 €.** Nicht eingerechnet sind das Trocknen der Schrankluft, Werkzeug und der Rechner für Klipper (Raspberry Pi oder Mini-PC). Zum Vergleich: Ein fertiges Gerät für 4 Rollen kostet [259 €](https://eu.anycubic.com/products/ace-pro), sechs davon für 24 Rollen also rund 1550 €, ohne Schrank und Lager.
+**Etappe 1 bis 3 zusammen: etwa 1340 €.** Nicht eingerechnet sind Werkzeug und der Rechner für Klipper (Raspberry Pi oder Mini-PC). Zum Vergleich: Ein fertiges Gerät für 4 Rollen kostet [259 €](https://eu.anycubic.com/products/ace-pro), sechs davon für 24 Rollen also rund 1550 €, ohne Schrank und Lager.
 
 ## Was geprüft ist
 
 Alles gerechnet oder simuliert, nichts davon an echten Teilen:
 
-- **3D-Modell:** 283 Teile ohne Überschneidung. Türen und Schlitten stoßen in den geprüften Stellungen nirgends an.
+- **3D-Modell:** 291 Teile ohne Überschneidung. Türen und Schlitten stoßen in den geprüften Stellungen nirgends an.
 - **Rollen herausnehmen:** Bei 200 mm Durchmesser bleiben mindestens 11 mm Luft, bei 205 mm noch 6 mm.
 - **Tragrohr,** voll beladen und eine Rolle hart abgesetzt: 1,5- bis 1,8-fache Reserve, je nach Stahlsorte.
 - **Arbeitsplatte,** wenn sich jemand mit 80 kg fest auf die Vorderkante setzt: 2-fache Reserve.
@@ -156,7 +166,7 @@ Alles gerechnet oder simuliert, nichts davon an echten Teilen:
 - **Zuverlässigkeit:** Klappt jeder Wechsel zu 99,5 %, läuft nur etwa jeder fünfte Druck mit 300 Wechseln ohne Halt durch. Bei 99,9 % sind es drei von vier.
 - **Druckzeit:** Allein die 24 Aufwickler brauchen grob 120 bis 300 Stunden, je nach Schichthöhe, Tempo und Wandstärke.
 - **Abfall:** je Wechsel geschätzt 0,3 bis 1 g Filament.
-- **Trockene Luft:** Womit der Schrank trocken bleibt, ist noch offen. Wie dicht der Schrank wird, zeigt erst eine Woche Messen mit dem Hygrometer. Ob der Drucker den Schrank zum Wackeln bringt, zeigt auch erst der Bau.
+- **Trockene Luft:** Ob das Trockengerät für den großen Schrank reicht, zeigt erst der Versuch. Wo es seinen Dampf ausbläst und wo man es anbohren kann, steht in keiner Quelle, die ich lesen konnte. Ob der Drucker den Schrank zum Wackeln bringt, zeigt auch erst der Bau.
 
 ## Gefahren
 
@@ -166,15 +176,14 @@ Diese Punkte habe ich gefunden und im Entwurf berücksichtigt. Ob es reicht, zei
 - **Kippen:** Zuerst an die Wand schrauben, dann von unten nach oben beladen. Nicht an die Türen hängen.
 - **Strom:** Das geschlossene Netzteil bleibt außen. Sicherungen sollen die 24-Volt-Kreise schützen.
 - **Bewegung:** Der Schlitten soll stehen bleiben, sobald eine Tür aufgeht.
+- **Trockengerät:** Darin sitzen 230 Volt und eine Heizung. Rundum 5 cm frei lassen, nicht zudecken, vor dem Bohren den Stecker ziehen.
 - **Bau:** Beim Sägen und Bohren von Spanplatte Staubmaske und Absaugung, dazu Schutzbrille.
 
 Bevor du den Schrank benutzt, sollte jemand vom Fach den Entwurf ansehen, vor allem Strom, Heizung und Wandbefestigung. Meine Prüfung kann Dinge übersehen.
 
 ## So würde ich vorgehen
 
-1. **Drucker messen,** dann Bretter bestellen und den Schrank bauen (Etappe 1). Lagern kannst du darin sofort.
+1. **Drucker messen,** dann Bretter bestellen und den Schrank bauen (Etappe 1). Das Trockengerät gleich mitbestellen. Lagern kannst du darin sofort.
 2. **Test am Vyper, 0 €:** je Material 50-mal eine Spitze formen, 40 cm zurückziehen, neu laden. Jede Spitze muss unter 1,85 mm dick bleiben.
 3. **Eine einzelne Spur bauen, etwa 50 €:** Aufwickler und Antrieb, 500 Wechsel am Stück. Erst wenn das klappt, alle 24.
-4. **Trockner** zum Schluss.
-
-Als Nächstes kommen nach der Testspur die Druckdateien der Aufwickler, dann Schaltplan und Programm für den Trockner und das Senden an den Drucker.
+4. **Trockner** zum Schluss. Schaltplan und Programm dafür mache ich nach der Testspur, genauso die Druckdateien der Aufwickler.

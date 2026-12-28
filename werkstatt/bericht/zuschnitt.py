@@ -35,6 +35,7 @@ for i, (a, b) in enumerate(P): d.hole(a, b, TUBE_HOLE, names[i], 15, -9, HOT); r
 for i, y in enumerate(SCREWS_FLOOR): d.hole(S(y), FLOOR_Z + T / 2, 7, f'S{i + 1}', 0, 15); rows.append((f'S{i + 1}', '7', S(y), FLOOR_Z + T / 2, 'beide Seiten', 'Schraube in den Boden'))
 for i, z in enumerate(SCREWS_RAIL): d.hole(T / 2, z, 7, f'S{i + 5}', 18, 0); rows.append((f'S{i + 5}', '7', T / 2, z, 'beide Seiten', 'Schraube in die Querleiste'))
 for i, z in enumerate(VENTS_Z): d.hole(S(VENTS_Y), z, 35, f'L{i + 1}', 24, -10, '#2b6ad6'); rows.append((f'L{i + 1}', '35', S(VENTS_Y), z, 'nur links', 'Luft für den Trockner'))
+for i, z in enumerate(AIR_Z): d.hole(S(AIR_Y), z, 35, f'H{i + 1}', 24, -10, '#1f8a55'); rows.append((f'H{i + 1}', '35', S(AIR_Y), z, 'nur rechts', 'Schlauch zum Trockengerät'))
 d.across(0, SIDE_D, 20); d.up(0, SIDE_H, d.W - 22); d.text(22, d.y(SIDE_H / 2), 'Vorderkante', 11, color=SOFT, turn=-90); d.text(d.x(SIDE_D / 2), d.H - 14, 'Unterkante (Fußboden)', 11, color=SOFT)
 d.save('bohrplan_seite.svg', 'Bohrplan der beiden Seiten')
 # ---------- door, left one seen from the inside is mirrored, so it is drawn from the front ----------
@@ -69,7 +70,7 @@ Alles in Millimetern. Fertig ist der Schrank {TOP_W} breit, {TOP_D} tief und {H}
 
 - **Drucker messen:** Bett ganz nach hinten und ganz nach vorn schieben. Von der hintersten bis zur vordersten Stelle, mit Kabeln, müssen es unter {TOP_D} sein.
 - **Plattendicke:** Die Maße gelten nur für {T} mm. Bei 18 mm sag mir Bescheid, dann rechne ich um.
-- **Standort:** links 100 Luft lassen, dort atmet der Trockner. Die Rohre schiebst du von der Seite ein, dafür brauchst du einmal gut 1 m Platz.
+- **Standort:** links 100 Luft lassen, dort atmet der Trockner. Rechts etwa 600 für das Trockengerät. Die Rohre schiebst du von der Seite ein, dafür brauchst du einmal gut 1 m Platz.
 
 ## Für die Säge im Baumarkt
 
@@ -97,7 +98,7 @@ Die Klemmleisten für die Scheiben kommen aus dem 3D-Drucker, die Dateien liegen
 
 ![Bohrplan der Seiten](bilder/bohrplan_seite.svg)
 
-Gezeichnet ist die linke Seite von innen, das ist zugleich die rechte von außen. Beide Seiten mit den Innenflächen aufeinanderlegen, Vorder- und Unterkanten bündig, festklemmen und zusammen durchbohren, dann fluchten die Rohre. Ein Restbrett darunter verhindert Ausrisse. L1 und L2 kommen nur in die linke Seite, und erst dann, wenn du den Trockner einbaust: Vorher wären es zwei offene Löcher. Miss vorher den Außendurchmesser deiner Rohre: Sie müssen sich durch {TUBE_HOLE} schieben lassen.
+Gezeichnet ist die linke Seite von innen, das ist zugleich die rechte von außen. Beide Seiten mit den Innenflächen aufeinanderlegen, Vorder- und Unterkanten bündig, festklemmen und zusammen durchbohren, dann fluchten die Rohre. Ein Restbrett darunter verhindert Ausrisse. L1 und L2 kommen nur in die linke Seite, und erst dann, wenn du den Trockner einbaust: Vorher wären es zwei offene Löcher. H1 und H2 kommen nur in die rechte Seite, wenn das Trockengerät da ist. Miss vorher den Außendurchmesser deiner Rohre: Sie müssen sich durch {TUBE_HOLE} schieben lassen.
 
 | Loch | Durchmesser | von der Vorderkante | von unten | wo | wofür |
 |---|---|---|---|---|---|
@@ -144,7 +145,7 @@ Spanplatte reißt ohne Vorbohren. Die Schrauben sind im 3D-Modell in voller Län
 html = markdown.markdown(md, extensions=['tables', 'sane_lists'])
 css = (HERE / 'seite.css').read_text() + '''
 body{font-size:9.3pt} table{font-size:8.2pt;line-height:1.3} h2{margin-top:6.5mm} table:not(.facts) td:nth-child(1){width:auto;font-weight:600} table:not(.facts) td:nth-child(2){width:auto} td{white-space:nowrap} td:last-child{white-space:normal} table:last-of-type td{white-space:normal} table:last-of-type td:nth-child(1){width:23%} table:last-of-type td:nth-child(2){width:19%} table:last-of-type td:nth-child(3){width:23%}
-table{font-size:9.4pt} img{width:auto;margin:3mm auto;border-radius:0} img[src*=seite]{height:118mm} img[src*=tuer]{height:100mm} table:last-of-type{table-layout:fixed} table:last-of-type :is(td,th):nth-child(n){white-space:normal!important} table:last-of-type :is(td,th):nth-child(1){width:22%!important} table:last-of-type :is(td,th):nth-child(2){width:21%!important} table:last-of-type :is(td,th):nth-child(3){width:23%!important} img[src*=arbeitsplatte]{height:62mm} h2+table td:nth-child(2){white-space:normal}
+table{font-size:9.4pt} img{width:auto;margin:3mm auto;border-radius:0} img[src*=seite]{height:104mm} img[src*=tuer]{height:100mm} table:last-of-type{table-layout:fixed} table:last-of-type :is(td,th):nth-child(n){white-space:normal!important} table:last-of-type :is(td,th):nth-child(1){width:22%!important} table:last-of-type :is(td,th):nth-child(2){width:21%!important} table:last-of-type :is(td,th):nth-child(3){width:23%!important} img[src*=arbeitsplatte]{height:62mm} h2+table td:nth-child(2){white-space:normal}
 '''
 html = html.replace('<h2>Seiten bohren</h2>', '<h2 style="break-before:page;margin-top:0">Seiten bohren</h2>').replace('<h2>Türen</h2>', '<h2 style="break-before:page;margin-top:0">Türen</h2>')
 (HERE / 'zuschnitt.html').write_text(f'<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Filamentschrank – Zuschnittliste und Bohrplan</title><base href="file://{ROOT}/"><style>{css}</style></head><body>{html}</body></html>')

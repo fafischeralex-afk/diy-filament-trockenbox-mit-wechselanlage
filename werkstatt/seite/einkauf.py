@@ -8,7 +8,7 @@ E1 = [
   ('Küchenarbeitsplatte Eiche, 38 mm, 60 cm tief, 1 m', 'https://www.obi.de/p/2474989/kaindl-arbeitsplatte-chalet-eiche-60-cm-x-3-8-cm-meterware', 44.99, G, 'OBI, Meterware. Jedes andere Dekor geht genauso.'),
   ('Kante passend zur Arbeitsplatte, 2 × 60 cm', None, 10.00, S, 'liegt im Regal neben der Platte'),
   ('2 Bügelgriffe schwarz, 160 mm Lochabstand', 'https://www.hornbach.de/p/moebelgriff-schrankgriff-buegelgriff-923-schwarz-160-mm/12805378/', 6.98, G, 'Hornbach, 3,49 € je Stück'),
-  ('Spanplattenschrauben, Sortiment', 'https://www.hornbach.de/p/spanplattenschrauben-sortiment-jd79-galv-gelb-verzinkt-1145-tlg/3843321/', 13.95, G, 'Du brauchst 17 × 4×50, 2 × 4×70, 28 × 4×16, 77 × 3×16 und 8 × 5×30. Schau, ob alle Größen drin sind.'),
+  ('Spanplattenschrauben, Sortiment', 'https://www.hornbach.de/p/spanplattenschrauben-sortiment-jd79-galv-gelb-verzinkt-1145-tlg/3843321/', 13.95, G, 'Du brauchst 17 × 4×50, 2 × 4×70, 28 × 4×16, 89 × 3×16 und 8 × 5×30. Schau, ob alle Größen drin sind.'),
   ('Möbelwinkel 30 × 30 mm, 20 Stück', 'https://www.hornbach.de/p/stuhlwinkel-verzinkt-30x30x15-mm/6827593/', 4.40, G, 'Hornbach, 6 nötig'),
   ('2 Winkelverbinder 60 × 60 × 60 mm', 'https://www.obi.de/p/6426316/winkelverbinder-verzinkt-60-mm-x-60-mm-x-60-mm', 2.98, G, 'OBI, für die Wand. Gerechnet ist mit 3 mm Dicke, miss nach.'),
   ('Dübel und Schrauben für deine Wand', None, 5.00, S, 'je Winkel zwei, passend zu Beton, Ziegel oder Gipskarton'),
@@ -31,7 +31,8 @@ E1 = [
   ('Sicherungskasten, 6-fach, mit Minusschiene', 'https://www.amazon.de/dp/B08PXS9D25', 12.89, G, 'für 32 V'),
   ('Flachsicherungen 3, 5 und 7,5 A', None, 5.00, S, 'Schau zuerst, ob sie beim Kasten dabei sind.'),
   ('Kabel 2 × 2,5 mm², Kupfer, 10 m', 'https://www.amazon.de/dp/B01LFA7MHM', 19.99, G, 'vom Netzteil zu den Sicherungen, 2 m nötig. Achte auf reines Kupfer und höchstens 8 mm außen. Für ein dickeres bohrst du die Tülle auf, bis 11 mm.'),
-  ('Kabel 2 × 0,75 mm², Kupfer, 10 m', None, 8.00, S, 'zum Licht'),
+  ('Kabel 2 × 0,75 mm², Kupfer, 10 m', None, 8.00, S, 'zum Licht und zum Umluftlüfter'),
+  ('Lüfter 40 × 40 × 10 mm, 24 V, leise', None, 6.00, S, 'bewegt die Luft zwischen Schrank und Trockengerät. Ein ruhiger mit 5 bis 10 m³/h reicht.'),
   ('Klemmen WAGO 221-413, 12 Stück', 'https://preisvergleich.heise.de/wago-compact-verbindungsklemme-3-leiter-221-413-a2517028.html?hloc=at', 12.26, G, '6 nötig, einzeln beim Elektriker billiger'),
   ('Hygrometer, 4 Stück', 'https://www.amazon.de/dp/B0D56LD4L6', 7.99, G, 'eins oben, eins unten'),
   ('PETG schwarz, 1 kg', None, 18.00, S, '0,6 kg nötig. Hast du sicher noch da.'),
@@ -41,7 +42,10 @@ E1 = [
  ('stahl-shop24', 15, 'Versand steht erst im Warenkorb, 15 € sind geschätzt. Dein Stahlhändler am Ort ist oft billiger.', [
   ('6 Stahlrohre 21,3 × 2,65 mm, je 1 m', 'https://www.stahl-shop24.de/Stahl-Rundrohr-21-3x2-65mm-1000mm', 17.28, G, '2,88 € je Stück, das ist halbzölliges Rohr')]),
  ('ws-onlineshop', 8, 'Versand geschätzt.', [
-  ('2 Scheiben Polycarbonat klar, 4 mm, 373 × 563 mm', 'https://www.ws-onlineshop.de/polycarbonatplatte-4mm-farblos-klar.html', 20.48, G, 'nach Maß, ab 48,76 € je m²')])]
+  ('2 Scheiben Polycarbonat klar, 4 mm, 373 × 563 mm', 'https://www.ws-onlineshop.de/polycarbonatplatte-4mm-farblos-klar.html', 20.48, G, 'nach Maß, ab 48,76 € je m²')]),
+ ('Trockengerät', 0, 'Bestell es zusammen mit den Brettern, die Lieferzeit ist lang. Bezahl so, dass du es zurückgeben kannst.', [
+  ('SUNLU FilaDC i10', 'https://www.welectron.com/sunlu-filadc-i10-filament-dehumidifying-cabinet', 199.00, G, 'Welectron, Versand frei, Lieferzeit etwa 3 Monate. Bei <a href="https://de.store.sunlu.com/en/products/filament-entfeuchtungsschrank-filadc-i10" target="_blank" rel="noopener">SUNLU</a> stand er mit 179,99 € zur Vorbestellung.'),
+  ('Absaugschlauch 32 mm innen, leicht, 2 m', 'https://www.kaufland.de/product/459516568/', 17.56, G, 'Kaufland, 8,78 € je Meter. Achte auf 32 mm innen. Eingebaut brauchst du etwa 30 cm, der Rest ist für den Versuch.')])]
 E2 = [
  ('Amazon', 0, 'Mit Prime ohne Versandkosten.', [
   ('Steuerplatine BTT SKR Pico', 'https://www.amazon.de/dp/B09LC34SCK', 36.99, G, 'steuert beide Motoren, das Servo und später die Heizung'),

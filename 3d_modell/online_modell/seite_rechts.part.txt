@@ -11,6 +11,9 @@ part "Seite rechts" {
   tube_holes = hole(board.right, at: [[104 mm, 120 mm], [188 mm, 120 mm], [104 mm, 374 mm], [188 mm, 374 mm], [104 mm, 646 mm], [188 mm, 646 mm]], d: 22 mm)
   // Konfirmatschrauben in Boden und Querleiste
   screw_holes = hole(board.right, at: [[74 mm, 69.5 mm], [204 mm, 69.5 mm], [334 mm, 69.5 mm], [454 mm, 69.5 mm], [33.5 mm, 987 mm]], d: 7 mm)
+  // Zwei Schläuche zum Trockengerät neben dem Schrank: unten kommt trockene Luft herein, oben geht Schrankluft hinaus
+  air_holes = hole(board.right, at: [[400 mm, 150 mm], [400 mm, 420 mm]], d: 35 mm)
+  frame air = axis(air_holes, at: board.right)
   frame tubes = axis(tube_holes, at: board.right)
   // Vorgebohrt für die Rückwand
   back_holes = hole(board.back, at: [[-t / 2, 100 mm], [-t / 2, 274 mm], [-t / 2, 449 mm], [-t / 2, 623 mm], [-t / 2, 798 mm], [-t / 2, 972 mm]], d: 3 mm, depth: 32 mm)

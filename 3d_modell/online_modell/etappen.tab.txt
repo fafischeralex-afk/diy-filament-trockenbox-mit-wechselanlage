@@ -65,11 +65,15 @@
     "supply_straps",
     "fuses",
     "cable",
-    "gland"
+    "gland",
+    "air_unit",
+    "air_ports",
+    "air_hoses",
+    "air_fan"
    ],
    "color": "#8b939a",
-   "value": "600 €",
-   "note": "Dichter Schrank mit Fenstern und Licht, der Drucker kann schon darauf stehen. Womit die Luft darin trocken bleibt, steht noch nicht fest und ist nicht eingerechnet."
+   "value": "830 €",
+   "note": "Dichter Schrank mit Fenstern, Licht und Trockengerät, der Drucker kann schon darauf stehen."
   },
   {
    "name": "2. Farbwechsler und Aufwickler",
@@ -127,7 +131,7 @@
   },
   {
    "name": "Etappe 1 bis 3 zusammen",
-   "value": "1110 €",
+   "value": "1340 €",
    "note": "Mit Versand, ohne Werkzeug und ohne den Rechner für Klipper."
   }
  ]

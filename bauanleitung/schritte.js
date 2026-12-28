@@ -17,8 +17,9 @@ export const SCHRITTE = [
     weg: [['handle_left', -260, -110, 0], ['door_left', -260, 0, 0], ['pane_left', -260, 130, 0], ['clamp_left', -260, 260, 0], ['handle_right', 170, -110, 0], ['door_right', 170, 0, 0], ['pane_right', 170, 130, 0], ['clamp_right', 170, 260, 0], ['strip', 170, 130, 0]] },
   { alt: [...WAND, ...NETZ, ...DACH, ...ROHRE], neu: TUEREN, offen: .82, von: [-.3, -1, .32], auf: [0, 0, 520], hoch: 1720 },
   { alt: [...WAND, ...NETZ, ...ROHRE, 'top_brackets*'], glas: GLAS.filter(x => !/lights|light/.test(x)), neu: LICHT, von: [-.85, -1, .4], auf: [-60, 260, 500], hoch: 1500 },
-  { alt: [...WAND, ...DACH, ...ROHRE, ...LICHT, 'row_lager*'], neu: [], von: [-.35, -1, .45], auf: [0, 120, 400], hoch: 1150 },
-  { alt: [...SCHRANK.filter(x => !FERTIG.includes(x)), ...TUEREN], neu: [...FERTIG, 'row_lager*', 'row_mitte.p*', 'row_geladen.p*', 'printer'], aufRohren: true, offen: .95, zug: 1, von: [-.4, -1, .38], auf: [0, 60, 760], hoch: 2150, weg: [['plinth', 0, -260, 0], ['wall_brackets*', 0, 0, 0]] },
+  { alt: [...WAND, ...DACH, 'tubes*', ...LICHT.filter(x => !/lights/.test(x))], glas: ['side_right', 'body_screws_right*'], neu: ['air_*'], zug: 1, von: [.62, -1, .42], auf: [660, 300, 330], hoch: 1260,
+    weg: [['air_fan', -90, 0, 0], ['air_ports[0]', 40, 0, 0], ['air_ports[1]', 40, 0, 0], ['air_hoses*', 110, 0, 0], ['air_ports*', 180, 0, 0], ['air_unit', 260, 0, 0]] },
+  { alt: [...SCHRANK.filter(x => !FERTIG.includes(x)), ...TUEREN, 'air_*'], neu: [...FERTIG, 'row_lager*', 'row_mitte.p*', 'row_geladen.p*', 'printer'], aufRohren: true, offen: .95, zug: 1, von: [-.4, -1, .38], auf: [170, 60, 760], hoch: 2250, weg: [['plinth', 0, -260, 0], ['wall_brackets*', 0, 0, 0]] },
 
   { alt: ['side_right', 'back', 'floor', 'tubes*'], neu: ['row_geladen.r01*', 'row_geladen.p01', 'hose_1'], von: [-.95, -1, .3], auf: [-330, 170, 790], hoch: 520 },
   { alt: ['side_left', 'side_right', 'back', 'floor', 'tubes*'], neu: ['changer.beam', 'changer.rail', 'changer.block', 'changer.bracket*'], zug: 1, von: [-.5, -1, .6], auf: [0, 220, 900], hoch: 860, weg: [['changer.rail', 0, 0, 90], ['changer.block', 0, 0, 90], ['changer.b*', 0, 0, 0]] },
@@ -34,4 +35,4 @@ export const SCHRITTE = [
   { alt: ['floor', 'side_right', 'back', 'tubes*'], glas: ['dryer', 'side_left'], neu: ['shield', 'heater'], zug: 1, von: [-.5, -1, .6], auf: [-230, 230, 210], hoch: 520, weg: [['heater', 0, -90, 0]] },
   { alt: [...WAND, ...ROHRE, ...DACH, ...LICHT, 'dryer', 'vents*', 'shield', 'heater'], neu: ['drying*', 'dryer_lid'], zug: 1, von: [-.45, -1, .5], auf: [-120, 0, 330], hoch: 1000, weg: [['dryer_lid', 0, -330, 0]] }
 ];
-SCHRITTE.forEach((s, i) => { s.gebohrt = [...(i >= 19 ? ['top_board_zu*'] : []), ...(i >= 20 ? ['side_left_zu*'] : [])]; s.alt ??= []; s.zug ??= 0; s.offen ??= 0; s.unten ??= false; s.glas ??= []; s.ohne ??= []; });
+SCHRITTE.forEach((s, i) => { s.gebohrt = [...(i >= 19 ? ['top_board_zu*'] : []), ...(i >= 20 ? ['side_left_zu*'] : []), ...(i === 10 || i === 11 ? ['side_right_zu*'] : [])]; s.alt ??= []; s.zug ??= 0; s.offen ??= 0; s.unten ??= false; s.glas ??= []; s.ohne ??= []; });

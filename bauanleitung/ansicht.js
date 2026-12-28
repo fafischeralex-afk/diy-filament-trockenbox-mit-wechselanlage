@@ -15,6 +15,7 @@ const TUER = /^(door|pane|clamp|handle|hinge_cups)_(left|right)|^strip$/;
 const WEG = [
   ['wall_brackets*', 0, 0, 620], ['printer', 0, 0, 700], ['outlet', 0, 0, 560], ['top_board', 0, 0, 420], ['top_brackets*', 0, 0, 230], ['rail_screws*', 0, 0, 120], ['rail', 0, -160, 90],
   ['body_screws_left*', -620, 0, 0], ['body_screws_right*', 620, 0, 0], ['tube_caps_left*', -760, 0, 0], ['tube_caps_right*', 760, 0, 0], ['vents*', -700, 0, 0], ['side_left', -430, 0, 0], ['side_right', 430, 0, 0],
+  ['air_fan', 330, 0, 0], ['air_ports[0]', 560, 0, 0], ['air_ports[1]', 560, 0, 0], ['air_hoses*', 690, 0, 0], ['air_ports*', 830, 0, 0], ['air_unit', 960, 0, 0],
   ['back_screws*', 0, 700, 0], ['back', 0, 520, 0], ['handle*', 0, -1120, 0], ['door*', 0, -980, 0], ['hinge_cups*', 0, -860, 0], ['strip', 0, -840, 0], ['pane*', 0, -800, 0], ['clamp*', 0, -700, 0], ['seal', 0, -560, 0], ['hinge_arms_left*', -330, -120, 0], ['hinge_arms_right*', 330, -120, 0],
   ['side_lights*[0]', -300, -60, 0], ['side_lights*[1]', 300, -60, 0], ['top_light', 0, -120, 60],
   ['row_geladen.p*', 0, -330, 60], ['row_geladen.r*', 0, -180, 20], ['row_mitte.p*', 0, -330, 0], ['row_mitte.r*', 0, -180, -30], ['row_lager*', 0, -330, -40],
@@ -84,8 +85,8 @@ export class Ansicht {
     if (art === 'schlauch' && weise !== 'alt') Object.assign(o, { transparent: true, opacity: .85 });
     const s = new THREE.MeshStandardMaterial(o); this.stoffe.set(k, s); return s;
   }
-  stopfen() {   // L1, L2 und das Loch in der Arbeitsplatte bohrt man erst später: bis dahin füllt ein Stück Brett sie aus, und der gezeichnete Lochrand ist weg
-    for (const [brett, nr, art, farbe, x, y, z, dicke] of [['side_left', 1, 'seite_links', '#2b2d30', -476.5, 320, 152, 19], ['side_left', 2, 'seite_links', '#2b2d30', -476.5, 320, 292, 19], ['top_board', 1, 'deckplatte', '#b98a54', 370, 110, 1031, 38]]) {
+  stopfen() {   // L1, L2, H1, H2 und das Loch in der Arbeitsplatte bohrt man erst später: bis dahin füllt ein Stück Brett sie aus, und der gezeichnete Lochrand ist weg
+    for (const [brett, nr, art, farbe, x, y, z, dicke] of [['side_left', 1, 'seite_links', '#2b2d30', -476.5, 320, 152, 19], ['side_left', 2, 'seite_links', '#2b2d30', -476.5, 320, 292, 19], ['side_right', 1, 'seite_rechts', '#2b2d30', 476.5, 400, 150, 19], ['side_right', 2, 'seite_rechts', '#2b2d30', 476.5, 400, 420, 19], ['top_board', 1, 'deckplatte', '#b98a54', 370, 110, 1031, 38]]) {
       const quer = art !== 'deckplatte', eltern = this.netze.find(n => n.userData.id === brett), p = eltern.kante.geometry.attributes.position, v = new THREE.Vector3(), rand = [], rest = [];
       const imLoch = i => { v.fromBufferAttribute(p, i).applyMatrix4(eltern.userData.lage); return Math.hypot(v.y - y, quer ? v.z - z : v.x - x) < 19; };
       for (let i = 0; i < p.count; i += 2) (imLoch(i) && imLoch(i + 1) ? rand : rest).push(...p.array.slice(3 * i, 3 * i + 6));

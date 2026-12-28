@@ -51,7 +51,7 @@ def strom():
      kasten(20, 52, 150, 44, 'Steckdose', '', 'aus'), kasten(20, 136, 150, 70, 'Netzteil', '24 V, 221 W', 'aus'), kasten(20, 244, 150, 52, 'Klemmen', '2 + 2 Adern', 'aus'),
      kasten(240, 158, 105, 104, 'Sicherungen', '6-fach'),
      kasten(470, 74, 140, 44, '3 A'), kasten(470, 160, 140, 44, '5 A'), kasten(470, 228, 140, 44, '7,5 A'), kasten(470, 308, 140, 44, 'Reserve', '', 'leer'),
-     kasten(690, 76, 160, 40, 'Dimmer, LED-Band'), kasten(690, 164, 160, 36, 'Steuerung, Motoren', '', 'e2'), kasten(690, 228, 160, 44, 'Heizer, 2 Abschalter', '', 'e3'),
+     kasten(690, 70, 160, 52, 'Dimmer, LED-Band', 'davor der Umluftlüfter'), kasten(690, 164, 160, 36, 'Steuerung, Motoren', '', 'e2'), kasten(690, 228, 160, 44, 'Heizer, 2 Abschalter', '', 'e3'),
      '<text x="226" y="372" class="mass links">2 × 2,5 mm² durch die Tülle</text><text x="640" y="300" class="mass links">Heizung wird von der</text><text x="640" y="318" class="mass links">Steuerung geschaltet</text>']
     return f'<svg viewBox="0 0 880 420" class="plan" style="min-width:700px" role="img" aria-label="Verdrahtung vom Netzteil über die Sicherungen zu Licht, Wechsler und Heizung">{"".join(o)}</svg>'
 svg = lambda n: re.sub(r' width="\d+" height="\d+" font', ' class="papier" font', (ROOT / 'bilder' / n).read_text(encoding='utf8'), count=1)
@@ -63,10 +63,11 @@ loecher = ''.join(f'<tr><th scope="row">{n}</th><td>{TUBE_HOLE}</td><td>{Y(y)}</
 loecher += ''.join(f'<tr><th scope="row">S{i + 1}</th><td>7</td><td>{Y(y)}</td><td>{f(FLOOR_Z + T / 2)}</td><td>Schraube in den Boden</td></tr>' for i, y in enumerate(SCREWS_FLOOR))
 loecher += f'<tr><th scope="row">S5</th><td>7</td><td>{f(T / 2)}</td><td>{f(SCREWS_RAIL[0])}</td><td>Schraube in die Querleiste</td></tr>'
 loecher += ''.join(f'<tr><th scope="row">L{i + 1}</th><td>35</td><td>{Y(VENTS_Y)}</td><td>{z}</td><td>nur links, erst in Etappe 3</td></tr>' for i, z in enumerate(VENTS_Z))
+loecher += ''.join(f'<tr><th scope="row">H{i + 1}</th><td>35</td><td>{Y(AIR_Y)}</td><td>{z}</td><td>nur rechts, erst in Schritt 11</td></tr>' for i, z in enumerate(AIR_Z))
 Z = json.loads((ROOT / '3d_modell' / 'druckteile' / 'zeiten.json').read_text())
 DRUCK = [('probe_klemmleiste', 'Probe Klemmleiste', 'Stufe für Scheibe und Dichtband. Passt sie nicht, sag mir die Maße.', 1), ('bohrlehre_scharnierplatte', 'Bohrlehre Scharnierplatte', 'hakt an der Vorderkante ein, Löcher auf 34 mm mit 32 mm Abstand', 1),
  ('rohrkappe', 'Rohrkappen', 'Druck erst eine und prüf sie am Rohr', 0), ('klemmleiste_quer_a', 'Klemmleiste quer A', 'oben und unten am Fenster', 0), ('klemmleiste_quer_b', 'Klemmleiste quer B', 'das Gegenstück dazu', 0), ('klemmleiste_hoch', 'Klemmleiste hoch', 'drei je Fensterseite', 0),
- ('kabeltuelle_haelfte', 'Kabeltülle, halb', 'zwei Hälften um das 24-Volt-Kabel', 0)]
+ ('kabeltuelle_haelfte', 'Kabeltülle, halb', 'zwei Hälften um das 24-Volt-Kabel', 0), ('probe_schlauch', 'Probe Schlauch', 'drei Stufen: 31, 31,8 und 32,6 mm. Der Schlauch soll auf der mittleren stramm sitzen, sonst sag mir die Stufe.', 1), ('schlauchstutzen', 'Schlauchstutzen', 'zwei für den Schrank, zwei für das Trockengerät. Erst nach der Probe drucken.', 0)]
 mx = max(v['stunden'] for v in Z.values()); zeit = lambda h: f'{round(h * 60)} min' if h < 1 else f'{f(round(h, 1))} h'
 druck = lambda p: ''.join(f'<tr><th scope="row">{n}<span>{w}</span></th><td>{Z[k]["stueck"]}</td><td class="zeit"><i class="balken" style="width:{max(2, Z[k]["stunden"] / mx * 100):.0f}%"></i>{zeit(Z[k]["stunden"])}</td><td>{Z[k]["gramm"]} g</td></tr>' for k, n, w, probe in DRUCK if probe == p)
 h_ges, g_ges = sum(v['stunden'] for v in Z.values()), sum(v['gramm'] for v in Z.values())
@@ -85,7 +86,7 @@ for e, (titel, wort, steps) in enumerate(A.ETAPPEN):
     bau.append(f'<section class="etappe" id="etappe-{e + 1}"><h3>{titel}</h3><p>{wort}</p><ol class="schritte" start="{nr - len(steps) + 1}">{"".join(li)}</ol></section>')
 pts = json.loads((ROOT / 'werkstatt/bericht/offen.pts.json').read_text())
 DRIN = [('Obere Reihe', 'Spuren 1 bis 12. Jede Rolle liegt auf ihrem Aufwickler und hat ihren eigenen Schlauch.'), ('Wechsler', 'Ein Schlitten fährt zur richtigen Spur, schiebt das Filament vor oder holt es zurück. Einer reicht für alle 24 Spuren.'), ('Anzeige', 'Zeigt, welche Farbe auf welcher Spur liegt. Ein altes Handy tut es auch.'), ('Auslass', 'Ein Schlauch führt durch die Platte zum Drucker, egal zu welchem.'), ('Trockner', 'Gedämmter Kasten für fünf Rollen. Nur er wird warm.'),
- ('Lager unten', 'Fünf Rollen, ohne Trockner zehn.'), ('Mittlere Reihe', 'Spuren 13 bis 24, genauso eingefädelt.'), ('Licht', 'LED-Band an drei Seiten, mit Dimmer.'), ('Wandwinkel', 'Halten den Schrank, damit er mit offenen Türen nicht kippt.')]
+ ('Lager unten', 'Fünf Rollen, ohne Trockner zehn.'), ('Mittlere Reihe', 'Spuren 13 bis 24, genauso eingefädelt.'), ('Licht', 'LED-Band an drei Seiten, mit Dimmer.'), ('Wandwinkel', 'Halten den Schrank, damit er mit offenen Türen nicht kippt.'), ('Trockengerät', 'Hält die Luft im ganzen Schrank trocken, über zwei Schläuche in der rechten Seite.')]
 drin = ''.join(f'<div><dt><span class="nr">{i + 1}</span>{a}</dt><dd>{b}</dd></div>' for i, (a, b) in enumerate(DRIN))
 marken = ''.join(f'<span class="nr" style="left:{pts[str(i + 1)][0] / 15:.1f}%;top:{pts[str(i + 1)][1] / 11:.1f}%">{i + 1}</span>' for i in range(len(DRIN)))
 html = (Path(__file__).parent / 'vorlage.html').read_text(encoding='utf8')

@@ -27,6 +27,7 @@
 | Flachsicherungen 3, 5 und 7,5 A | ca. 5,00 | Amazon |
 | [Kabel 2 × 2,5 mm², Kupfer, 10 m](https://www.amazon.de/dp/B01LFA7MHM) | 19,99 | Amazon |
 | Kabel 2 × 0,75 mm², Kupfer, 10 m | ca. 8,00 | Amazon |
+| Lüfter 40 × 40 × 10 mm, 24 V, leise | ca. 6,00 | Amazon |
 | [Klemmen WAGO 221-413, 12 Stück](https://preisvergleich.heise.de/wago-compact-verbindungsklemme-3-leiter-221-413-a2517028.html?hloc=at) | 12,26 | Amazon |
 | [Hygrometer, 4 Stück](https://www.amazon.de/dp/B0D56LD4L6) | 7,99 | Amazon |
 | PETG schwarz, 1 kg | ca. 18,00 | Amazon |
@@ -37,7 +38,9 @@
 | Versand | ca. 15,00 | stahl-shop24 |
 | [2 Scheiben Polycarbonat klar, 4 mm, 373 × 563 mm](https://www.ws-onlineshop.de/polycarbonatplatte-4mm-farblos-klar.html) | 20,48 | ws-onlineshop |
 | Versand | ca. 8,00 | ws-onlineshop |
-| **Summe** | **ca. 600** | |
+| [SUNLU FilaDC i10](https://www.welectron.com/sunlu-filadc-i10-filament-dehumidifying-cabinet) | 199,00 | Trockengerät |
+| [Absaugschlauch 32 mm innen, leicht, 2 m](https://www.kaufland.de/product/459516568/) | 17,56 | Trockengerät |
+| **Summe** | **ca. 830** | |
 
 | Etappe 2: Farbwechsler und 24 Aufwickler | € | Shop |
 |---|---|---|

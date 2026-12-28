@@ -1,0 +1,12 @@
+partdown 3
+part "Luftschlauch" {
+  // Kurz und gerade, damit er nicht knickt
+  // rough: ohne Spirale gezeichnet
+  material "PVC" (density: 1300 kg/m3)
+  color "#9aa1a6"
+  bought
+  designation "Absaugschlauch 32 mm innen, leicht"
+  sketch ring_plan on xy(4.2 mm) { ring = circle(d: 38 mm) - circle(d: 32 mm) }
+  tube = extrude(ring_plan, 141.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

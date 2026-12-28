@@ -2,11 +2,11 @@
 
 Zum Weiterarbeiten, auch in einer neuen Claude-Sitzung. Der verständliche Überblick steht in [zwischenstand.md](../zwischenstand.md), die Sägemaße in [zuschnittliste.md](../zuschnittliste.md), die Schritt-für-Schritt-Anleitung als Webseite in [bauanleitung](../bauanleitung).
 
-**Stand:** Alle 24 Rollen der zwei oberen Reihen hängen jetzt fest am Wechsler. Silikagel ist gestrichen, womit die Schrankluft trocken bleibt, ist offen. Zuschnittliste, Bohrplan, Einkaufsliste und Bauanleitung sind fertig, dazu die Druckdateien für Etappe 1. Gebaut, gekauft oder an echten Teilen getestet ist nichts.
+**Stand:** Alle 24 Rollen der zwei oberen Reihen hängen jetzt fest am Wechsler. Silikagel ist gestrichen, die Schrankluft trocknet ein SUNLU FilaDC i10 neben dem Schrank. Ob er dafür reicht, muss ein Versuch zeigen. Zuschnittliste, Bohrplan, Einkaufsliste und Bauanleitung sind fertig, dazu die Druckdateien für Etappe 1. Gebaut, gekauft oder an echten Teilen getestet ist nichts.
 
 | Etappe | Anleitung | Es fehlt noch |
 |---|---|---|
-| 1 Schrank | vollständig bis auf Schritt 11 | trockene Luft ohne Silikagel, Passproben zuerst drucken |
+| 1 Schrank | vollständig | Passproben zuerst drucken, Lage der zwei Löcher am Trockengerät (nach Versuch und Foto) |
 | 2 Farbwechsler | Einbau vollständig, für den Wechsler selbst gilt die Anleitung von TradRack | Druckdateien der Aufwickler (nach der Testspur), Einstellungen für Klipper und Happy Hare, Senden an den Drucker |
 | 3 Trockner | Einbau vollständig | Schaltplan und Programm für die Heizung, Wert der Thermosicherung |
 
@@ -31,16 +31,17 @@ Zum Weiterarbeiten, auch in einer neuen Claude-Sitzung. Der verständliche Über
 | Aufwickler je Rolle statt eines gemeinsamen Speichers | einfach einzufädeln, kein Motor, passt sich der Rollenbreite an |
 | Nur ein kleiner Kasten wird geheizt | den ganzen Schrank warm zu halten braucht viel mehr Leistung, und Spanplatte brennt |
 | Netzteil außen unter dem Boden | in den Schrank gehen nur 24 V |
+| Trockengerät neben dem Schrank, zwei kurze Schläuche | kein Silikagel, kein Wassertank, keine 230 V im Schrank. Nach dem Versuch mit Pappe kann es unverändert zurück |
 | Klipper mit Happy Hare, eigene Steuerung im Wechsler | unterstützt TradRack, Farbzuordnung und Spoolman. Ein anderer Klipper-Drucker braucht nur Schlauch, USB und ein Profil |
 
 ## Maße und Grenzen
 
 - Alle Maße stehen nur in `modell/masse.py`. Modell, Tests, Rechnungen und Zuschnittliste lesen sie dort.
-- 283 Teile, voll etwa 125 kg ohne Drucker.
+- 291 Teile, voll etwa 125 kg ohne Drucker und Trockengerät.
 - 34 Rollen: 24 geladen, 5 unten und 5 im Trockner.
 - Geladene Rollen 110 bis 205 mm Durchmesser und bis 73 mm breit. Kleinere stoßen auf dem Aufwickler an die Rohre, im Lager gehen sie ab 90 mm.
 - Größere Rollen und Rollen mit 2 bis 3 kg passen nicht. TPU nur lagern und trocknen.
-- Strom etwa 154 W von 221 W, wenn alles gleichzeitig läuft (`rechnungen/kippen_und_strom.py`, die Werte der Verbraucher sind geschätzt).
+- Strom etwa 156 W von 221 W, wenn alles gleichzeitig läuft (`rechnungen/kippen_und_strom.py`, die Werte der Verbraucher sind geschätzt).
 - 24 Aufwickler drucken: grob 120 bis 300 Stunden und 3,2 bis 4,6 kg Filament (`rechnungen/druckzeit.py`).
 - Der Vyper ist 457 mm tief, wie weit sein Bett vorn und hinten übersteht, ist nicht bekannt. Vor dem Bestellen messen, es müssen unter 600 mm sein.
 - Passteile nur nach echten Maßen, zuerst ein Probestück drucken.
@@ -59,11 +60,12 @@ Gerechnet oder simuliert, nichts davon an echten Teilen.
 | Kippen, Türen offen, Last an der Türkante | leer ab 32 kg, voll mit Drucker ab 48 kg. Bei 400 N am leeren Schrank ziehen etwa 41 N an beiden Winkeln zusammen. Die Möbelwinkel zwischen Platte und Korpus sind nicht gerechnet | `rechnungen/kippen_und_strom.py` |
 | Rolle herausnehmen | mindestens 10,5 mm Luft bei 200 mm, 5,5 mm bei 205 mm (mittlere Reihe mit Aufwicklern) | `rechnungen/entnahme.py` |
 | Aufwickler | Rollen von 110 bis 205 mm Durchmesser liegen frei von den Rohren. Eine volle Rolle kippt ab etwa 43 N Zug am Filament, normal sind 1 bis 3 N | `rechnungen/aufwickler.py` |
+| Luftkreis | Dampf verteilt sich in 1 bis 2 h von selbst, 2 m³/h brauchen etwa 4 Pa. Undichtigkeiten bringen geschätzt 1 bis 8 g Wasser am Tag, die Platten je Prozent Feuchte etwa 450 g | `rechnungen/umluft.py` |
 | Fenster, 500 N in der Mitte | biegt sich etwa 19 mm, Rand wandert etwa 0,5 mm bei 10 mm Auflage. Die Rechnung endet am Schrittlimit, also nur eine Schätzung | `rechnungen/fenster.py`, auch mit `4 2300 held` |
-| STEP-Datei | öffnet in einem zweiten CAD-Kern, alle 283 Körper gültig | `rechnungen/step_pruefen.py` |
+| STEP-Datei | öffnet in einem zweiten CAD-Kern, alle 291 Körper gültig | `rechnungen/step_pruefen.py` |
 | Farbkette mit 24 Fächern | 81 und 356 Wechsel ohne Halt, richtige Rollen | [simulation](../mehrfarbig_drucken/simulation/ERGEBNISSE.md) |
 
-| Druckteile | geschlossen, passen auf 220 × 220 mm, zusammen etwa 21 h und 342 g | `modell/druckteile.py`, PrusaSlicer |
+| Druckteile | geschlossen, passen auf 220 × 220 mm, zusammen etwa 25 h und 405 g | `modell/druckteile.py`, PrusaSlicer |
 
 **Nicht geprüft:** saubere Filamentspitzen am Vyper (größtes Risiko), echte Mechanik und Elektronik, Schrauben in der Spanplatte, Dübel, Schwingungen vom Drucker, Anpressdruck der Türdichtung, Luftfeuchte, Lautstärke, bemalte Dateien aus Bambu Studio und OrcaSlicer, OBJ mit Farben, das Senden an den Drucker.
 
@@ -85,7 +87,8 @@ Gerechnet oder simuliert, nichts davon an echten Teilen.
 - **Türdichtung:** hohles P-Profil 9 × 5,5 mm. Ein volles Dichtband 10 × 4 mm bräuchte überschlägig 140 N oder mehr je Tür, das schaffen drei gefederte Scharniere nicht. Je Tür ziehen deshalb zwei Magnetschnäpper mit 4 kg. Ob das reicht, zeigt der Papierstreifen rundum.
 - **Stecker am Netzteil:** R7B, Stift 1 und 4 plus, 2 und 3 minus. Eine Abschrift des Datenblatts nennt Stift 3 Erde, sie ist mit Minus verbunden. Vor dem Schneiden messen, danach die Adern mit dem Durchgangsprüfer zuordnen.
 - **Spanplatte:** beim Sägen und Bohren absaugen, Staubmaske. Sie brennt, deshalb zählen die Abschalter am Trockner doppelt.
-- **Trockene Luft:** noch offen. Verglichen sind Durchlauftrockner (reicht nicht), Membran (zu schwach für 480 Liter) und ein Gerät mit fest eingebautem, selbst ausheizendem Molekularsieb. Beschichtete Spanplatte gibt selbst Feuchte ab, deshalb zuerst messen.
+- **Trockene Luft:** entschieden für den SUNLU FilaDC i10 (199 €, Lieferzeit etwa 3 Monate). Verworfen sind Durchlauftrockner (reicht nicht) und Membran (zu schwach für 450 Liter). Reihenfolge: Versuch mit Pappe vor der offenen Gerätetür, Ziel unter 30 %, dann Fotos vom Gerät, dann erst die Löcher am Gerät festlegen. Im Modell sind Aussehen, Gewicht und Löcher angenommen, nur die Außenmaße 395 × 300 × 508 mm stammen vom Hersteller. Welche davon Breite und Tiefe ist, am Gerät nachmessen.
+- **Umluftlüfter:** an der 3-A-Sicherung vom Licht, vor dem Dimmer, läuft immer.
 - **Feuchte:** eine Woche mit dem Hygrometer messen, bevor empfindliches Filament hineinkommt.
 
 ## Lastannahmen
@@ -115,7 +118,8 @@ Gerechnet oder simuliert, nichts davon an echten Teilen.
 1. Drucker messen (Bett ganz vorn und ganz hinten), dann Bretter bestellen und den Korpus bauen.
 2. Test am Vyper: je Material 50-mal Spitze formen, 40 cm zurückziehen, neu laden. Die Spitze muss unter 1,85 mm bleiben.
 3. Eine einzelne Spur bauen und 500 Wechsel laufen lassen.
-4. Danach: Druckdateien der Aufwickler, Einstellungen für Klipper und Happy Hare, Druckskript mit Bestätigung der Farbzuordnung, Schaltplan und Programm für die Heizung.
+4. Trockengerät: Versuch aus Schritt 11, danach Fotos und die Lage der Löcher.
+5. Danach: Druckdateien der Aufwickler, Einstellungen für Klipper und Happy Hare, Druckskript mit Bestätigung der Farbzuordnung, Schaltplan und Programm für die Heizung.
 
 ## Neu erzeugen
 

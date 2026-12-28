@@ -55,7 +55,10 @@ for side, face, sg in (('links', 'left', -1), ('rechts', 'right', 1)):
     vents = f"""
   // Der Trockner atmet nur mit dem Raum: unten Zuluft, oben Abluft, nichts davon geht in den trockenen Schrank
   vent_holes = hole(board.left, at: [{', '.join(f'[{-VENTS_Y} mm, {z} mm]' for z in VENTS_Z)}], d: 35 mm)
-  frame vents = axis(vent_holes, at: board.left)""" if side == 'links' else ''
+  frame vents = axis(vent_holes, at: board.left)""" if side == 'links' else f"""
+  // Zwei Schläuche zum Trockengerät neben dem Schrank: unten kommt trockene Luft herein, oben geht Schrankluft hinaus
+  air_holes = hole(board.right, at: [{', '.join(f'[{AIR_Y} mm, {z} mm]' for z in AIR_Z)}], d: 35 mm)
+  frame air = axis(air_holes, at: board.right)"""
     at = lambda pts: ', '.join(f'[{sg * y:g} mm, {z:g} mm]' for y, z in pts)
     w(f'seite_{side}.part', f"""
 partdown 3

@@ -18,7 +18,7 @@ ETAPPEN = [
   'Leg beide Seiten mit den Innenflächen aufeinander, vorn und unten bündig, und klemm sie fest. Ein Restbrett kommt darunter.',
   f'Bohr durch beide zusammen: A bis F mit {TUBE_HOLE} mm, S1 bis S5 mit 7 mm. S1 bis S5 außen ansenken.',
   f'Zeichne innen die Scharnierplatten an: {PLATE_Y} mm hinter der Vorderkante, Mitte auf {hz[0]}, {hz[1]} und {hz[2]} mm Höhe. Die gedruckte Bohrlehre hält den Abstand.'],
-  'Die zwei großen Löcher L1 und L2 links bohrst du erst in Etappe 3. Vorher käme dort nur feuchte Luft herein.'),
+  'Die großen Löcher bohrst du erst später, sonst kommt dort feuchte Luft herein: H1 und H2 rechts in Schritt 11, L1 und L2 links in Etappe 3.'),
  ('Boden und Querleiste einsetzen', '10 Konfirmatschrauben 7 × 50', [
   f'Bohr zuerst das Kabelloch in den Boden: {TUBE_HOLE} mm, {f(GLAND[0] + BAY / 2)} mm von links und {f(GLAND[1] - Y_SIDE)} mm von vorn.',
   f'Stell den Boden zwischen die Seiten auf zwei Klötze von {FLOOR_Z} mm. Vorn und hinten bündig.',
@@ -65,14 +65,18 @@ ETAPPEN = [
   'Das Licht bekommt eine Sicherung mit 3 Ampere, davor sitzt der Dimmer.'],
   'Alles stromlos anschließen. Prüf plus und minus, bevor du die Sicherung steckst.'),
  ('Luft trocken halten', '', [
-  'Dieser Schritt ist noch offen. Silikagel kommt nicht in den Schrank, und auch nichts, was Wasser sammelt oder auslaufen kann. Kauf dafür noch nichts.',
-  'Links unten bleibt Platz für den Trockner aus Etappe 3, rechts daneben liegen fünf Rollen.',
-  'Bis dahin schützt der dichte Schrank vor Staub und vor schnellen Wechseln der Luftfeuchte. Trocken wird Filament davon nicht.'], ''),
+  f'Bohr zwei Löcher in die rechte Seite, H1 und H2: 35 mm, {AIR_Y - Y_SIDE} mm hinter der Vorderkante, {AIR_Z[0]} und {AIR_Z[1]} mm hoch. Streich die Schnittkanten mit Klarlack, damit die Platte dort keine Feuchte aufnimmt.',
+  'Schraub außen zwei gedruckte Schlauchstutzen darauf, mit einem Ring aus 2-mm-Band darunter. Innen sitzt vor H2 der kleine Lüfter und bläst nach außen. Er hängt an der 3-A-Sicherung vom Licht, aber vor dem Dimmer, und läuft immer.',
+  f'Stell das Trockengerät rechts daneben, {AIR_GAP // 10} cm vom Schrank und 6 cm von der Wand. Es steckt in einer eigenen Steckdose und bläst seinen Dampf ins Zimmer.',
+  'Bohr das Gerät noch nicht an. Mach zuerst den Versuch: Tür auf, die Öffnung mit Pappe und Klebeband dicht machen und beide Schläuche durch die Pappe stecken.',
+  'Lass das eine Woche laufen, die Schranktüren bleiben zu. Zeigt das Hygrometer im Schrank danach unter 30 %, bleibt das Gerät. Fällt der Wert noch, warte weiter, denn auch die Platten geben Feuchte ab. Bleibt er darüber stehen, geht das Gerät zurück. Behalte die Rückgabefrist im Auge.',
+  'Schick mir dann Fotos vom Gerät mit Lineal, innen, seitlich und hinten. Danach sage ich dir, wo die zwei Löcher hinkommen.'],
+  'Im Gerät sitzen 230 Volt und eine Heizung. Zieh vor dem Bohren den Stecker und bohr nur dort, wo du die Rückseite siehst. Danach ist die Rückgabe weg, wahrscheinlich auch die Garantie.'),
  ('Festschrauben, beladen, Drucker drauf', '8 Schrauben 5 × 30, dazu Dübel und Schrauben für deine Wand', [
   f'Leer wiegt der Schrank gut 70 kg: Schieb ihn zu zweit an die Wand und richte ihn aus. Schraub die zwei Wandwinkel erst auf die Arbeitsplatte, {WALL_X[1]} mm links und rechts der Mitte, dann an die Wand. Sie verschwinden hinter dem Drucker.',
   f'Schraub die Gegenplatten an die Sockelleiste und setz sie ein, {PLINTH_Y - Y_SIDE} mm hinter der Vorderkante der Seiten.',
   'Belade von unten nach oben. Oben passen 12 Rollen, in die Mitte 12, unten 5 rechts und noch einmal 5 links, solange der Trockner fehlt.',
-  'Schreib eine Woche lang auf, was die Hygrometer oben und unten zeigen. Daran siehst du, wie dicht der Schrank ist.'],
+  'Schreib eine Woche lang auf, was die Hygrometer oben und unten zeigen, einmal mit und einmal ohne Trockengerät. Daran siehst du, wie dicht der Schrank ist.'],
   'Erst festschrauben, dann beladen. Häng einen Rauchmelder darüber und lass den Drucker nicht unbeaufsichtigt laufen: Spanplatte brennt.')]),
 ('Etappe 2: der Farbwechsler', 'Der Wechsler ist ein TradRack von Annex Engineering. Druckdateien, Teileliste und die genaue Montage kommen aus dem <a href="https://github.com/Annex-Engineering/TradRack" target="_blank" rel="noopener">Originalprojekt</a>, hier siehst du, wie er in deinen Schrank kommt. Aufwickler und Gehäuse der Steuerung sind als Modell fertig, die Druckdateien dafür zeichne ich erst, wenn deine Testspur läuft.', [
  ('Einen Aufwickler bauen', '', [

@@ -1,0 +1,24 @@
+partdown 3
+part "Trockengerät" {
+  // Platzhalter mit den Außenmaßen des SUNLU FilaDC i10; bindet Feuchte in einem fest eingebauten Molekularsieb und bläst den Dampf ins Zimmer
+  // rough: Aussehen, Gewicht und Lage der zwei Löcher sind angenommen, die Löcher erst nach einem Foto vom echten Gerät festlegen
+  material "ABS"
+  color "#d9dcdd"
+  mass 9 kg
+  bought
+  designation "SUNLU FilaDC i10"
+  sketch body_plan on xy(8 mm) { body = rect(395 mm, 288 mm, center: [197.5 mm, 156.0 mm], corner: 14 mm) }
+  body = extrude(body_plan, 500 mm)
+  sketch feet_plan on xy { feet = circle(d: 26 mm, center: [40 mm, 50 mm]) + circle(d: 26 mm, center: [355 mm, 50 mm]) + circle(d: 26 mm, center: [40 mm, 260 mm]) + circle(d: 26 mm, center: [355 mm, 260 mm]) }
+  feet = extrude(feet_plan, 9 mm)
+  // Glastür vorn
+  sketch door_plan on xz(-13 mm) { door = rect(369 mm, 412 mm, center: [197.5 mm, 228.0 mm], corner: 10 mm) }
+  door = extrude(door_plan, 13 mm)
+  sketch panel_plan on xz(-13 mm) { panel = rect(120 mm, 34 mm, center: [197.5 mm, 468 mm], corner: 5 mm) }
+  panel = extrude(panel_plan, 5 mm)
+  color door "#23282c"
+  color panel "#23282c"
+  color feet "#23282c"
+  air_holes = hole(body.left, at: [[-168 mm, 150 mm], [-168 mm, 420 mm]], d: 35 mm, depth: 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
