@@ -43,7 +43,7 @@ const FEHLT = 'Das 3D-Modell ließ sich nicht laden. Lade die Seite neu, die Bil
 
 const buehne = $('#buehne'), zug = $('#zug'); let A = null, art = 'offen', etappe = 3;
 const E2 = ['changer*', 'hose*', 'controller', 'display', 'outlet', 'row_geladen.r*'], E3 = ['dryer*', 'shield', 'heater', 'vents*', 'drying*'], VORN = ['door_*', 'pane*', 'clamp*', 'handle*', 'strip', 'hinge_cups*', 'seal'];
-const einstellung = () => ({ drucker: true, aufRohren: etappe < 2, ohne: [...(etappe < 2 ? E2 : []), ...(etappe < 3 ? E3 : []), ...(art === 'schnitt' ? VORN : [])], glas: art === 'schnitt' ? ['top_board', 'side_left', 'body_screws_left*', 'tube_caps_left*', 'rail', 'hinge_arms_left*', 'side_lights*', 'top_light'] : [] });
+const einstellung = () => ({ drucker: true, gebohrt: [...(etappe > 1 ? ['top_board_zu*'] : []), ...(etappe > 2 ? ['side_left_zu*'] : [])], aufRohren: etappe < 2, ohne: [...(etappe < 2 ? E2 : []), ...(etappe < 3 ? E3 : []), ...(art === 'schnitt' ? VORN : [])], glas: art === 'schnitt' ? ['top_board', 'side_left', 'body_screws_left*', 'tube_caps_left*', 'rail', 'hinge_arms_left*', 'side_lights*', 'top_light'] : [] });
 const GESAMT = { von: [-.42, -1, .3], auf: [0, 120, 760], hoch: 1950 };
 async function starte() {
   if (A || buehne.dataset.laeuft) return; buehne.dataset.laeuft = 1; $('.lade', buehne).textContent = '3D-Modell wird geladen';

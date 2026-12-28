@@ -8,22 +8,29 @@ E1 = [
   ('Küchenarbeitsplatte Eiche, 38 mm, 60 cm tief, 1 m', 'https://www.obi.de/p/2474989/kaindl-arbeitsplatte-chalet-eiche-60-cm-x-3-8-cm-meterware', 44.99, G, 'OBI, Meterware. Jedes andere Dekor geht genauso.'),
   ('Kante passend zur Arbeitsplatte, 2 × 60 cm', None, 10.00, S, 'liegt im Regal neben der Platte'),
   ('2 Bügelgriffe schwarz, 160 mm Lochabstand', 'https://www.hornbach.de/p/moebelgriff-schrankgriff-buegelgriff-923-schwarz-160-mm/12805378/', 6.98, G, 'Hornbach, 3,49 € je Stück'),
-  ('Spanplattenschrauben, Sortiment', 'https://www.hornbach.de/p/spanplattenschrauben-sortiment-jd79-galv-gelb-verzinkt-1145-tlg/3843321/', 13.95, G, 'Du brauchst 17 × 4×50, 2 × 4×70, 28 × 4×16, 72 × 3×16 und 4 × 3×35. Schau, ob alle Größen drin sind.'),
+  ('Spanplattenschrauben, Sortiment', 'https://www.hornbach.de/p/spanplattenschrauben-sortiment-jd79-galv-gelb-verzinkt-1145-tlg/3843321/', 13.95, G, 'Du brauchst 17 × 4×50, 2 × 4×70, 28 × 4×16, 77 × 3×16, 4 × 3×35 und 8 × 5×30. Schau, ob alle Größen drin sind.'),
   ('Möbelwinkel 30 × 30 mm, 20 Stück', 'https://www.hornbach.de/p/stuhlwinkel-verzinkt-30x30x15-mm/6827593/', 4.40, G, 'Hornbach, 6 nötig'),
   ('2 Winkelverbinder 60 × 60 × 60 mm', 'https://www.obi.de/p/6426316/winkelverbinder-verzinkt-60-mm-x-60-mm-x-60-mm', 2.98, G, 'OBI, für die Wand. Gerechnet ist mit 3 mm Dicke, miss nach.'),
   ('Dübel und Schrauben für deine Wand', None, 5.00, S, 'je Winkel zwei, passend zu Beton, Ziegel oder Gipskarton'),
-  ('4 Magnetschnäpper', 'https://www.obi.de/moebelausstattung/hettich-magnetschnaepper-4-kg-platte-starr-braun-4-stueck/p/3789906', 4.29, G, 'OBI, 2 nötig für die Sockelleiste'),
-  ('Kunststoffgleiter mit Nagel, 20 mm, 16 Stück', 'https://www.hornbach.at/p/tarrox-kunststoffgleiter-mit-nagel-o-20-mm-16-stueck/6163622/', 3.30, G, 'Hornbach, 4 nötig')]),
+  ('2 × 4 Magnetschnäpper, 4 kg', 'https://www.obi.de/moebelausstattung/hettich-magnetschnaepper-4-kg-platte-starr-braun-4-stueck/p/3789906', 8.58, G, 'OBI. 4 ziehen die Türen an die Dichtung, 2 halten die Sockelleiste.'),
+  ('Kunststoffgleiter mit Nagel, 20 mm, 16 Stück', 'https://www.hornbach.at/p/tarrox-kunststoffgleiter-mit-nagel-o-20-mm-16-stueck/6163622/', 3.30, G, 'Hornbach, 4 nötig'),
+  ('Vorlegeband 9 × 2 mm, 10 m, schwarz', 'http://bondic.bauhaus.info/fensterdichtungen/primo-vorlegeband/p/30456053', 7.95, G, 'Bauhaus. Das 2-mm-Band für Scheiben und Schlagleiste, knapp 6 m nötig.'),
+  ('Bandstahl 20 × 1,5 mm, 1 m', None, 4.00, S, 'für die zwei Bügel am Netzteil. Ein Rest Stahlblech geht auch.'),
+  ('Kabelschuhe, Sortiment', 'https://www.hornbach.de/s/Kabelschuhe', 14.49, G, 'Hornbach, 300 Teile. Ringe passend zu den Schrauben vom Sicherungskasten, für 0,75 bis 2,5 mm².'),
+  ('Kabelbinder', None, 3.00, S, ''),
+  ('Rauchmelder mit 10-Jahres-Batterie', 'https://www.hornbach.de/p/rauchmelder-10-jahres-batterie-vds-geprueft-q-label-weiss/12054680/', 12.49, G, 'Hornbach. Hängt über Schrank und Drucker.')]),
  ('Amazon', 0, 'Mit Prime ohne Versandkosten.', [
   ('Topfscharniere 35 mm, gedämpft, 8 Stück', 'https://www.amazon.de/dp/B07RQNGGCY', 19.84, G, '6 nötig, 110 Grad, für aufliegende Türen'),
   ('Konfirmatschrauben 7 × 50, 100 Stück', 'https://www.amazon.de/dp/B0CNXRQ52Y', 3.59, G, '10 nötig'),
   ('Kante schwarz zum Aufbügeln, 22 mm, 2 × 10 m', 'https://www.amazon.de/dp/B01M5IRG4D', 27.36, G, 'etwa 16 m nötig'),
-  ('Dichtband EPDM 10 × 4 mm, 10 m', 'https://www.amazon.de/dp/B00L68K1OK', 6.15, G, 'rundum an den Türen und unter den Scheiben, etwa 9 m'),
+  ('P-Profil-Dichtung EPDM 9 × 5,5 mm, 6 m, schwarz', None, 8.00, S, 'rundum an den Türen, gut 4 m nötig. Es ist innen hohl und für Spalte von 2 bis 5 mm gemacht, das gibt es auch im Baumarkt bei den Fensterdichtungen.'),
   ('Aluminium flach 40 × 2 mm, 1 m', 'https://www.amazon.de/dp/B07M78ZPY7', 7.34, G, 'wird die Schlagleiste'),
   ('LED-Band COB, 24 V, 4000 K, 5 m', 'https://www.amazon.de/dp/B09KS4XV35', 19.99, G, 'gut 2 m nötig'),
+  ('Steckverbinder für LED-Band, 2-polig, mit Kabel', None, 8.00, S, 'für fünf Stücke, passend zur Breite vom Band. Löten geht genauso.'),
   ('Dimmer mit Schraubklemmen, 6 A', 'https://www.amazon.de/dp/B0DF6QQWR5', 7.29, G, 'schaltet das Licht'),
-  ('Sicherungskasten, 6-fach, mit Minusschiene', 'https://www.amazon.de/dp/B08PXS9D25', 12.89, G, 'für 32 V, Sicherungen liegen bei'),
-  ('Kabel 2 × 2,5 mm², Kupfer, 10 m', 'https://www.amazon.de/dp/B01LFA7MHM', 19.99, G, 'vom Netzteil zu den Sicherungen, 2 m nötig. Achte auf reines Kupfer.'),
+  ('Sicherungskasten, 6-fach, mit Minusschiene', 'https://www.amazon.de/dp/B08PXS9D25', 12.89, G, 'für 32 V'),
+  ('Flachsicherungen 3, 5 und 7,5 A', None, 5.00, S, 'Schau zuerst, ob sie beim Kasten dabei sind.'),
+  ('Kabel 2 × 2,5 mm², Kupfer, 10 m', 'https://www.amazon.de/dp/B01LFA7MHM', 19.99, G, 'vom Netzteil zu den Sicherungen, 2 m nötig. Achte auf reines Kupfer und höchstens 8 mm außen. Für ein dickeres bohrst du die Tülle auf, bis 11 mm.'),
   ('Kabel 2 × 0,75 mm², Kupfer, 10 m', None, 8.00, S, 'zu Licht und Lüfter'),
   ('Klemmen WAGO 221-413, 12 Stück', 'https://preisvergleich.heise.de/wago-compact-verbindungsklemme-3-leiter-221-413-a2517028.html?hloc=at', 12.26, G, '6 nötig, einzeln beim Elektriker billiger'),
   ('Silikagel orange, 2 kg', 'https://www.amazon.de/dp/B0DJQWWPMM', 23.99, G, '1,8 kg füllen den Kasten. Ohne Kobaltchlorid.'),
@@ -36,7 +43,7 @@ E1 = [
  ('stahl-shop24', 15, 'Versand steht erst im Warenkorb, 15 € sind geschätzt. Dein Stahlhändler am Ort ist oft billiger.', [
   ('6 Stahlrohre 21,3 × 2,65 mm, je 1 m', 'https://www.stahl-shop24.de/Stahl-Rundrohr-21-3x2-65mm-1000mm', 17.28, G, '2,88 € je Stück, das ist halbzölliges Rohr')]),
  ('ws-onlineshop', 8, 'Versand geschätzt.', [
-  ('2 Scheiben Polycarbonat klar, 4 mm, 373 × 573 mm', 'https://www.ws-onlineshop.de/polycarbonatplatte-4mm-farblos-klar.html', 20.84, G, 'nach Maß, ab 48,76 € je m²')])]
+  ('2 Scheiben Polycarbonat klar, 4 mm, 373 × 563 mm', 'https://www.ws-onlineshop.de/polycarbonatplatte-4mm-farblos-klar.html', 20.48, G, 'nach Maß, ab 48,76 € je m²')])]
 E2 = [
  ('Amazon', 0, 'Mit Prime ohne Versandkosten.', [
   ('Steuerplatine BTT SKR Pico', 'https://www.amazon.de/dp/B09LC34SCK', 36.99, G, 'steuert beide Motoren, das Servo und später die Heizung'),

@@ -36,7 +36,7 @@ Zum Weiterarbeiten, auch in einer neuen Claude-Sitzung. Der verständliche Über
 ## Maße und Grenzen
 
 - Alle Maße stehen nur in `modell/masse.py`. Modell, Tests, Rechnungen und Zuschnittliste lesen sie dort.
-- 216 Teile, voll etwa 123 kg ohne Drucker. Mit 24 Spuren 276 Teile und 127 kg.
+- 226 Teile, voll etwa 123 kg ohne Drucker. Mit 24 Spuren 286 Teile und 127 kg.
 - 34 Rollen: 12 geladen, 12 in der Mitte, 5 unten und 5 im Trockner.
 - Geladene Rollen 110 bis 205 mm Durchmesser und bis 73 mm breit. Kleinere stoßen auf dem Aufwickler an die Rohre, im Lager gehen sie ab 90 mm.
 - Größere Rollen und Rollen mit 2 bis 3 kg passen nicht. TPU nur lagern und trocknen.
@@ -60,12 +60,12 @@ Gerechnet oder simuliert, nichts davon an echten Teilen.
 | Rolle herausnehmen | mindestens 10,5 mm Luft bei 200 mm, 5,5 mm bei 205 mm (mittlere Reihe mit Aufwicklern) | `rechnungen/entnahme.py` |
 | Aufwickler | Rollen von 110 bis 205 mm Durchmesser liegen frei von den Rohren. Eine volle Rolle kippt ab etwa 43 N Zug am Filament, normal sind 1 bis 3 N | `rechnungen/aufwickler.py` |
 | Fenster, 500 N in der Mitte | biegt sich etwa 19 mm, Rand wandert etwa 0,5 mm bei 10 mm Auflage. Die Rechnung endet am Schrittlimit, also nur eine Schätzung | `rechnungen/fenster.py`, auch mit `4 2300 held` |
-| STEP-Datei | öffnet in einem zweiten CAD-Kern, alle 216 Körper gültig | `rechnungen/step_pruefen.py` |
+| STEP-Datei | öffnet in einem zweiten CAD-Kern, alle 226 Körper gültig | `rechnungen/step_pruefen.py` |
 | Farbkette mit 12 Fächern | 81 und 356 Wechsel ohne Halt, richtige Rollen | [simulation](../mehrfarbig_drucken/simulation/ERGEBNISSE.md) |
 
-| Druckteile | geschlossen, passen auf 220 × 220 mm, zusammen etwa 38 h und 586 g | `modell/druckteile.py`, PrusaSlicer |
+| Druckteile | geschlossen, passen auf 220 × 220 mm, zusammen etwa 38 h und 584 g | `modell/druckteile.py`, PrusaSlicer |
 
-**Nicht geprüft:** saubere Filamentspitzen am Vyper (größtes Risiko), echte Mechanik und Elektronik, Schrauben in der Spanplatte, Dübel, Schwingungen vom Drucker, Luftfeuchte, Lautstärke, bemalte Dateien aus Bambu Studio und OrcaSlicer, OBJ mit Farben, das Senden an den Drucker.
+**Nicht geprüft:** saubere Filamentspitzen am Vyper (größtes Risiko), echte Mechanik und Elektronik, Schrauben in der Spanplatte, Dübel, Schwingungen vom Drucker, Anpressdruck der Türdichtung, Luftfeuchte, Lautstärke, bemalte Dateien aus Bambu Studio und OrcaSlicer, OBJ mit Farben, das Senden an den Drucker.
 
 ## Vorgaben für Bauanleitung und Elektrik
 
@@ -81,7 +81,9 @@ Gerechnet oder simuliert, nichts davon an echten Teilen.
 - **Thermosicherung:** Eine mit 84 °C hält auf Dauer nur 59 °C aus. Den Wert deshalb erst nach dem beaufsichtigten Probelauf festlegen.
 - **Drucker als Brandquelle:** nicht unbeaufsichtigt drucken, Rauchmelder darüber.
 - **Gleiter:** höchstens 10 mm hinter der Vorderkante, sonst kippt der Schrank leichter.
-- **Fenster:** Scheibe von innen auf Dichtband legen und mit den gedruckten Leisten klemmen.
+- **Fenster:** Scheibe von innen auf 2-mm-Vorlegeband legen und mit den gedruckten Leisten klemmen.
+- **Türdichtung:** hohles P-Profil 9 × 5,5 mm. Ein volles Dichtband 10 × 4 mm bräuchte überschlägig 140 N oder mehr je Tür, das schaffen drei gefederte Scharniere nicht. Je Tür ziehen deshalb zwei Magnetschnäpper mit 4 kg. Ob das reicht, zeigt der Papierstreifen rundum.
+- **Stecker am Netzteil:** R7B, Stift 1 und 4 plus, 2 und 3 minus. Eine Abschrift des Datenblatts nennt Stift 3 Erde, sie ist mit Minus verbunden. Vor dem Schneiden messen, danach die Adern mit dem Durchgangsprüfer zuordnen.
 - **Spanplatte:** beim Sägen und Bohren absaugen, Staubmaske. Sie brennt, deshalb zählen die Abschalter am Trockner doppelt.
 - **Trockenmittel:** oranges Silikagel ohne Kobalt, die Kassette vor dem Anfassen abkühlen lassen.
 - **Feuchte:** eine Woche mit dem Hygrometer messen, bevor empfindliches Filament hineinkommt.

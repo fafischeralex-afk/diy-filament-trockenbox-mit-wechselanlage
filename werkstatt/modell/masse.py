@@ -26,7 +26,7 @@ H = SIDE_H + TOP_T                         # overall height
 DOOR_W, DOOR_H, DOOR_Z = 483, SIDE_H - 66, 62      # 4 mm gap under the worktop and between the doors
 DOOR_Y, SEAL = 2, 3                        # door front, gap for the seal between door and body
 DOOR_BACK = DOOR_Y + T
-BORDER, SILL, TOP_BORDER = 65, 320, 73     # frame around the window; the clamping strips have to clear the front rail and the lid of the dryer
+BORDER, SILL, TOP_BORDER = 65, 320, 83     # frame around the window; the clamping strips have to clear the magnetic catches under the front rail and the lid of the dryer
 WIN_W, WIN_H = DOOR_W - 2 * BORDER, DOOR_H - SILL - TOP_BORDER
 LAP = 10                                   # the pane lies on the frame by this much on every side
 CLAMP_W, CLAMP_T, STEP = 20, 7.5, 5        # printed clamping strips: width, height, step for the pane (4 mm) and its tape; screwed down beside the pane
@@ -36,6 +36,10 @@ CUP_D, CUP_DEEP, CUP_X = 35, 12.5, 22.5    # cup hinge: 5 mm from the edge of th
 HINGE_Z = [90, Z_TOP - 8 - DOOR_Z, Z_TOP + 288 - DOOR_Z]      # hinge middles above the lower edge of the door; each one sits between two rows of spools
 PLATE_Y = 34                               # mounting plate: distance from the front edge of the side board; the usual 37 minus the 3 mm that the seal holds the door off
 HANDLE_X, HANDLE_Z, HANDLE_L = 30, 640, 160    # from the free edge of the door; middle; distance of the two screws
+CATCH_X, CATCH_W, CATCH_H, CATCH_D, PLATE_T = 72, 45, 14, 15, 1      # magnetic catches (Hettich 4 kg): middle of the catch beside the middle of the cabinet; body; plate on the door
+CATCH_Z = (FLOOR_TOP, RAIL_Z)              # on the floor board and under the front rail: they pull the doors against the seal, the hinges are too weak for that
+PLINTH_CATCH_X = 300                       # two more under the floor board hold the plinth
+STRIP_L, STRIP_ON = RAIL_Z - FLOOR_TOP - 6, 23     # aluminium 40 x 2 behind the gap between the doors: length, width that lies on the right door
 
 # ---------- pipes and spools ----------
 T_D, T_W = 21.3, 2.6                       # half-inch steel pipe

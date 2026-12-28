@@ -188,6 +188,8 @@ part "Tür" {{
   frame inside = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame cup = axis(cups, at: leaf.back)
   frame grip = place(origin: [w - {HANDLE_X} mm, -t, {HANDLE_Z} mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame plate_low = place(origin: [w - {CATCH_X - 2} mm, 0, {CATCH_Z[0] + CATCH_H / 2 - DOOR_Z:g} mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame plate_high = place(origin: [w - {CATCH_X - 2} mm, 0, {CATCH_Z[1] - CATCH_H / 2 - DOOR_Z:g} mm], z: [0, 0, 1], x: [1, 0, 0])
 }}""")
 w('scheibe.part', f"""
 partdown 3
@@ -238,25 +240,49 @@ part "Türgriff" {{
 w('schlagleiste.part', f"""
 partdown 3
 part "Schlagleiste" {{
-  // Sitzt innen an der rechten Tür und deckt den Spalt zur linken ab; darunter Dichtband. Deshalb die linke Tür zuerst öffnen
+  // Aluminium 40 × 2, darunter 2 mm Dichtband. Sitzt innen an der rechten Tür und deckt den Spalt zur linken ab. Deshalb die linke Tür zuerst öffnen
   use door = part("tuer.part")
   material "6061-T6"
   color "#2b2e31"
   made by saw then drill
-  sketch plan on xy({FLOOR_TOP + 3 - DOOR_Z} mm) {{ strip = rect(38 mm, 3.4 mm, center: [door.w - 3 mm, 1.76 mm]) }}
-  strip = extrude(plan, {RAIL_Z - FLOOR_TOP - 6} mm)
+  sketch plan on xy({FLOOR_TOP + 3 - DOOR_Z} mm) {{ strip = rect(40 mm, 3.4 mm, center: [door.w - {STRIP_ON - 20} mm, 1.76 mm]) }}
+  strip = extrude(plan, {STRIP_L} mm)
   frame inside = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }}""")
 w('dichtung.part', f"""
 partdown 3
 part "Türdichtung" {{
-  // Weiches Dichtband rundum auf den Vorderkanten; die Türen drücken es zusammen
+  // Hohles P-Profil rundum auf den Vorderkanten; Scharniere und Magnete drücken es auf etwa 3 mm
   material "EPDM foam" (density: 150 kg/m3)
   color "#141517"
   bought
-  designation "EPDM-Dichtband 10 × 4 mm, selbstklebend"
-  sketch ring_plan on xz({-DOOR_BACK - .06:g} mm) {{ ring = rect({W - 12} mm, {RAIL_Z + 24 - (FLOOR_Z + 5)} mm, center: [0, {(RAIL_Z + 24 + FLOOR_Z + 5) / 2:g} mm], corner: 2 mm) - rect({W - 32} mm, {RAIL_Z + 24 - (FLOOR_Z + 5) - 20} mm, center: [0, {(RAIL_Z + 24 + FLOOR_Z + 5) / 2:g} mm]) }}
+  designation "P-Profil-Dichtung EPDM 9 × 5,5 mm, selbstklebend, für 2 bis 5 mm Spalt"
+  sketch ring_plan on xz({-DOOR_BACK - .06:g} mm) {{ ring = rect({W - 12} mm, {RAIL_Z + 24 - (FLOOR_Z + 5)} mm, center: [0, {(RAIL_Z + 24 + FLOOR_Z + 5) / 2:g} mm], corner: 2 mm) - rect({W - 30} mm, {RAIL_Z + 24 - (FLOOR_Z + 5) - 18} mm, center: [0, {(RAIL_Z + 24 + FLOOR_Z + 5) / 2:g} mm]) }}
   ring = extrude(ring_plan, {SEAL - .12:g} mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}}""")
+w('magnetschnaepper.part', f"""
+partdown 3
+part "Magnetschnäpper" {{
+  // Vier ziehen die Türen an die Dichtung, zwei halten die Sockelleiste
+  material "ABS" (density: 2500 kg/m3, modulus: 2 GPa, yield: 40 MPa)
+  color "#4a3a2c"
+  bought
+  designation "Magnetschnäpper 4 kg, 45 × 14 × 15 mm, mit Gegenplatte"
+  sketch plan on xy(-0.06 mm) {{ catch = rect({CATCH_W} mm, {CATCH_D} mm, center: [0, {CATCH_D / 2:g} mm]) }}
+  catch = extrude(plan, {CATCH_H - .1:g} mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}}""")
+w('magnetplatte.part', f"""
+partdown 3
+part "Gegenplatte" {{
+  // Gehört zum Magnetschnäpper
+  material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 235 MPa)
+  color "#c9ced2"
+  bought
+  designation ""
+  sketch plan on xz(-0.06 mm) {{ plate = rect({CATCH_W} mm, {CATCH_H - 2} mm, center: [0, 0]) }}
+  plate = extrude(plan, {PLATE_T} mm, down: true)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }}""")
 w('scharniertopf.part', """

@@ -6,7 +6,7 @@ from masse import *
 f = lambda v: f'{v:g}'.replace('.', ',')
 hz = [f(DOOR_Z + z) for z in HINGE_Z]
 ETAPPEN = [
-('Etappe 1: der Schrank', 'Danach hast du ein trockenes Lager mit Licht für 34 Rollen, der Drucker steht obendrauf. Dieser Teil ist vollständig: Maße, Druckdateien und Einkaufsliste gehören zusammen.', [
+('Etappe 1: der Schrank', 'Danach hast du ein Lager mit Trockenmittel und Licht für 34 Rollen, der Drucker steht obendrauf. Maße, Druckdateien und Einkaufsliste dafür stehen alle auf dieser Seite.', [
  ('Bretter prüfen, Kanten aufbügeln', '', [
   'Miss jedes Brett nach und beschrifte es innen: links, rechts, oben, vorn.',
   f'Säg den Streifen auf: Querleiste {BAY} × {RAIL_H} und Sockelleiste {PLINTH_W} × {PLINTH_H}.',
@@ -28,11 +28,14 @@ ETAPPEN = [
   'Leg den Korpus auf die Vorderseite. Die Rückwand liegt oben und seitlich bündig, unten endet sie an der Unterseite vom Boden.',
   'Miss beide Diagonalen. Sind sie gleich, ist der Schrank rechtwinklig. Erst dann schrauben.',
   f'Durch die Rückwand mit 4,5 mm vorbohren, in die Kante mit 3 mm. Alle Löcher liegen {f(T / 2)} mm vom Rand.'], ''),
- ('Netzteil unter den Boden hängen', '4 Schrauben 4 × 16', [
+ ('Netzteil und Kabel unter den Boden', '4 Schrauben 4 × 16', [
   'Stell den Korpus auf den Kopf und nagle vier Gleiter in die Unterkanten der Seiten. Die vorderen sitzen höchstens 10 mm hinter der Vorderkante, sonst kippt der Schrank leichter.',
-  'Kante zwei Bügel aus Stahlblech, 20 mm breit und 1,5 mm dick, gestreckt etwa 220 mm lang. Innen sind sie 85,5 mm weit und 46,3 mm hoch. Miss vorher dein Netzteil nach.',
+  f'Schraub zwei Magnetschnäpper für die Sockelleiste unter den Boden, {PLINTH_CATCH_X} mm links und rechts der Mitte und {PLINTH_Y + T + PLATE_T - Y_SIDE} mm hinter der Vorderkante der Seiten.',
+  'Steck das Netzteil ein und miss am Stecker: 24 Volt zwischen den Stiften 1 und 4 (plus) und 2 und 3 (minus). Zieh es wieder heraus und schneid dann erst den Stecker ab.',
+  'Such mit dem Durchgangsprüfer am abgeschnittenen Stecker, welche Ader zu welchem Stift gehört. Zwei sind plus, zwei minus, jedes Paar kommt in eine Klemme. Von dort geht das Kabel mit 2 × 2,5 mm² durch die gedruckte Tülle nach innen, ein Kabelbinder am Hals hält es fest.',
+  'Kante zwei Bügel aus Bandstahl, 20 mm breit und 1,5 mm dick, gestreckt etwa 220 mm lang. Innen sind sie 85,5 mm weit und 46,3 mm hoch. Miss vorher dein Netzteil nach.',
   f'Schraub das Netzteil hinten links fest. Die Schrauben sitzen {f(Y_BACK - GLAND[1] - 54)} mm vor der Hinterkante vom Boden.'],
-  'Das Netzteil bleibt zu und außerhalb vom Schrank. In den Schrank gehen nur 24 Volt.'),
+  'Das Netzteil bleibt zu und außerhalb vom Schrank. Sein Stromkabel steckst du erst ein, wenn innen alles angeschlossen ist. Mit dem Schnitt verlierst du Rückgabe und Garantie.'),
  ('Arbeitsplatte aufsetzen', '6 Winkel mit 24 Schrauben 4 × 16, 2 Schrauben 4 × 70', [
   f'Sie steht links und rechts je {(TOP_W - W) // 2} mm über, vorn {Y_SIDE - Y_TOP} mm. Hinten schließt sie mit der Zimmerwand ab.',
   f'Zwei Winkel je Seite, {TOP_BRACKETS_Y[0] - Y_SIDE} und {TOP_BRACKETS_Y[1] - Y_SIDE} mm hinter der Vorderkante, und zwei an der Rückwand.',
@@ -42,21 +45,23 @@ ETAPPEN = [
   f'Säg sechs Rohre auf {W} mm, entgrate sie und wisch das Öl ab.',
   'Schieb sie von einer Seite durch. Dafür brauchst du dort gut 1 m Platz.',
   'Steck auf jedes Ende eine gedruckte Kappe. Die Kerbe gehört auf die Schweißnaht im Rohr. Zwei Schrauben halten sie an der Seitenwand.'], ''),
- ('Türen vorbereiten', '48 Schrauben 3 × 16', [
+ ('Türen vorbereiten', '53 Schrauben 3 × 16', [
   f'Säg die Fenster aus, {WIN_W} × {WIN_H} mm. Seitlich bleiben {BORDER} mm stehen, oben {TOP_BORDER}. Danach die Kante innen aufbügeln.',
   f'Bohr innen je drei Scharniertöpfe: {CUP_D} mm Durchmesser, {f(CUP_DEEP)} mm tief, Mitte {f(CUP_X)} mm vom Rand und {HINGE_Z[0]}, {HINGE_Z[1]} und {HINGE_Z[2]} mm über der Unterkante.',
-  'Kleb Dichtband um das Fenster, leg die Scheibe von innen auf und schraub die gedruckten Klemmleisten daneben fest. Schau vorher an der Probe, ob Scheibe und Band in die Stufe passen.',
-  'Griffe anschrauben. Die Schlagleiste kommt innen an die rechte Tür und deckt den Spalt zur linken ab, darunter Dichtband.'],
+  'Kleb das 2-mm-Band um das Fenster, leg die Scheibe von innen auf und schraub die gedruckten Klemmleisten daneben fest. Schau vorher an der Probe, ob Scheibe und Band in die Stufe passen.',
+  f'Bohr die Griffe mit 4,5 mm, {HANDLE_X} mm vom freien Rand, {HANDLE_Z - HANDLE_L // 2} und {HANDLE_Z + HANDLE_L // 2} mm über der Unterkante.',
+  f'Die Schlagleiste kommt mit fünf Schrauben innen an die rechte Tür, {FLOOR_TOP + 3 - DOOR_Z} mm über der Unterkante. {STRIP_ON} mm liegen auf, der Rest deckt den Spalt zur linken Tür ab. Kleb vorher zwei Streifen 2-mm-Band darauf, einen für jede Tür.'],
   'Die Töpfe nicht durchbohren: Von 19 mm bleiben nur 6,5 stehen. Stell den Tiefenanschlag an einem Rest ein.'),
  ('Türen einhängen', 'Schrauben liegen bei den Scharnieren', [
-  'Kleb das Dichtband rundum auf die Vorderkanten. Es drückt sich von 4 auf etwa 3 mm zusammen.',
+  'Kleb das P-Profil rundum auf die Vorderkanten. Zwischen Tür und Schrank sollen davon 3 mm bleiben.',
   f'Die Scharnierplatten sitzen {PLATE_Y} statt der üblichen 37 mm hinter der Vorderkante, weil die Dichtung die Tür etwas abhält. Bau das zuerst an zwei Reststücken nach und vergleiche es mit dem Blatt zu deinen Scharnieren.',
-  'Stell die Türen so ein, dass oben und in der Mitte 4 mm Luft bleiben.',
-  'Die linke Tür geht immer zuerst auf.'], 'Häng dich nie an eine offene Tür, solange der Schrank nicht an der Wand fest ist.'),
+  f'Schraub je Tür zwei Magnetschnäpper an, einen auf den Boden und einen unter die Querleiste, {CATCH_X} mm neben der Mitte. Sie ziehen die Türen an die Dichtung, die Scharniere allein sind dafür wohl zu schwach.',
+  'Stell die Türen so ein, dass oben und in der Mitte 4 mm Luft bleiben. Klemm dann rundum einen Papierstreifen ein: Rutscht er ohne Widerstand heraus, stell dort nach.',
+  'Die linke Tür geht immer zuerst auf.'], 'Häng dich nie an eine offene Tür.'),
  ('Strom und Licht anschließen', '', [
-  'Steck das Netzteil ein und miss am Stecker: 24 Volt zwischen den Stiften 1 und 4 (plus) und 2 und 3 (minus). Danach ausstecken.',
-  'Schneid den Stecker ab. Je zwei Adern gehören zusammen, sie gehen in je eine Klemme und von dort mit 2 × 2,5 mm² durch die gedruckte Tülle nach oben zum Sicherungskasten. Ab hier nimmt der Händler das Netzteil nicht mehr zurück.',
-  'Kleb das LED-Band ein: an jeder Seite 414 und 224 mm, unter die Querleiste 840 mm. Schneiden nur an den Markierungen.',
+  'Schraub den Sicherungskasten innen an die linke Seite, 180 bis 236 mm hinter der Vorderkante und 880 bis 962 mm über dem Fußboden. Der Dimmer passt direkt dahinter.',
+  'Führ das dicke Kabel hinten an der Seite hoch. Auf die Enden am Kasten kommen Kabelschuhe, schau vorher nach der Größe seiner Schrauben.',
+  'Kleb das LED-Band ein: an jeder Seite 414 und 224 mm, dazu 840 mm hinter der Querleiste unter die Arbeitsplatte. Schneiden nur an den Markierungen, die Stücke verbindest du mit Steckverbindern und Kabel.',
   'Licht und Lüfter bekommen eine Sicherung mit 3 Ampere. Der Dimmer sitzt nur vor dem Licht, der Lüfter läuft immer.'],
   'Alles stromlos anschließen. Prüf plus und minus, bevor du die Sicherung steckst.'),
  ('Trockenmittel und Lüfter einsetzen', '4 Schrauben 3 × 35', [
@@ -64,13 +69,13 @@ ETAPPEN = [
   'Kleb Schaumstoff unter den Lüfter und schraub ihn auf den Deckel. Er bläst nach unten durch das Gel.',
   'Der Kasten steht auf den unteren Rohren, knapp rechts der Mitte. Links davon bleibt Platz für den Trockner.',
   'Wird das Gel blass oder grün, trocknest du es bei 110 bis 120 °C auf dem Backblech und lässt es abkühlen.'], ''),
- ('Festschrauben, beladen, Drucker drauf', 'Dübel und Schrauben für deine Wand', [
-  f'Schieb den Schrank an die Wand und richte ihn aus. Schraub die zwei Wandwinkel fest, {WALL_X[1]} mm links und rechts der Mitte. Sie verschwinden hinter dem Drucker.',
-  'Setz die Sockelleiste mit den Magneten ein.',
+ ('Festschrauben, beladen, Drucker drauf', '8 Schrauben 5 × 30, dazu Dübel und Schrauben für deine Wand', [
+  f'Schieb den Schrank an die Wand und richte ihn aus. Schraub die zwei Wandwinkel erst auf die Arbeitsplatte, {WALL_X[1]} mm links und rechts der Mitte, dann an die Wand. Sie verschwinden hinter dem Drucker.',
+  f'Schraub die Gegenplatten an die Sockelleiste und setz sie ein, {PLINTH_Y - Y_SIDE} mm hinter der Vorderkante der Seiten.',
   'Belade von unten nach oben. Oben passen 12 Rollen, in die Mitte 12, unten 5 neben das Trockenmittel und noch einmal 5, solange der Trockner fehlt.',
-  'Lies nach einem Tag das Hygrometer ab. Bleibt es über 30 %, sind Dichtung oder Silikagel dran.'],
+  'Lies nach einem Tag das Hygrometer ab. Bleibt es über 30 %, prüf zuerst die Dichtung mit dem Papierstreifen und dann das Silikagel.'],
   'Erst festschrauben, dann beladen. Häng einen Rauchmelder darüber und lass den Drucker nicht unbeaufsichtigt laufen: Spanplatte brennt.')]),
-('Etappe 2: der Farbwechsler', 'Der Wechsler ist ein TradRack von Annex Engineering. Druckdateien, Teileliste und die genaue Montage kommen aus dem <a href="https://github.com/Annex-Engineering/TradRack" target="_blank" rel="noopener">Originalprojekt</a>, hier siehst du, wie er in deinen Schrank kommt. Die Gestelle der Aufwickler sind als Modell fertig, die Druckdateien dafür zeichne ich erst nach deiner Testspur.', [
+('Etappe 2: der Farbwechsler', 'Der Wechsler ist ein TradRack von Annex Engineering. Druckdateien, Teileliste und die genaue Montage kommen aus dem <a href="https://github.com/Annex-Engineering/TradRack" target="_blank" rel="noopener">Originalprojekt</a>, hier siehst du, wie er in deinen Schrank kommt. Aufwickler und Gehäuse der Steuerung sind als Modell fertig, die Druckdateien dafür zeichne ich erst, wenn deine Testspur läuft.', [
  ('Einen Aufwickler bauen', '', [
   'Er klemmt auf den zwei oberen Rohren. Die Rolle liegt auf der Trommel hinten und der Laufrolle vorn.',
   'Schiebt der Wechsler Filament zurück, dreht es über ein Rad mit Freilauf die Trommel, und die Rolle wickelt auf. Einen Motor braucht er nicht.',
@@ -105,20 +110,20 @@ ETAPPEN = [
   f'Stell den Drucker auf und bohr dann das Loch für Schlauch und USB-Kabel in die Arbeitsplatte: 35 mm, {f(TOP_W / 2 - OUTLET[0])} mm von rechts und {f(OUTLET[1] - Y_TOP)} mm von vorn.',
   'Am Druckkopf braucht es einen Filamentsensor. Der Schlauch wird nur gesteckt, damit nichts abreißt.',
   'Kontakte an den Türen halten den Schlitten an, sobald du öffnest.'], '')]),
-('Etappe 3: der Trockner', 'Ein kleiner gedämmter Kasten unten links trocknet fünf Rollen auf einmal. Schaltplan und Programm für die Heizung sind noch nicht fertig. Bau ihn erst, wenn der Wechsler läuft und ich dir beides gegeben habe.', [
+('Etappe 3: der Trockner', 'Ein kleiner gedämmter Kasten unten links trocknet fünf Rollen auf einmal. Schaltplan, Programm und Druckdateien dafür sind noch nicht fertig. Bau ihn erst, wenn der Wechsler läuft und ich dir alles gegeben habe.', [
+ ('Abluft durch die Wand', '', [
+  f'Bohr jetzt L1 und L2 in die linke Seite: 35 mm, {VENTS_Y - Y_SIDE} mm hinter der Vorderkante, {VENTS_Z[0]} und {VENTS_Z[1]} mm hoch.',
+  'Steck die gedruckten Rohre hinein. Feuchte Luft geht so ins Zimmer und nicht in den Schrank.',
+  'Lass links vom Schrank 100 mm frei.'], ''),
  ('Dämmkasten einsetzen', '', [
   'Schneid aus der Dämmplatte: Boden und Decke je 430 × 334 mm, zwei Seiten 334 × 242, Rückwand 390 × 242 und den Deckel 424 × 256. Alles passt auf eine Platte 1200 × 600.',
-  'Zieh die zwei unteren Rohre heraus, stell den Kasten hinein und schieb sie wieder durch.',
-  'Die Fugen mit Alu-Klebeband schließen.'], ''),
+  f'Zieh die zwei unteren Rohre heraus. Halt die Seiten vom Kasten an und zeichne die Löcher an: beide für die Rohre mit {TUBE_HOLE} mm, die linke dazu für die Abluft mit 35 mm.',
+  'Stell den Kasten hinein, schieb die Rohre wieder durch und schließ die Fugen mit Alu-Klebeband.'], ''),
  ('Heizung und Hitzeschild', '', [
   'Kante das Hitzeschild aus Blech, 350 mm breit, 87 tief und 207 hoch, mit 10 mm Luft zur Dämmung.',
   'Heizer und zwei Lüfter sitzen im Blechkasten davor. Die Luft strömt von unten nach oben.',
   'Zwei Abschalter liegen hintereinander in der Heizleitung: der Bimetallschalter in der Luft und die Thermosicherung am Gehäuse. Beide arbeiten ohne die Steuerung.'],
   'Die Dämmplatte hält auf Dauer nur etwa 90 °C aus. Ohne beide Abschalter bleibt die Heizung aus.'),
- ('Abluft durch die Wand', '', [
-  f'Bohr jetzt L1 und L2 in die linke Seite: 35 mm, {VENTS_Y - Y_SIDE} mm hinter der Vorderkante, {VENTS_Z[0]} und {VENTS_Z[1]} mm hoch.',
-  'Steck die gedruckten Rohre hinein. Feuchte Luft geht so ins Zimmer und nicht in den Schrank.',
-  'Lass links vom Schrank 100 mm frei.'], ''),
  ('Probelauf und erstes Trocknen', '', [
   'Zieh den Lüfter ab und schalte die Heizung ein. Der Bimetallschalter soll sie jetzt ausschalten.',
   'Miss dabei die Temperatur am Gehäuse. Daraus ergibt sich der richtige Wert für die Thermosicherung.',

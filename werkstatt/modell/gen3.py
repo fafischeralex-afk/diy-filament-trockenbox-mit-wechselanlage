@@ -245,7 +245,7 @@ part "Kabeltülle" {
   material "PETG"
   color "#1d1f21"
   made by print(walls: 4, infill: 40)
-  sketch half on xz { half = polygon([[4 mm, 0], [10.8 mm, 0], [10.8 mm, -19.06 mm], [16 mm, -19.06 mm], [16 mm, -23 mm], [6.5 mm, -23 mm], [6.5 mm, -36 mm], [4 mm, -36 mm]]) }
+  sketch half on xz { half = polygon([[4 mm, 0], [10.8 mm, 0], [10.8 mm, -19.06 mm], [16 mm, -19.06 mm], [16 mm, -23 mm], [8.5 mm, -23 mm], [8.5 mm, -36 mm], [4 mm, -36 mm]]) }
   bush = revolve(half, axis: y)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }''')
@@ -353,11 +353,13 @@ def put(name, file, *seats, kind='part', opts='', port='seat'):
         if not isinstance(s, str): f = f'{name}_at_{i + 1}'; joints.append(fr(f, *s)); s = f
         joints.append(fix(f'{name}_joint_{i + 1}', s, f'{name}[{i}].{port}' if n > 1 else f'{name}.{port}'))
 def group(text): uses.append(f'  // {text}')
+CATCH_Y, TURNED = DOOR_BACK + PLATE_T + .16, ('[0, 0, -1]', '[-1, 0, 0]')      # front of the magnetic catches; standing instead of hanging
 O = (0, 0, 0); FLIP = ('[0, 0, 1]', '[-1, 0, 0]')
 group('Korpus aus Zuschnitten')
 put('side_left', 'seite_links.part', (-W / 2, 0, 0)); put('side_right', 'seite_rechts.part', (BAY / 2, 0, 0))
 put('floor', 'boden.part', O); put('back', 'rueckwand.part', O); put('rail', 'querleiste.part', O); put('plinth', 'sockel.part', O)
 put('top_board', 'deckplatte.part', (0, 0, SIDE_H))
+put('plinth_catches', 'magnetschnaepper.part', *[(s * PLINTH_CATCH_X, PLINTH_Y + T + PLATE_T + .16, FLOOR_Z) for s in (-1, 1)])
 put('body_screws_left', 'konfirmat.part', *[f'side_left.screws[{i}]' for i in range(5)]); put('body_screws_right', 'konfirmat.part', *[f'side_right.screws[{i}]' for i in range(5)])
 put('back_screws', 'holzschraube.part', *[f'back.screws[{i}]' for i in range(len(BACK_SCREWS))]); put('rail_screws', 'holzschraube.part', 'rail.up[0]', 'rail.up[1]', opts='length: 70 mm')
 put('top_brackets_left', 'moebelwinkel.part', *[(-BAY / 2 + .12, y, SIDE_H - .12) for y in TOP_BRACKETS_Y]); put('top_brackets_right', 'moebelwinkel.part', *[(BAY / 2 - .12, y, SIDE_H - .12, *FLIP) for y in TOP_BRACKETS_Y])
@@ -370,6 +372,8 @@ for side, sg, mir in (('left', -1, ''), ('right', 1, 'mirror: yz')):
                f'  joint door_{side[0]} = revolute(hinge_{side}, door_{side}.hinge, same_way: true, limit: {"0..110" if sg < 0 else "-110..0"} deg, at: {-sg * 105} deg)']
     put(f'pane_{side}', 'scheibe.part', f'door_{side}.inside', opts=mir, port='inside'); put(f'clamp_{side}', 'klemmrahmen.part', f'door_{side}.inside', opts=mir, port='inside')
     put(f'handle_{side}', 'griff.part', f'door_{side}.grip', opts=mir)
+    put(f'catch_plates_{side}', 'magnetplatte.part', f'door_{side}.plate_low', f'door_{side}.plate_high', opts=mir)
+    put(f'catches_{side}', 'magnetschnaepper.part', (sg * CATCH_X, CATCH_Y, CATCH_Z[0], *TURNED), (sg * CATCH_X, CATCH_Y, CATCH_Z[1]))
     put(f'hinge_cups_{side}', 'scharniertopf.part', *[f'door_{side}.cup[{i}]' for i in range(len(HINGE_Z))])
     put(f'hinge_arms_{side}', 'scharnierarm.part', *[(sg * BAY / 2, Y_SIDE, DOOR_Z + z, '[0, 0, 1]', f'[{-sg}, 0, 0]') for z in HINGE_Z], opts=mir)
 put('strip', 'schlagleiste.part', 'door_right.inside', opts='mirror: yz', port='inside')

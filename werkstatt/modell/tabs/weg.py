@@ -21,8 +21,8 @@ ox, oy = OUTLET; v = "max((t - 0.2) / 0.8, 0)"
 out = [f"if(t < 0.2, {xc}, {xc} + ({ox} mm - {xc}) * sin(90 deg * min({v} / 0.6, 1)))",
        f"if(t < 0.2, 122 mm - 150 mm * t, 92 mm + {oy - 92} mm * min({v} / 0.6, 1))",
        f"if(t < 0.2, {ZL} mm + 100 mm * t * t, {ZL + 4} mm + {H + 90 - ZL} mm * (1 - cos(90 deg * max({v} - 0.3, 0) / 0.7)))"]
-hide = [f"{p}_{side}" for side in ("left", "right") for p in ("door", "pane", "clamp", "handle", "hinge_cups", "hinge_arms", "side", "body_screws", "top_brackets", "tube_caps")] \
-     + ["strip", "seal", "floor", "back", "back_screws", "rail_screws", "rail", "plinth", "top_board", "top_brackets_back", "wall_brackets", "side_lights", "side_lights_top", "top_light", "tubes", "row_lager", "row_mitte",
+hide = [f"{p}_{side}" for side in ("left", "right") for p in ("door", "pane", "clamp", "handle", "hinge_cups", "catch_plates", "catches", "hinge_arms", "side", "body_screws", "top_brackets", "tube_caps")] \
+     + ["strip", "seal", "plinth_catches", "floor", "back", "back_screws", "rail_screws", "rail", "plinth", "top_board", "top_brackets_back", "wall_brackets", "side_lights", "side_lights_top", "top_light", "tubes", "row_lager", "row_mitte",
         "supply", "supply_straps", "gland", "cable", "fuses", "dryer", "dryer_lid", "shield", "heater", "vents", "desiccant", "desiccant_lid", "fan", "controller", "display"] \
      + [f"drying_{i}" for i in range(1, 6)] + [f"hose_{i}" for i in range(1, 13)]
 tab = {

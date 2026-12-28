@@ -55,7 +55,7 @@ export class Ansicht {
     this.boden = new THREE.Mesh(new THREE.CircleGeometry(2600, 64), new THREE.ShadowMaterial({ opacity: .16 })); this.boden.rotation.x = -Math.PI / 2; this.boden.receiveShadow = true; s.add(this.boden);
     this.kam = new THREE.PerspectiveCamera(26, 4 / 3, 60, 16000);
     this.wurzel = new THREE.Group(); this.wurzel.rotation.x = -Math.PI / 2; s.add(this.wurzel);
-    this.kanten = new Map(); this.stoffe = new Map(); this.netze = modell.teile.map(t => this.netz(t)); this.drucker();
+    this.kanten = new Map(); this.stoffe = new Map(); this.netze = modell.teile.map(t => this.netz(t)); this.stopfen(); this.drucker();
     if (!festesBild) {
       const c = this.steuer = new OrbitControls(this.kam, leinwand); c.enableDamping = true; c.dampingFactor = .12; c.minDistance = 300; c.maxDistance = 9000; c.addEventListener('change', () => this.bitte());
       new ResizeObserver(() => this.groesse()).observe(leinwand.parentElement);
@@ -84,6 +84,17 @@ export class Ansicht {
     if (art === 'schlauch' && weise !== 'alt') Object.assign(o, { transparent: true, opacity: .85 });
     const s = new THREE.MeshStandardMaterial(o); this.stoffe.set(k, s); return s;
   }
+  stopfen() {   // L1, L2 und das Loch in der Arbeitsplatte bohrt man erst später: bis dahin füllt ein Stück Brett sie aus, und der gezeichnete Lochrand ist weg
+    for (const [brett, nr, art, farbe, x, y, z, dicke] of [['side_left', 1, 'seite_links', '#2b2d30', -476.5, 320, 152, 19], ['side_left', 2, 'seite_links', '#2b2d30', -476.5, 320, 292, 19], ['top_board', 1, 'deckplatte', '#b98a54', 370, 110, 1031, 38]]) {
+      const quer = art !== 'deckplatte', eltern = this.netze.find(n => n.userData.id === brett), p = eltern.kante.geometry.attributes.position, v = new THREE.Vector3(), rand = [], rest = [];
+      const imLoch = i => { v.fromBufferAttribute(p, i).applyMatrix4(eltern.userData.lage); return Math.hypot(v.y - y, quer ? v.z - z : v.x - x) < 19; };
+      for (let i = 0; i < p.count; i += 2) (imLoch(i) && imLoch(i + 1) ? rand : rest).push(...p.array.slice(3 * i, 3 * i + 6));
+      const linien = a => new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(a, 3));
+      eltern.kante.geometry = linien(rest); const r = new THREE.LineSegments(linien(rand), eltern.kante.material); eltern.add(r);
+      const g = new THREE.CylinderGeometry(18.6, 18.6, dicke + .4, 64); g.rotateX(Math.PI / 2); if (quer) g.rotateY(Math.PI / 2);
+      const m = this.netz({ id: brett + '_zu_' + nr, art, form: g, farben: Array(3).fill(farbe), lage: new THREE.Matrix4().makeTranslation(x, y, z) }); m.kante.removeFromParent(); m.castShadow = false; m.stopfen = brett; m.rand = r; r.von = eltern; this.netze.push(m);
+    }
+  }
   drucker() {   // einfacher Platzhalter für irgendeinen Drucker, nur für die Größe
     const g = new THREE.Group(), T = 1050, x = -40, y = 300, B = (a, b, c, d, e, f, farbe) => { const m = new THREE.Mesh(new THREE.BoxGeometry(b - a, d - c, f - e), new THREE.MeshStandardMaterial({ color: farbe, roughness: .6 })); m.position.set((a + b) / 2, (c + d) / 2, (e + f) / 2); m.castShadow = m.receiveShadow = true; g.add(m); };
     B(x - 205, x + 205, y - 200, y + 200, T + 6, T + 78, '#3a4046'); for (const s of [-1, 1]) B(x + s * 190 - 18, x + s * 190 + 18, y + 20, y + 60, T + 70, T + 516, '#4a5157');
@@ -94,9 +105,9 @@ export class Ansicht {
   zeige(s) {
     Object.assign(this.stand, s); const z = this.stand, schritt = !!z.neu, wege = z.weg ?? WEG, tuer = z.offen * 105 * Math.PI / 180;
     for (const m of this.netze) {
-      const { id, art, farben, lage } = m.userData;
+      const { art, farben, lage } = m.userData, id = m.stopfen ?? m.userData.id;   // ein Stopfen gehört zu seinem Brett
       const weise = !schritt ? (passt(id, z.glas) ? 'glas' : 'echt') : passt(id, z.neu) ? 'neu' : passt(id, z.glas) ? 'glas' : passt(id, z.alt) ? 'alt' : null;
-      m.visible = weise !== null && !passt(id, z.ohne) && (schritt || id !== 'printer' || !!z.drucker); if (!m.visible) continue;
+      m.visible = weise !== null && !passt(id, z.ohne) && (schritt || id !== 'printer' || !!z.drucker) && !(m.stopfen && (weise === 'glas' || passt(m.userData.id, z.gebohrt))); if (m.rand) { m.rand.visible = !m.visible; m.rand.material = m.rand.von.kante.material; } if (!m.visible) continue;
       const M = new THREE.Matrix4();
       if (z.zug > 0 && (!schritt || weise === 'neu')) M.makeTranslation(...wegVon(id, wege).map(a => a * z.zug));
       if (tuer && TUER.test(id)) { const li = /left/.test(id), a = V3(li ? -483 : 483, 5, 0); M.multiply(new THREE.Matrix4().makeTranslation(a.x, a.y, 0)).multiply(new THREE.Matrix4().makeRotationZ(li ? -tuer : tuer)).multiply(new THREE.Matrix4().makeTranslation(-a.x, -a.y, 0)); }
@@ -107,6 +118,7 @@ export class Ansicht {
       m.matrix.copy(M.multiply(lage)); m.matrixWorldNeedsUpdate = true;
       if (art === 'drucker') { for (const c of m.children) { c.material.transparent = false; } continue; }
       m.material = farben.map(f => this.stoff(art, f, weise)); m.castShadow = weise !== 'glas' && art !== 'scheibe'; m.renderOrder = weise === 'glas' ? 3 : art === 'scheibe' ? 2 : 0;
+      if (m.stopfen) continue;
       m.kante.material = weise === 'neu' ? this.linie('#1c1f21', .75) : weise === 'echt' ? this.linie(BRETT.has(art) ? '#6d747a' : '#1c1f21', .4) : this.linie('#7e8886', weise === 'glas' ? .45 : .55);
       m.kante.visible = art !== 'schlauch' && !(weise === 'echt' && art === 'dichtung');
     }

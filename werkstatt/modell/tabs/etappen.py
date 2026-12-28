@@ -7,7 +7,7 @@ t = {"title": "Etappen", "about": "Was zuerst gebaut wird und was es ungefähr k
  "headline": "In drei Etappen",
  "note": "Jede Etappe ist für sich nutzbar. Preise sind Richtwerte vom Dezember 2026, zum Teil geschätzt.",
  "look": [-0.45, -1, 0.18],
- "hide": [f"{p}_{side}" for side in ("left", "right") for p in ("door", "pane", "clamp", "handle", "hinge_cups")] + ["strip"],
+ "hide": [f"{p}_{side}" for side in ("left", "right") for p in ("door", "pane", "clamp", "handle", "hinge_cups", "catch_plates")] + ["strip"],
  "faint": ["side_right", "back", "top_board"],
  "rows": [
   {"name": "1. Schrank und Lager", "parts": ["side_left", "side_right", "floor", "back", "rail", "plinth", "top_board", "body_screws_left", "body_screws_right", "back_screws", "rail_screws", "top_brackets_left", "top_brackets_right", "top_brackets_back", "wall_brackets", "hinge_arms_left", "hinge_arms_right", "seal", "tubes", "tube_caps_left", "tube_caps_right", "row_lager", "row_geladen", "row_mitte", "side_lights", "side_lights_top", "top_light", "desiccant", "desiccant_lid", "fan", "supply", "supply_straps", "fuses", "cable", "gland"], "color": "#8b939a", "value": K["e1"], "note": "Schrank mit Fenstern, Licht und trockener Luft, der Drucker kann schon darauf stehen. Danach lagern alle Rollen trocken."},

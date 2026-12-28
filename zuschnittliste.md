@@ -30,8 +30,8 @@ Dünne Kante (unter 0,5 mm) musst du nicht abziehen. Du brauchst etwa 16 m in 22
 | Querleiste oben | 1 | 934 × 50 | aus dem Streifen, Kante unten |
 | Sockelleiste | 1 | 932 × 58 | aus dem Streifen, 2 kürzer, damit sie sich abnehmen lässt |
 | Tragrohr | 6 | 972 lang | Stahlrohr 21,3 × 2,65 (halbes Zoll), als 1-m-Stücke kaufen |
-| Scheibe | 2 | 373 × 573 | Polycarbonat klar, 4 dick |
-| Schlagleiste | 1 | 877 lang | Aluminium 40 × 2, auf 38 breit |
+| Scheibe | 2 | 373 × 563 | Polycarbonat klar, 4 dick |
+| Schlagleiste | 1 | 877 lang | Aluminium 40 × 2 |
 
 Die Klemmleisten für die Scheiben kommen aus dem 3D-Drucker, die Dateien liegen in `3d_modell/druckteile`.
 
@@ -63,10 +63,12 @@ Gezeichnet ist die linke Seite von innen, das ist zugleich die rechte von außen
 
 Gezeichnet ist die linke Tür von vorn, die rechte ist gespiegelt.
 
-- **Fenster:** 353 × 553 aussägen. Die Scheibe liegt innen 10 auf dem Rand, die Klemmleisten schraubst du daneben fest. Fräsen musst du nichts.
+- **Fenster:** 353 × 543 aussägen. Die Scheibe liegt innen 10 auf dem Rand, die Klemmleisten schraubst du daneben fest. Fräsen musst du nichts.
 - **Scharniere (blau):** innen 35 Durchmesser und 12,5 tief, nicht durchbohren.
 - **Scharnierplatten an den Seiten:** 34 hinter der Vorderkante, Mitte auf 152, 638 und 934 über dem Fußboden, je zwei Schrauben mit 32 Abstand. Üblich sind 37, hier hält die Dichtung die Tür aber 3 mm ab. Bau das zuerst an zwei Reststücken nach und vergleiche es mit dem Blatt, das den Scharnieren beiliegt.
-- **Griff:** zwei Löcher 4,5 mit 160 Abstand, das untere 560 über der Türunterkante.
+- **Griff:** zwei Löcher 4,5 mit 160 Abstand, 30 vom freien Rand, 560 und 720 über der Türunterkante.
+- **Schlagleiste:** innen an der rechten Tür, 20 über der Türunterkante. 23 liegen auf der Tür, der Rest steht zur linken über. Fünf Schrauben 3 × 16.
+- **Magnetschnäpper:** je Tür einer auf dem Boden und einer unter der Querleiste, 72 neben der Mitte vom Schrank.
 
 ## Arbeitsplatte und Boden
 
@@ -86,8 +88,8 @@ Spanplatte reißt ohne Vorbohren. Die Schrauben sind im 3D-Modell in voller Län
 | Rückwand an den Boden | 5 Stück 4 × 50 | wie oben | 9,5 über der Unterkante: Mitte, 185 und 370 nach links und rechts |
 | Querleiste an die Arbeitsplatte | 2 Stück 4 × 70 von unten | 4,5 durch die Leiste | 250 links und rechts der Mitte |
 | Möbelwinkel unter der Arbeitsplatte | 6 Winkel 30 × 30 | 2 | je Seite 91 und 496 hinter der Vorderkante, hinten 250 links und rechts der Mitte |
-| Wandwinkel auf der Arbeitsplatte | 2 Winkel 60 × 60 × 60, 3 dick | 3 | 330 links und rechts der Mitte, Dübel passend zur Wand |
+| Wandwinkel auf der Arbeitsplatte | 2 Winkel 60 × 60 × 60, 3 dick, mit 8 Stück 5 × 30 | 3 | 330 links und rechts der Mitte, Dübel passend zur Wand |
 
 - **Gleiter** ganz nach vorn setzen, höchstens 10 hinter die Vorderkante, sonst kippt der Schrank leichter.
-- **Sockelleiste:** hält mit zwei Magnetschnäppern, dahinter liegt das Netzteil.
+- **Sockelleiste:** 40 hinter der Vorderkante der Seiten. Sie hält mit zwei Magnetschnäppern unter dem Boden, 300 links und rechts der Mitte, dahinter liegt das Netzteil.
 - **Große Bohrer:** nur zwei, Forstner 22 und Forstner 35.

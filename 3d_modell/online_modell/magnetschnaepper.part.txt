@@ -1,0 +1,11 @@
+partdown 3
+part "Magnetschnäpper" {
+  // Vier ziehen die Türen an die Dichtung, zwei halten die Sockelleiste
+  material "ABS" (density: 2500 kg/m3, modulus: 2 GPa, yield: 40 MPa)
+  color "#4a3a2c"
+  bought
+  designation "Magnetschnäpper 4 kg, 45 × 14 × 15 mm, mit Gegenplatte"
+  sketch plan on xy(-0.06 mm) { catch = rect(45 mm, 15 mm, center: [0, 7.5 mm]) }
+  catch = extrude(plan, 13.9 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

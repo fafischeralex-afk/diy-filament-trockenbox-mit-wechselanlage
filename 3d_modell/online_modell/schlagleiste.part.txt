@@ -1,11 +1,11 @@
 partdown 3
 part "Schlagleiste" {
-  // Sitzt innen an der rechten Tür und deckt den Spalt zur linken ab; darunter Dichtband. Deshalb die linke Tür zuerst öffnen
+  // Aluminium 40 × 2, darunter 2 mm Dichtband. Sitzt innen an der rechten Tür und deckt den Spalt zur linken ab. Deshalb die linke Tür zuerst öffnen
   use door = part("tuer.part")
   material "6061-T6"
   color "#2b2e31"
   made by saw then drill
-  sketch plan on xy(20 mm) { strip = rect(38 mm, 3.4 mm, center: [door.w - 3 mm, 1.76 mm]) }
+  sketch plan on xy(20 mm) { strip = rect(40 mm, 3.4 mm, center: [door.w - 3 mm, 1.76 mm]) }
   strip = extrude(plan, 877 mm)
   frame inside = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

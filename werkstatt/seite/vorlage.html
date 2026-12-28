@@ -9,13 +9,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Gabarito:wght@500;700&display=swap">
 <link rel="stylesheet" href="stil.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./three/three.module.js","three/addons/controls/":"./three/"}}</script>
 </head>
 <body>
 <header class="titel">
   <picture class="tag"><source media="(max-width: 760px)" srcset="bilder/titel_hoch.webp"><img src="bilder/titel.webp" width="1920" height="940" alt="Schwarzer Schrank mit Eichenplatte, darin zwei Reihen bunter Filamentrollen, obendrauf ein 3D-Drucker"></picture>
   <picture class="nacht"><source media="(max-width: 760px)" srcset="bilder/titel_abend_hoch.webp"><img src="bilder/titel_abend.webp" width="1920" height="940" loading="lazy" alt="Der Schrank am Abend, innen beleuchtet"></picture>
-  <div class="ueber"><h1>Filament&shy;schrank zum Selberbauen</h1><p>Er lagert 34 Rollen trocken, und dein Drucker wechselt daraus selbst zwischen zwölf Farben.</p></div>
+  <div class="ueber"><h1>Filament&shy;schrank zum Selberbauen</h1><p>Er soll 34 Rollen trocken halten, und dein Drucker soll daraus selbst zwischen zwölf Farben wechseln.</p></div>
 </header>
 <nav class="leiste" aria-label="Abschnitte"><div><a href="#ansehen">Ansehen</a><a href="#innen">Innen</a><a href="#kosten">Kosten</a><a href="#einkaufen">Einkaufen</a><a href="#zuschneiden">Zuschneiden</a><a href="#drucken">Drucken</a><a href="#strom">Strom</a><a href="#zusammenbauen">Zusammenbauen</a><a href="#einrichten">Einrichten</a><a href="#spaeter">Mehr Spuren</a><a href="#offen">Geprüft und offen</a></div></nav>
 <main>
@@ -52,13 +52,13 @@
 <section id="kosten">
   <h2>Das kostet er</h2>
   <div class="rollt"><table class="kosten"><thead><tr><th>Etappe</th><th>Danach hast du</th><th>Material</th></tr></thead><tbody>
-    <tr><th scope="row">1. Schrank</th><td>trockenes Lager mit Licht, Drucker obendrauf</td><td>{{S1}}</td></tr>
+    <tr><th scope="row">1. Schrank</th><td>Lager mit Trockenmittel und Licht, Drucker obendrauf</td><td>{{S1}}</td></tr>
     <tr><th scope="row">2. Farbwechsler</th><td>zwölf Farben oder Materialien in einem Druck</td><td>{{S2}}</td></tr>
     <tr><th scope="row">3. Trockner</th><td>fünf Rollen auf einmal trocknen</td><td>{{S3}}</td></tr>
     <tr class="summe"><th scope="row">Zusammen</th><td></td><td>{{SG}}</td></tr>
     <tr><th scope="row">Später</th><td>die Spuren 13 bis 24</td><td>{{SPAET}}</td></tr>
   </tbody></table></div>
-  <p>Versand ist drin, Werkzeug nicht. Hast du Schrauben, Filament, Klemmen und ein Kaltgerätekabel schon da, kostet Etappe 1 etwa {{E1SPAR}}. Preise vom {{PREISE}}, aus Suchergebnissen abgelesen. Wo „ca.“ steht, habe ich geschätzt.</p>
+  <p>Versand ist drin, Werkzeug nicht. Hast du Schrauben, Filament, Klemmen, Kabelschuhe, Rauchmelder und ein Kaltgerätekabel schon da, kostet Etappe 1 etwa {{E1SPAR}}. Preise vom {{PREISE}}, aus Suchergebnissen abgelesen. Wo „ca.“ steht, habe ich geschätzt.</p>
   <h3>So bestellst du</h3>
   <ol class="folge">
     <li><b>Drucker messen.</b> Schieb das Bett ganz nach hinten und ganz nach vorn. Von der hintersten bis zur vordersten Stelle, mit Kabeln, müssen es unter 600 mm sein.</li>
@@ -72,9 +72,9 @@
   <p>Hak ab, was du hast. Die Summe zeigt, was noch fehlt. Die Haken bleiben auf diesem Gerät gespeichert.</p>
   <details class="korb" open><summary><h3>Etappe 1: Schrank</h3><output class="noch" data-korb></output></summary>{{L1}}</details>
   <details class="korb"><summary><h3>Etappe 2: Farbwechsler</h3><output class="noch" data-korb></output></summary><p>Die Kleinteile für den Wechsler stehen einzeln in der <a href="https://docs.google.com/spreadsheets/d/1SKBtkgSVPqqGEjftI6v6i6T5Bh3Phx-4YXsJYH17ggs/edit?usp=sharing" target="_blank" rel="noopener">Teileliste von TradRack</a>. Einen Raspberry Pi oder Mini-PC hast du schon.</p>{{L2}}</details>
-  <details class="korb"><summary><h3>Etappe 3: Trockner</h3><output class="noch" data-korb></output></summary><p>Noch nicht bestellen. Schaltplan und Programm für die Heizung fehlen noch.</p>{{L3}}</details>
+  <details class="korb"><summary><h3>Etappe 3: Trockner</h3><output class="noch" data-korb></output></summary><p>Noch nicht bestellen. Schaltplan, Programm und Druckdateien fehlen noch.</p>{{L3}}</details>
   <h3>Werkzeug</h3>
-  <p>Kapp- oder Metallsäge für die Rohre, Stichsäge oder Oberfräse für die Fenster, Akkuschrauber, Forstnerbohrer 22 und 35 mm, Bohrer 2, 3, 4,5, 5 und 7 mm, Kegelsenker, Bügeleisen, vier Zwingen, Winkel, Kantbank, Multimeter, Seitenschneider.</p>
+  <p>Kapp- oder Metallsäge für die Rohre, Stichsäge oder Oberfräse für die Fenster, Akkuschrauber, Forstnerbohrer 22 und 35 mm, Bohrer 2, 3, 4,5, 5 und 7 mm, Kegelsenker, Bügeleisen, vier Zwingen, Winkel, Kantbank, Multimeter mit Durchgangsprüfer, Seitenschneider, Crimpzange für Kabelschuhe.</p>
 </section>
 
 <section id="zuschneiden">
@@ -87,13 +87,13 @@
     <tr><th scope="row">Querleiste</th><td>1</td><td class="fest">934 × 50</td><td>aus dem Streifen</td></tr>
     <tr><th scope="row">Sockelleiste</th><td>1</td><td class="fest">932 × 58</td><td>aus dem Streifen, etwas kürzer, damit sie sich abnehmen lässt</td></tr>
     <tr><th scope="row">Tragrohr</th><td>6</td><td class="fest">{{ROHR}} lang</td><td>Stahlrohr 21,3 × 2,65</td></tr>
-    <tr><th scope="row">Schlagleiste</th><td>1</td><td class="fest">{{STANGE}} × 38</td><td>Aluminium 40 × 2</td></tr>
+    <tr><th scope="row">Schlagleiste</th><td>1</td><td class="fest">{{STANGE}} lang</td><td>Aluminium 40 × 2</td></tr>
     <tr><th scope="row">Scheibe</th><td>2</td><td class="fest">{{PANE}}</td><td>Polycarbonat 4 mm, kommt fertig geschnitten</td></tr>
   </tbody></table></div>
   <div class="planpaar">
     <div><h3>Seiten</h3><p>Gezeichnet ist die linke Seite von innen, das ist auch die rechte von außen. Beide zusammen durchbohren.</p><figure class="rollt">{{SEITE}}</figure></div>
     <div class="rollt"><table class="dicht"><thead><tr><th>Loch</th><th>Bohrer</th><th>von vorn</th><th>von unten</th><th>wofür</th></tr></thead><tbody>{{LOECHER}}</tbody></table></div>
-    <div><h3>Türen</h3><p>Die linke Tür von vorn, die rechte ist gespiegelt. Blau sind die Scharniertöpfe, 35 mm und innen 12,5 tief.</p><figure class="rollt">{{TUER}}</figure></div>
+    <div><h3>Türen</h3><p>Die linke Tür von vorn, die rechte ist gespiegelt. Blau sind die Scharniertöpfe, 35 mm und innen 12,5 tief, rot die zwei Löcher für den Griff.</p><figure class="rollt">{{TUER}}</figure></div>
     <div><h3>Arbeitsplatte</h3><p>Ein Loch mit 35 mm für Schlauch und USB-Kabel, erst in Etappe 2. Sitzt der Filamenteingang deines Druckers links, bohrst du es dort.</p><figure class="rollt">{{PLATTE}}</figure>
     <h3>Rückwand</h3><p>Seitlich zwölf Schrauben auf {{BACKS}} mm über der Unterkante. Unten fünf in den Boden: in der Mitte und je 185 und 370 mm daneben. Alle 9,5 mm vom Rand.</p></div>
   </div>
@@ -116,7 +116,7 @@
   <figure class="rollt">{{STROM}}</figure>
   <ul class="zeichen"><li><i class="dick"></i>2,5 mm²</li><li><i class="mittel"></i>1,5 mm²</li><li><i class="duenn"></i>0,75 mm²</li><li><i class="daten"></i>Steuerleitung</li><li><i class="feld e2"></i>ab Etappe 2</li><li><i class="feld e3"></i>ab Etappe 3</li></ul>
   <div class="rollt"><table><thead><tr><th>Stecker vom Netzteil</th><th>Stift</th><th>gemessen</th></tr></thead><tbody><tr><th scope="row">Plus</th><td>1 und 4</td><td>24 V gegen Minus</td></tr><tr><th scope="row">Minus</th><td>2 und 3</td><td>0 V</td></tr></tbody></table></div>
-  <p class="achtung"><b>Achtung.</b> Miss selbst nach, bevor du den Stecker abschneidest. Verlass dich nicht auf Aderfarben. Lass die Verdrahtung ansehen, wenn du damit unsicher bist.</p>
+  <p class="achtung"><b>Achtung.</b> Miss selbst nach, bevor du den Stecker abschneidest. Verlass dich nicht auf Aderfarben. Minus ist im Netzteil mit der Erde verbunden, manche Datenblätter nennen Stift 3 deshalb Erde. Lass die Verdrahtung ansehen, wenn du damit unsicher bist.</p>
 </section>
 
 <section id="zusammenbauen">
@@ -180,6 +180,8 @@ MMU_SOAKTEST_LOAD_SEQUENCE LOOP=10</code></pre></li>
     <li>Ob dein Drucker saubere Filamentspitzen formt. Daran hängt der ganze Wechsler.</li>
     <li>Ob die Aufwickler jede Rolle sauber aufwickeln.</li>
     <li>Ob Scharniere, Kappen und Klemmleisten passen. Dafür sind die Proben da.</li>
+    <li>Ob Scharniere und Magnete die Dichtung rundum andrücken.</li>
+    <li>Wie viel die sechs kleinen Winkel unter der Arbeitsplatte halten. Gerechnet habe ich sie nicht, und über sie hängt der Schrank an der Wand.</li>
     <li>Wie trocken es im Schrank wird und wie laut er ist.</li>
     <li>Wie gut die Wandwinkel in deiner Wand und in der Spanplatte halten.</li>
     <li>Welche Temperatur die Heizung bei stehendem Lüfter erreicht.</li>

@@ -16,11 +16,13 @@
   "clamp_left",
   "handle_left",
   "hinge_cups_left",
+  "catch_plates_left",
   "door_right",
   "pane_right",
   "clamp_right",
   "handle_right",
   "hinge_cups_right",
+  "catch_plates_right",
   "strip"
  ],
  "faint": [
@@ -69,7 +71,7 @@
     "gland"
    ],
    "color": "#8b939a",
-   "value": "570 €",
+   "value": "630 €",
    "note": "Schrank mit Fenstern, Licht und trockener Luft, der Drucker kann schon darauf stehen. Danach lagern alle Rollen trocken."
   },
   {
@@ -122,7 +124,7 @@
   },
   {
    "name": "Etappe 1 bis 3 zusammen",
-   "value": "950 €",
+   "value": "1010 €",
    "note": "Mit Versand, ohne Werkzeug und ohne den Rechner für Klipper."
   }
  ]

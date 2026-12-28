@@ -1,0 +1,11 @@
+partdown 3
+part "Gegenplatte" {
+  // Gehört zum Magnetschnäpper
+  material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 235 MPa)
+  color "#c9ced2"
+  bought
+  designation ""
+  sketch plan on xz(-0.06 mm) { plate = rect(45 mm, 12 mm, center: [0, 0]) }
+  plate = extrude(plan, 1 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

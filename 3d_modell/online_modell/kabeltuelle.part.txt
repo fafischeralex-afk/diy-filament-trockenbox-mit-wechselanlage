@@ -5,7 +5,7 @@ part "Kabeltülle" {
   material "PETG"
   color "#1d1f21"
   made by print(walls: 4, infill: 40)
-  sketch half on xz { half = polygon([[4 mm, 0], [10.8 mm, 0], [10.8 mm, -19.06 mm], [16 mm, -19.06 mm], [16 mm, -23 mm], [6.5 mm, -23 mm], [6.5 mm, -36 mm], [4 mm, -36 mm]]) }
+  sketch half on xz { half = polygon([[4 mm, 0], [10.8 mm, 0], [10.8 mm, -19.06 mm], [16 mm, -19.06 mm], [16 mm, -23 mm], [8.5 mm, -23 mm], [8.5 mm, -36 mm], [4 mm, -36 mm]]) }
   bush = revolve(half, axis: y)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

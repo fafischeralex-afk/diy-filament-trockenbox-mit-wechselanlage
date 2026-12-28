@@ -10,7 +10,7 @@ part "Tür" {
   param sill = 320 mm in 60..400 mm "Unterkante Fenster"
   let t = 19 mm
   let win_w = w - 2 * border
-  let win_h = h - sill - 73 mm
+  let win_h = h - sill - 83 mm
   sketch leaf_plan on xz { leaf = rect(w, h, center: [w / 2, h / 2]) }
   leaf = extrude(leaf_plan, t)
   sketch window_plan on leaf.front { window = rect(win_w, win_h, center: [w / 2, sill + win_h / 2]) }
@@ -23,4 +23,6 @@ part "Tür" {
   frame inside = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame cup = axis(cups, at: leaf.back)
   frame grip = place(origin: [w - 30 mm, -t, 640 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame plate_low = place(origin: [w - 70 mm, 0, 24 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame plate_high = place(origin: [w - 70 mm, 0, 893 mm], z: [0, 0, 1], x: [1, 0, 0])
 }

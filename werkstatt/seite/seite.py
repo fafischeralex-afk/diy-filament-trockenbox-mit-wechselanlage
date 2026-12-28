@@ -87,13 +87,13 @@ for e, (titel, wort, steps) in enumerate(A.ETAPPEN):
     bau.append(f'<section class="etappe" id="etappe-{e + 1}"><h3>{titel}</h3><p>{wort}</p><ol class="schritte" start="{nr - len(steps) + 1}">{"".join(li)}</ol></section>')
 pts = json.loads((ROOT / 'werkstatt/bericht/offen.pts.json').read_text())
 DRIN = [('Geladene Rollen', 'Zwölf Rollen liegen auf Aufwicklern bereit. Jede hat ihren eigenen Schlauch.'), ('Wechsler', 'Ein Schlitten fährt zur richtigen Spur, schiebt das Filament vor oder holt es zurück. Er hat Platz für 24 Spuren.'), ('Anzeige', 'Zeigt, welche Farbe auf welcher Spur liegt. Ein altes Handy tut es auch.'), ('Auslass', 'Ein Schlauch führt durch die Platte zum Drucker, egal zu welchem.'), ('Trockner', 'Gedämmter Kasten für fünf Rollen. Nur er wird warm.'),
- ('Trockenmittel', '1,8 kg Silikagel, durch das ein Lüfter die Luft bläst.'), ('Lager unten', 'Fünf Rollen, ohne Trockner zehn.'), ('Lager Mitte', 'Zwölf Rollen. Hier kommen später die Spuren 13 bis 24 hin.'), ('Licht', 'Warmes LED-Band an drei Seiten.'), ('Wandwinkel', 'Halten den Schrank, damit er mit offenen Türen nicht kippt.')]
+ ('Trockenmittel', '1,8 kg Silikagel, durch das ein Lüfter die Luft bläst.'), ('Lager unten', 'Fünf Rollen, ohne Trockner zehn.'), ('Lager Mitte', 'Zwölf Rollen. Hier kommen später die Spuren 13 bis 24 hin.'), ('Licht', 'LED-Band an drei Seiten, mit Dimmer.'), ('Wandwinkel', 'Halten den Schrank, damit er mit offenen Türen nicht kippt.')]
 drin = ''.join(f'<div><dt><span class="nr">{i + 1}</span>{a}</dt><dd>{b}</dd></div>' for i, (a, b) in enumerate(DRIN))
 marken = ''.join(f'<span class="nr" style="left:{pts[str(i + 1)][0] / 15:.1f}%;top:{pts[str(i + 1)][1] / 11:.1f}%">{i + 1}</span>' for i in range(10))
 html = (Path(__file__).parent / 'vorlage.html').read_text(encoding='utf8')
 werte = dict(H=H / 10, TOPW=TOP_W // 10, TOPD=TOP_D // 10, S1=rund(s1), S2=rund(s2), S3=rund(s3), SG=rund(sum(round(v / 10) * 10 for v in (s1, s2, s3))), L1=liste(K.E1, 1), L2=liste(K.E2, 2), L3=liste(K.E3, 3), PREISE=K.STAND, SAEGE=saegeplan(), PIR=pirplan(), STROM=strom(), SEITE=svg('bohrplan_seite.svg'), TUER=svg('bohrplan_tuer.svg'), PLATTE=svg('bohrplan_arbeitsplatte.svg'),
- SCHNITT=schnitt, LOECHER=loecher, PROBEN=druck(1), DRUCK=druck(0), HGES=f'{h_ges:.0f}', GGES=f'{round(g_ges, -1):.0f}', BAU=''.join(bau), REGAL1=''.join(regal[:12]), REGAL2=''.join(regal[12:]), DRIN=drin, MARKEN=marken, DATEIEN=DATEIEN, SPAET=SPAET, STANGE=RAIL_Z - FLOOR_TOP - 6, PANE=f'{PANE_W} × {PANE_H}', ROHR=W, HZ=f'{hz[0]}, {hz[1]} und {hz[2]}',
- BACKS=f'{", ".join(map(str, BACK_SIDE[:-1]))} und {BACK_SIDE[-1]}', PLATE=PLATE_Y, E1SPAR=rund(s1 - 18 - 5 - 14 - 12))
+ SCHNITT=schnitt, LOECHER=loecher, PROBEN=druck(1), DRUCK=druck(0), HGES=f'{h_ges:.0f}', GGES=f'{round(g_ges, -1):.0f}', BAU=''.join(bau), REGAL1=''.join(regal[:12]), REGAL2=''.join(regal[12:]), DRIN=drin, MARKEN=marken, DATEIEN=DATEIEN, SPAET=SPAET, STANGE=STRIP_L, PANE=f'{PANE_W} × {PANE_H}', ROHR=W, HZ=f'{hz[0]}, {hz[1]} und {hz[2]}',
+ BACKS=f'{", ".join(map(str, BACK_SIDE[:-1]))} und {BACK_SIDE[-1]}', PLATE=PLATE_Y, E1SPAR=rund(s1 - 18 - 5 - 14 - 12 - 14 - 12))
 werte['H'] = f(H / 10)
 for k, v in werte.items(): html = html.replace('{{' + k + '}}', str(v))
 assert '{{' not in html, re.findall(r'\{\{\w+', html)

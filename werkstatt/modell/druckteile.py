@@ -33,8 +33,8 @@ for x in (-16, 16): kappe -= cyl(x, 0, -1, 4, 3.4) + cyl(x, 0, -1, 1.4, 6.2)
 
 # ---------- cable grommet, two halves, joint on the bed ----------
 def grommet():
-    b = cyl(0, 0, 0, 19, 21.6) + cyl(0, 0, 19, 23, 32) + cyl(0, 0, 23, 36, 13)
-    b -= cyl(0, 0, 27, 31.5, 20) - cyl(0, 0, 27, 31.5, 11.4)                               # groove for the cable tie
+    b = cyl(0, 0, 0, 19, 21.6) + cyl(0, 0, 19, 23, 32) + cyl(0, 0, 23, 36, 17)
+    b -= cyl(0, 0, 27, 31.5, 20) - cyl(0, 0, 27, 31.5, 15)                                 # groove for the cable tie
     b -= cyl(0, 0, -1, 40, 8); b &= box(-30, 30, .1, 30, -1, 40)
     return Pos(0, 0, -.1) * (Rot(90, 0, 0) * b)
 

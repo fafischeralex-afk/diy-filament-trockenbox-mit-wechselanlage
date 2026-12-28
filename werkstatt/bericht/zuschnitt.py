@@ -41,7 +41,7 @@ d.save('bohrplan_seite.svg', 'Bohrplan der beiden Seiten')
 d = Drawing(DOOR_W, DOOR_H, .55, 74, 80, 58, 60)
 d.rect(0, 0, DOOR_W, DOOR_H); d.rect(BORDER, SILL, WIN_W, WIN_H, '#fff')
 for z in HINGE_Z: d.hole(CUP_X, z, CUP_D, '', color='#2b6ad6')
-for z in (HANDLE_Z - HANDLE_L / 2, HANDLE_Z + HANDLE_L / 2): d.hole(DOOR_W - HANDLE_X, z, 4.5)
+for z in (HANDLE_Z - HANDLE_L // 2, HANDLE_Z + HANDLE_L // 2): d.hole(DOOR_W - HANDLE_X, z, 4.5, color=HOT); d.o.append(f'<circle cx="{d.x(DOOR_W - HANDLE_X):.1f}" cy="{d.y(z):.1f}" r="4.5" fill="none" stroke="{HOT}" stroke-width="1.6"/>'); d.text(d.x(DOOR_W - HANDLE_X), d.y(z) + 17, z, 11, color=HOT)
 d.across(0, DOOR_W, 22); d.across(0, BORDER, 48); d.across(BORDER, BORDER + WIN_W, 48); d.across(DOOR_W - BORDER, DOOR_W, 48)
 r = d.W - 48; d.up(0, SILL, r); d.up(SILL, SILL + WIN_H, r); d.up(SILL + WIN_H, DOOR_H, r); d.up(0, DOOR_H, d.W - 18)
 [d.up(a, b, 52) for a, b in zip([0, *HINGE_Z], [*HINGE_Z, DOOR_H])]
@@ -89,7 +89,7 @@ Dünne Kante (unter 0,5 mm) musst du nicht abziehen. Du brauchst etwa {round(ban
 | Sockelleiste | 1 | {PLINTH_W} × {PLINTH_H} | aus dem Streifen, 2 kürzer, damit sie sich abnehmen lässt |
 | Tragrohr | 6 | {W} lang | Stahlrohr 21,3 × 2,65 (halbes Zoll), als 1-m-Stücke kaufen |
 | Scheibe | 2 | {PANE_W} × {PANE_H} | Polycarbonat klar, 4 dick |
-| Schlagleiste | 1 | {RAIL_Z - FLOOR_TOP - 6} lang | Aluminium 40 × 2, auf 38 breit |
+| Schlagleiste | 1 | {STRIP_L} lang | Aluminium 40 × 2 |
 
 Die Klemmleisten für die Scheiben kommen aus dem 3D-Drucker, die Dateien liegen in `3d_modell/druckteile`.
 
@@ -112,7 +112,9 @@ Gezeichnet ist die linke Tür von vorn, die rechte ist gespiegelt.
 - **Fenster:** {WIN_W} × {WIN_H} aussägen. Die Scheibe liegt innen {LAP} auf dem Rand, die Klemmleisten schraubst du daneben fest. Fräsen musst du nichts.
 - **Scharniere (blau):** innen {CUP_D} Durchmesser und {f(CUP_DEEP)} tief, nicht durchbohren.
 - **Scharnierplatten an den Seiten:** {PLATE_Y} hinter der Vorderkante, Mitte auf {hx[0]}, {hx[1]} und {hx[2]} über dem Fußboden, je zwei Schrauben mit 32 Abstand. Üblich sind 37, hier hält die Dichtung die Tür aber {SEAL} mm ab. Bau das zuerst an zwei Reststücken nach und vergleiche es mit dem Blatt, das den Scharnieren beiliegt.
-- **Griff:** zwei Löcher 4,5 mit {HANDLE_L} Abstand, das untere {f(HANDLE_Z - HANDLE_L / 2)} über der Türunterkante.
+- **Griff:** zwei Löcher 4,5 mit {HANDLE_L} Abstand, {HANDLE_X} vom freien Rand, {HANDLE_Z - HANDLE_L // 2} und {HANDLE_Z + HANDLE_L // 2} über der Türunterkante.
+- **Schlagleiste:** innen an der rechten Tür, {FLOOR_TOP + 3 - DOOR_Z} über der Türunterkante. {STRIP_ON} liegen auf der Tür, der Rest steht zur linken über. Fünf Schrauben 3 × 16.
+- **Magnetschnäpper:** je Tür einer auf dem Boden und einer unter der Querleiste, {CATCH_X} neben der Mitte vom Schrank.
 
 ## Arbeitsplatte und Boden
 
@@ -132,17 +134,17 @@ Spanplatte reißt ohne Vorbohren. Die Schrauben sind im 3D-Modell in voller Län
 | Rückwand an den Boden | {len(BACK_FLOOR)} Stück 4 × 50 | wie oben | {f(T / 2)} über der Unterkante: Mitte, {BACK_FLOOR[3]} und {BACK_FLOOR[4]} nach links und rechts |
 | Querleiste an die Arbeitsplatte | {len(SCREWS_RAIL_TOP)} Stück 4 × 70 von unten | 4,5 durch die Leiste | {SCREWS_RAIL_TOP[1]} links und rechts der Mitte |
 | Möbelwinkel unter der Arbeitsplatte | 6 Winkel 30 × 30 | 2 | je Seite {TOP_BRACKETS_Y[0] - Y_SIDE} und {TOP_BRACKETS_Y[1] - Y_SIDE} hinter der Vorderkante, hinten {TOP_BRACKETS_X[1]} links und rechts der Mitte |
-| Wandwinkel auf der Arbeitsplatte | 2 Winkel 60 × 60 × 60, 3 dick | 3 | {WALL_X[1]} links und rechts der Mitte, Dübel passend zur Wand |
+| Wandwinkel auf der Arbeitsplatte | 2 Winkel 60 × 60 × 60, 3 dick, mit 8 Stück 5 × 30 | 3 | {WALL_X[1]} links und rechts der Mitte, Dübel passend zur Wand |
 
 - **Gleiter** ganz nach vorn setzen, höchstens 10 hinter die Vorderkante, sonst kippt der Schrank leichter.
-- **Sockelleiste:** hält mit zwei Magnetschnäppern, dahinter liegt das Netzteil.
+- **Sockelleiste:** {PLINTH_Y - Y_SIDE} hinter der Vorderkante der Seiten. Sie hält mit zwei Magnetschnäppern unter dem Boden, {PLINTH_CATCH_X} links und rechts der Mitte, dahinter liegt das Netzteil.
 - **Große Bohrer:** nur zwei, Forstner {TUBE_HOLE} und Forstner 35.
 '''
 (ROOT / 'zuschnittliste.md').write_text(md)
 html = markdown.markdown(md, extensions=['tables', 'sane_lists'])
 css = (HERE / 'seite.css').read_text() + '''
 body{font-size:9.3pt} table{font-size:8.2pt;line-height:1.3} h2{margin-top:6.5mm} table:not(.facts) td:nth-child(1){width:auto;font-weight:600} table:not(.facts) td:nth-child(2){width:auto} td{white-space:nowrap} td:last-child{white-space:normal} table:last-of-type td{white-space:normal} table:last-of-type td:nth-child(1){width:23%} table:last-of-type td:nth-child(2){width:19%} table:last-of-type td:nth-child(3){width:23%}
-table{font-size:9.4pt} img{width:auto;margin:3mm auto;border-radius:0} img[src*=seite]{height:118mm} img[src*=tuer]{height:104mm} img[src*=arbeitsplatte]{height:62mm} h2+table td:nth-child(2){white-space:normal}
+table{font-size:9.4pt} img{width:auto;margin:3mm auto;border-radius:0} img[src*=seite]{height:118mm} img[src*=tuer]{height:100mm} table:last-of-type{table-layout:fixed} table:last-of-type :is(td,th):nth-child(n){white-space:normal!important} table:last-of-type :is(td,th):nth-child(1){width:22%!important} table:last-of-type :is(td,th):nth-child(2){width:21%!important} table:last-of-type :is(td,th):nth-child(3){width:23%!important} img[src*=arbeitsplatte]{height:62mm} h2+table td:nth-child(2){white-space:normal}
 '''
 html = html.replace('<h2>Seiten bohren</h2>', '<h2 style="break-before:page;margin-top:0">Seiten bohren</h2>').replace('<h2>Türen</h2>', '<h2 style="break-before:page;margin-top:0">Türen</h2>')
 (HERE / 'zuschnitt.html').write_text(f'<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Filamentschrank – Zuschnittliste und Bohrplan</title><base href="file://{ROOT}/"><style>{css}</style></head><body>{html}</body></html>')

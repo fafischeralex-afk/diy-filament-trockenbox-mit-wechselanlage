@@ -74,7 +74,7 @@ Preise vom 28. Dezember 2026 aus Suchergebnissen. Wo „ca.“ steht, habe ich g
 
 Alles gerechnet oder simuliert, nichts davon an echten Teilen:
 
-- **3D-Modell:** 216 Teile ohne Überschneidung, im vollen Ausbau 276. Türen und Schlitten stoßen in den geprüften Stellungen nirgends an.
+- **3D-Modell:** 226 Teile ohne Überschneidung, im vollen Ausbau 286. Türen und Schlitten stoßen in den geprüften Stellungen nirgends an.
 - **Rollen herausnehmen:** Bei 200 mm Durchmesser bleiben mindestens 11 mm Luft, bei 205 mm noch 6 mm.
 - **Tragrohr,** voll beladen und eine Rolle hart abgesetzt: 1,5- bis 1,8-fache Reserve, je nach Stahlsorte.
 - **Arbeitsplatte,** wenn sich jemand mit 80 kg fest auf die Vorderkante setzt: 2-fache Reserve.

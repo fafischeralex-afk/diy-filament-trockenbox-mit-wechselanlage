@@ -28,4 +28,5 @@ Achtung: `mehrfarbig_drucken/testprofil_6_farben.ini` ist nur für die Simulatio
 - **Farbwechsler:** im Modell vereinfacht nachgezeichnet nach [TradRack](https://github.com/Annex-Engineering/TradRack) von Annex Engineering, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de). Diese Teile darf man nur mit Namensnennung, nicht kommerziell und unter derselben Lizenz weitergeben. Es sind `spur`, `schlitten`, `motorhalter`, `umlenkhalter` und `wechsler` in `3d_modell/online_modell/`, die beiden `gen2.py`, aus denen sie entstehen, und die beiden STEP-Dateien, in denen sie stecken, dazu das gepackte Modell und die Bilder in `bauanleitung/`.
 - **Aufwickler:** eigene Form nach dem Prinzip des [Filamentalist](https://github.com/Enraged-Rabbit-Community/ERCF_v2/tree/master/Recommended_Options/Filamentalist_Rewinder) aus ERCF v2, GPL v3.
 - **Simulation:** nutzt [Happy Hare](https://github.com/moggieuk/Happy-Hare), GPL v3. Der Code davon liegt nicht hier.
+- **3D-Ansicht der Bauanleitung:** [three.js](https://threejs.org), MIT-Lizenz, liegt in `bauanleitung/three/`.
 - Für alles andere ist noch keine Lizenz festgelegt.

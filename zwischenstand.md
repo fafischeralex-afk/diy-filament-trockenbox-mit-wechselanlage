@@ -12,7 +12,7 @@ Zwölf Rollen sind fertig eingefädelt, der Wechsler holt sich die Farbe selbst.
 | Plätze | 34 Rollen: 12 geladen, 5 im Trockner, 17 im Lager |
 | Rollengröße | geladen 110 bis 205 mm Durchmesser und bis 73 mm breit |
 | Gewicht | voll etwa 123 kg, dazu der Drucker |
-| Kosten | etwa 950 €, in drei Etappen |
+| Kosten | etwa 1010 €, in drei Etappen |
 | 3D-Modell | `3d_modell/filamentschrank.step`, öffnet zum Beispiel in Fusion oder FreeCAD |
 
 ## So funktioniert es
@@ -69,16 +69,23 @@ Preise vom 28. Dezember 2026 aus Suchergebnissen. Wo „ca.“ steht, habe ich g
 | [Möbelwinkel 30 × 30 mm, 20 Stück](https://www.hornbach.de/p/stuhlwinkel-verzinkt-30x30x15-mm/6827593/) | 4,40 | Baumarkt |
 | [2 Winkelverbinder 60 × 60 × 60 mm](https://www.obi.de/p/6426316/winkelverbinder-verzinkt-60-mm-x-60-mm-x-60-mm) | 2,98 | Baumarkt |
 | Dübel und Schrauben für deine Wand | ca. 5,00 | Baumarkt |
-| [4 Magnetschnäpper](https://www.obi.de/moebelausstattung/hettich-magnetschnaepper-4-kg-platte-starr-braun-4-stueck/p/3789906) | 4,29 | Baumarkt |
+| [2 × 4 Magnetschnäpper, 4 kg](https://www.obi.de/moebelausstattung/hettich-magnetschnaepper-4-kg-platte-starr-braun-4-stueck/p/3789906) | 8,58 | Baumarkt |
 | [Kunststoffgleiter mit Nagel, 20 mm, 16 Stück](https://www.hornbach.at/p/tarrox-kunststoffgleiter-mit-nagel-o-20-mm-16-stueck/6163622/) | 3,30 | Baumarkt |
+| [Vorlegeband 9 × 2 mm, 10 m, schwarz](http://bondic.bauhaus.info/fensterdichtungen/primo-vorlegeband/p/30456053) | 7,95 | Baumarkt |
+| Bandstahl 20 × 1,5 mm, 1 m | ca. 4,00 | Baumarkt |
+| [Kabelschuhe, Sortiment](https://www.hornbach.de/s/Kabelschuhe) | 14,49 | Baumarkt |
+| Kabelbinder | ca. 3,00 | Baumarkt |
+| [Rauchmelder mit 10-Jahres-Batterie](https://www.hornbach.de/p/rauchmelder-10-jahres-batterie-vds-geprueft-q-label-weiss/12054680/) | 12,49 | Baumarkt |
 | [Topfscharniere 35 mm, gedämpft, 8 Stück](https://www.amazon.de/dp/B07RQNGGCY) | 19,84 | Amazon |
 | [Konfirmatschrauben 7 × 50, 100 Stück](https://www.amazon.de/dp/B0CNXRQ52Y) | 3,59 | Amazon |
 | [Kante schwarz zum Aufbügeln, 22 mm, 2 × 10 m](https://www.amazon.de/dp/B01M5IRG4D) | 27,36 | Amazon |
-| [Dichtband EPDM 10 × 4 mm, 10 m](https://www.amazon.de/dp/B00L68K1OK) | 6,15 | Amazon |
+| P-Profil-Dichtung EPDM 9 × 5,5 mm, 6 m, schwarz | ca. 8,00 | Amazon |
 | [Aluminium flach 40 × 2 mm, 1 m](https://www.amazon.de/dp/B07M78ZPY7) | 7,34 | Amazon |
 | [LED-Band COB, 24 V, 4000 K, 5 m](https://www.amazon.de/dp/B09KS4XV35) | 19,99 | Amazon |
+| Steckverbinder für LED-Band, 2-polig, mit Kabel | ca. 8,00 | Amazon |
 | [Dimmer mit Schraubklemmen, 6 A](https://www.amazon.de/dp/B0DF6QQWR5) | 7,29 | Amazon |
 | [Sicherungskasten, 6-fach, mit Minusschiene](https://www.amazon.de/dp/B08PXS9D25) | 12,89 | Amazon |
+| Flachsicherungen 3, 5 und 7,5 A | ca. 5,00 | Amazon |
 | [Kabel 2 × 2,5 mm², Kupfer, 10 m](https://www.amazon.de/dp/B01LFA7MHM) | 19,99 | Amazon |
 | Kabel 2 × 0,75 mm², Kupfer, 10 m | ca. 8,00 | Amazon |
 | [Klemmen WAGO 221-413, 12 Stück](https://preisvergleich.heise.de/wago-compact-verbindungsklemme-3-leiter-221-413-a2517028.html?hloc=at) | 12,26 | Amazon |
@@ -91,9 +98,9 @@ Preise vom 28. Dezember 2026 aus Suchergebnissen. Wo „ca.“ steht, habe ich g
 | Versand | ca. 5,95 | Reichelt |
 | [6 Stahlrohre 21,3 × 2,65 mm, je 1 m](https://www.stahl-shop24.de/Stahl-Rundrohr-21-3x2-65mm-1000mm) | 17,28 | stahl-shop24 |
 | Versand | ca. 15,00 | stahl-shop24 |
-| [2 Scheiben Polycarbonat klar, 4 mm, 373 × 573 mm](https://www.ws-onlineshop.de/polycarbonatplatte-4mm-farblos-klar.html) | 20,84 | ws-onlineshop |
+| [2 Scheiben Polycarbonat klar, 4 mm, 373 × 563 mm](https://www.ws-onlineshop.de/polycarbonatplatte-4mm-farblos-klar.html) | 20,48 | ws-onlineshop |
 | Versand | ca. 8,00 | ws-onlineshop |
-| **Summe** | **ca. 570** | |
+| **Summe** | **ca. 630** | |
 
 | Etappe 2: Farbwechsler und 12 Aufwickler | € | Shop |
 |---|---|---|
@@ -136,13 +143,13 @@ Preise vom 28. Dezember 2026 aus Suchergebnissen. Wo „ca.“ steht, habe ich g
 | Filament für 12 Aufwickler und 12 Spuren, ca. 2,5 kg | 35–50 | geschätzt |
 | **Summe** | **ca. 120–190** | |
 
-**Etappe 1 bis 3 zusammen: etwa 950 €.** Nicht eingerechnet sind Werkzeug und der Rechner für Klipper (Raspberry Pi oder Mini-PC). Zum Vergleich: Ein fertiges Gerät für 4 Rollen kostet [259 €](https://eu.anycubic.com/products/ace-pro), drei davon für 12 Rollen also rund 780 €, ohne Schrank und Lager.
+**Etappe 1 bis 3 zusammen: etwa 1010 €.** Nicht eingerechnet sind Werkzeug und der Rechner für Klipper (Raspberry Pi oder Mini-PC). Zum Vergleich: Ein fertiges Gerät für 4 Rollen kostet [259 €](https://eu.anycubic.com/products/ace-pro), drei davon für 12 Rollen also rund 780 €, ohne Schrank und Lager.
 
 ## Was geprüft ist
 
 Alles gerechnet oder simuliert, nichts davon an echten Teilen:
 
-- **3D-Modell:** 216 Teile ohne Überschneidung, im vollen Ausbau 276. Türen und Schlitten stoßen in den geprüften Stellungen nirgends an.
+- **3D-Modell:** 226 Teile ohne Überschneidung, im vollen Ausbau 286. Türen und Schlitten stoßen in den geprüften Stellungen nirgends an.
 - **Rollen herausnehmen:** Bei 200 mm Durchmesser bleiben mindestens 11 mm Luft, bei 205 mm noch 6 mm.
 - **Tragrohr,** voll beladen und eine Rolle hart abgesetzt: 1,5- bis 1,8-fache Reserve, je nach Stahlsorte.
 - **Arbeitsplatte,** wenn sich jemand mit 80 kg fest auf die Vorderkante setzt: 2-fache Reserve.
