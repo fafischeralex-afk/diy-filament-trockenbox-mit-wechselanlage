@@ -1,32 +1,35 @@
 {
  "title": "Schrank kippt",
- "format": "5.0",
- "body": "wall_brackets[0]",
+ "format": "5.160",
  "target": 2,
- "down": [
-  0,
-  0,
-  -1
+ "body": "wall_brackets[0]",
+ "inputs": [
+  "wall_brackets[0].t"
  ],
+ "partMaterial": "Mild steel",
+ "madeFor": {
+  "loads": "source=d5amazu2166136261;axis=z;parts=0cgsn,1,0 0ja40,2,0 0vdna,2,0 0z1xz,1,0 1uupg,1,0 2g24g,1,0 33wzp,12,0 3g2tp,1,0 3wnxy,1,0 3zpzd,6,0 4h9r5,1,0 4kovb,1,0 6lulp,1,0 6sp6y,1,0 6y981,2,0 78b6x,1,0 8qn12,1,0 8rw2k,1,0 8wgl8,1,0 90c0c,1,0 9olgy,5,0 9qogn,2,0 9segz,1,0 afl54,1,0 auhxt,10,0 b8rp4,12,0 bkhdk,2,0 c2f7g,1,0 cit58,19,0 ciyjb,1,0 couje,2,0 cq270,12,0 cx1oa,1,0 ddwz0,2,0 djnjs,1,0 e7p3z,1,0 e9ndi,6,0 ea07f,6,0 ea4rk,6,0 edfj1,1,1 ezb2o,1,0 f3cst,2,0 f4kyg,1,0 fngrv,3,0 fzmsl,1,0 hgjx0,1,0 hzy84,4,0 i3u9v,1,0 iveza,2,0 iysfu,1,0 j7njm,3,0 k2w25,1,0 kb2kh,1,0 kqi89,1,0 lr4ft,1,0 lscd7,12,0 mvmav,1,0 nuo88,1,0 o7e9w,1,0 oz0iy,1,0 p3zyg,1,0 pnipu,1,0 qfhxt,6,0 qfxkq,1,0 qo5bz,1,0 r7k1c,1,0 rf9r9,2,0 sf9z6,1,0 swxw8,1,0 tkgqp,1,0 tp9g6,1,0 u2kvv,1,0 ue4m6,1,0 uxjgj,2,0 v93nk,1,0 v98z4,1,0 vf4g4,1,0 wcdou,12,0 wsxjv,2,0 xwex3,1,0 y91dr,2,0 yloa9,1,0 yzf43,12,0;edfj1:contact=-30,30,-30,30 -60,0,-60,0 0,60,0,0;wall_brackets[0].t @ wall_brackets[0].t:mm1:3 @ wall_brackets[0].t=3;edfj1:layout=600000,0,330,-300,-19.1,60,60,60;#=197o0ie",
+  "touches": "0=0;1=0;2=0.29;2:edfj1=0.29",
+  "strength": "formed=Bought;settings=1o5yncp;layers=;figures=362924817;yield=235",
+  "answer": "source=d5amazu2166136261;axis=z;solid=1115949615;strength=2880434266;up=[0,0,1];asked=144288767;seconds=2"
+ },
+ "partBox": [
+  [-30,-60,0],
+  [30,0,60]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
  "clamps": [
   {
    "name": "Wandschraube links",
    "faces": [
-    [
-     "-18 mm",
-     "-1.5 mm",
-     "30 mm"
-    ]
+    "wall_holes hole [0,1,0] from [-21.25,-3,26.75] to [-14.75,0,33.25] 0t7z-m3x4-145-n9jm-@lwt9"
    ]
   },
   {
    "name": "Wandschraube rechts",
    "faces": [
-    [
-     "18 mm",
-     "-1.5 mm",
-     "30 mm"
-    ]
+    "wall_holes hole [0,1,0] from [14.75,-3,26.75] to [21.25,0,33.25] 0t7z-s0yb-145-y1x5-@nt2e"
    ]
   }
  ],
@@ -34,35 +37,12 @@
   {
    "name": "Zug nach vorn",
    "faces": [
-    [
-     "-18 mm",
-     "-20 mm",
-     "1.5 mm"
-    ],
-    [
-     "18 mm",
-     "-20 mm",
-     "1.5 mm"
-    ],
-    [
-     "-18 mm",
-     "-45 mm",
-     "1.5 mm"
-    ],
-    [
-     "18 mm",
-     "-45 mm",
-     "1.5 mm"
-    ]
+    "board_holes hole [0,0,-1] from [-20.5,-22.5,0] to [-15.5,-17.5,3] 0t7z-bkrc-188-4b9j-p2qn-@w3bn",
+    "board_holes hole [0,0,-1] from [15.5,-22.5,0] to [20.5,-17.5,3] 0t7z-seke-188-1v8y-iaa2-@96z0",
+    "board_holes hole [0,0,-1] from [-20.5,-47.5,0] to [-15.5,-42.5,3] 0t7z-lbb2-188-iaa2-1v8y-@b6ox",
+    "board_holes hole [0,0,-1] from [15.5,-47.5,0] to [20.5,-42.5,3] 0t7z-em1k-188-p2qn-4b9j-@innu"
    ],
-   "force": [
-    0,
-    "-250 N",
-    "0 N"
-   ]
+   "force": [0,"-250 N",0]
   }
- ],
- "inputs": [
-  "wall_brackets[0].t"
  ]
 }

@@ -29,7 +29,7 @@ ETAPPEN = [
   'Miss beide Diagonalen. Sind sie gleich, ist der Schrank rechtwinklig. Erst dann schrauben.',
   f'Durch die Rückwand mit 4,5 mm vorbohren, in die Kante mit 3 mm. Alle Löcher liegen {f(T / 2)} mm vom Rand.'], ''),
  ('Netzteil und Kabel unter den Boden', '4 Schrauben 4 × 16', [
-  'Stell den Korpus auf den Kopf und nagle vier Gleiter in die Unterkanten der Seiten. Die vorderen sitzen höchstens 10 mm hinter der Vorderkante, sonst kippt der Schrank leichter.',
+  'Stell den Korpus zu zweit auf den Kopf und nagle vier Gleiter in die Unterkanten der Seiten. Die vorderen sitzen höchstens 10 mm hinter der Vorderkante, sonst kippt der Schrank leichter.',
   f'Schraub zwei Magnetschnäpper für die Sockelleiste unter den Boden, {PLINTH_CATCH_X} mm links und rechts der Mitte und {PLINTH_Y + T + PLATE_T - Y_SIDE} mm hinter der Vorderkante der Seiten.',
   'Steck das Netzteil ein und miss am Stecker: 24 Volt zwischen den Stiften 1 und 4 (plus) und 2 und 3 (minus). Zieh es wieder heraus und schneid dann erst den Stecker ab.',
   'Such mit dem Durchgangsprüfer am abgeschnittenen Stecker, welche Ader zu welchem Stift gehört. Zwei sind plus, zwei minus, jedes Paar kommt in eine Klemme. Von dort geht das Kabel mit 2 × 2,5 mm² durch die gedruckte Tülle nach innen, ein Kabelbinder am Hals hält es fest.',
@@ -70,7 +70,7 @@ ETAPPEN = [
   'Der Kasten steht auf den unteren Rohren, knapp rechts der Mitte. Links davon bleibt Platz für den Trockner.',
   'Wird das Gel blass oder grün, trocknest du es bei 110 bis 120 °C auf dem Backblech und lässt es abkühlen.'], ''),
  ('Festschrauben, beladen, Drucker drauf', '8 Schrauben 5 × 30, dazu Dübel und Schrauben für deine Wand', [
-  f'Schieb den Schrank an die Wand und richte ihn aus. Schraub die zwei Wandwinkel erst auf die Arbeitsplatte, {WALL_X[1]} mm links und rechts der Mitte, dann an die Wand. Sie verschwinden hinter dem Drucker.',
+  f'Leer wiegt der Schrank gut 70 kg: Schieb ihn zu zweit an die Wand und richte ihn aus. Schraub die zwei Wandwinkel erst auf die Arbeitsplatte, {WALL_X[1]} mm links und rechts der Mitte, dann an die Wand. Sie verschwinden hinter dem Drucker.',
   f'Schraub die Gegenplatten an die Sockelleiste und setz sie ein, {PLINTH_Y - Y_SIDE} mm hinter der Vorderkante der Seiten.',
   'Belade von unten nach oben. Oben passen 12 Rollen, in die Mitte 12, unten 5 neben das Trockenmittel und noch einmal 5, solange der Trockner fehlt.',
   'Lies nach einem Tag das Hygrometer ab. Bleibt es über 30 %, prüf zuerst die Dichtung mit dem Papierstreifen und dann das Silikagel.'],

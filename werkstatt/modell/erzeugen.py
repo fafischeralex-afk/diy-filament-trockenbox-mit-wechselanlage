@@ -4,6 +4,7 @@
   erzeugen.py             parts, assemblies and tabs
   erzeugen.py --tests     also the stress tests; this drops their saved results, so solve them again afterwards
   erzeugen.py --bauen     also build once with the command line tool of Claude's 3D Builds, path in the variable CAD
+                          and `$CAD 3d_modell/online_modell --test all` solves the stress tests in place
   erzeugen.py --online    only remember the present files as the ones saved online
 """
 import hashlib, json, os, shutil, subprocess, sys, tempfile
